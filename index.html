@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q-Napse | Quantum Machine Learning &amp; Algorithms</title>
+  <meta name="description" content="Architecting Quantum Synapses for Next-Generation Intelligence — 세종대학교 QuMLa 연구 그룹 양자 머신러닝(QML) 연구 팀 Q-Napse" />
+
+  <!-- Q-Napse Custom Favicon (Inspired by uploaded emblem) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='16' fill='%23161821'/%3E%3Cpath d='M43 37.5 A14 14 0 1 1 38.5 21.5' fill='none' stroke='%23FFFFFF' stroke-width='7.5' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='44' r='4.5' fill='%23FF6347'/%3E%3C/svg%3E" />
+
+  <!-- Fonts: Space Grotesk, JetBrains Mono & Pretendard -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <style>
+    :root {
+      --bg-void: #05070E;
+      --bg-surface: rgba(11, 16, 30, 0.52);
+      --bg-surface-hover: rgba(16, 23, 44, 0.72);
+      --cyan: #00F0FF;
+      --violet: #8A2BE2;
+      --indigo: #4F46E5;
+      --coral: #FF6347;
+      --text-primary: #F4F7FF;
+      --text-secondary: #A6B2CE;
+      --text-muted: #6C7999;
+      --border-glass: rgba(148, 179, 255, 0.14);
+      --border-cyan: rgba(0, 240, 255, 0.38);
+      --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-display: 'Space Grotesk', 'Pretendard', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: var(--bg-void);
+      line-height: 1.65;
+    }
+
+    /* ===== Deep Space Nebula Layers ===== */
+    .nebula-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .nebula-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.24;
+      animation: nebulaDrift 24s ease-in-out infinite alternate;
+    }
+
+    .nebula-1 {
+      width: 58vw;
+      height: 58vw;
+      top: -18%;
+      left: -14%;
+      background: radial-gradient(circle, rgba(79, 70, 229, 0.55) 0%, transparent 70%);
+    }
+
+    .nebula-2 {
+      width: 52vw;
+      height: 52vw;
+      top: 22%;
+      right: -16%;
+      background: radial-gradient(circle, rgba(138, 43, 226, 0.45) 0%, transparent 70%);
+      animation-delay: -8s;
+      animation-duration: 30s;
+    }
+
+    .nebula-3 {
+      width: 48vw;
+      height: 48vw;
+      bottom: -18%;
+      left: 24%;
+      background: radial-gradient(circle, rgba(0, 240, 255, 0.28) 0%, transparent 72%);
+      animation-delay: -14s;
+      animation-duration: 27s;
+    }
+
+    @keyframes nebulaDrift {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      50%  { transform: translate3d(3%, -3%, 0) scale(1.07); }
+      100% { transform: translate3d(-2%, 4%, 0) scale(0.96); }
+    }
+
+    /* ===== HTML5 Quantum Canvas ===== */
+    #quantum-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Subtle Quantum Grid Overlay */
+    .quantum-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 45%, transparent 35%, rgba(5, 7, 14, 0.72) 100%);
+    }
+
+    /* ===== Minimal Floating Navigation ===== */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding: 1.1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .top-nav.scrolled {
+      background: rgba(5, 7, 14, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: rgba(148, 179, 255, 0.1);
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-emblem {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.18);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .brand-link:hover .brand-emblem {
+      transform: scale(1.06);
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.42);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.25s ease, text-shadow 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+      text-shadow: 0 0 12px rgba(0, 240, 255, 0.45);
+    }
+
+    /* ===== Main Content Wrapper ===== */
+    main {
+      position: relative;
+      z-index: 10;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ===== Section 1: Hero (100vh Fullscreen) ===== */
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 1.5rem 4.5rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.45rem 1.05rem;
+      border-radius: 999px;
+      background: rgba(13, 20, 38, 0.65);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--cyan);
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.1);
+      margin-bottom: 1.85rem;
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .badge-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      animation: pulseGlow 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.75); }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.6rem, 10vw, 6.8rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      margin-bottom: 1.1rem;
+      background: linear-gradient(135deg, #FFFFFF 0%, #B8F8FF 32%, #00F0FF 58%, #A36BFF 86%, #6B66FF 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 34px rgba(0, 240, 255, 0.24)) drop-shadow(0 0 60px rgba(138, 43, 226, 0.22));
+      animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both, shimmerGradient 9s ease infinite;
+    }
+
+    @keyframes shimmerGradient {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-display);
+      font-size: clamp(1.05rem, 2.2vw, 1.45rem);
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      color: #DCE7FF;
+      max-width: 740px;
+      margin-bottom: 1.3rem;
+      animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+    }
+
+    .hero-desc {
+      font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+      color: var(--text-secondary);
+      max-width: 680px;
+      line-height: 1.78;
+      word-break: keep-all;
+      margin-bottom: 2.75rem;
+      animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+    }
+
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.9rem 1.85rem;
+      border-radius: 12px;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease, background 0.28s ease;
+    }
+
+    .btn-primary {
+      color: #040812;
+      background: linear-gradient(135deg, #00F0FF 0%, #5CE1FF 50%, #7C73FF 100%);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 38px rgba(0, 240, 255, 0.55), 0 10px 26px rgba(79, 70, 229, 0.35);
+    }
+
+    .btn-ghost {
+      color: var(--text-primary);
+      background: rgba(13, 19, 36, 0.58);
+      border: 1px solid rgba(148, 179, 255, 0.24);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-3px);
+      border-color: rgba(138, 43, 226, 0.65);
+      background: rgba(24, 30, 58, 0.72);
+      box-shadow: 0 0 26px rgba(138, 43, 226, 0.32);
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 1.8rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-decoration: none;
+      opacity: 0.75;
+      transition: opacity 0.25s ease, color 0.25s ease;
+    }
+
+    .scroll-cue:hover {
+      opacity: 1;
+      color: var(--cyan);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 28px;
+      background: linear-gradient(to bottom, var(--cyan), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(0.6); opacity: 0.4; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    /* ===== Shared Section Header ===== */
+    .section {
+      padding: 6.5rem 0;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.6vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    /* ===== Section 2: Identity & Vision ===== */
+    .identity-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.75rem;
+    }
+
+    .glass-card {
+      position: relative;
+      border-radius: 22px;
+      padding: 2.4rem 2.3rem;
+      background: linear-gradient(155deg, rgba(16, 23, 43, 0.68) 0%, rgba(8, 12, 24, 0.56) 100%);
+      border: 1px solid var(--border-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.35), transparent 45%, rgba(138, 43, 226, 0.35));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.45;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0, 240, 255, 0.32);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 36px rgba(0, 240, 255, 0.1);
+    }
+
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+
+    .card-glow-orb {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      filter: blur(70px);
+      pointer-events: none;
+      opacity: 0.16;
+      top: -80px;
+      right: -70px;
+    }
+
+    .orb-cyan { background: var(--cyan); }
+    .orb-violet { background: var(--violet); }
+
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.34rem 0.8rem;
+      border-radius: 8px;
+      margin-bottom: 1.35rem;
+    }
+
+    .tag-cyan {
+      color: var(--cyan);
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.22);
+    }
+
+    .tag-violet {
+      color: #C792FF;
+      background: rgba(138, 43, 226, 0.12);
+      border: 1px solid rgba(138, 43, 226, 0.3);
+    }
+
+    .card-heading {
+      font-family: var(--font-display);
+      font-size: 1.48rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+      word-break: keep-all;
+    }
+
+    .card-fullname {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--cyan);
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      background: rgba(0, 240, 255, 0.045);
+      border-left: 2px solid var(--cyan);
+      margin-bottom: 1.25rem;
+    }
+
+    .card-vision-highlight {
+      font-size: 1.06rem;
+      font-weight: 600;
+      color: #E2D4FF;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      background: rgba(138, 43, 226, 0.08);
+      border-left: 2px solid var(--violet);
+      margin-bottom: 1.25rem;
+      word-break: keep-all;
+    }
+
+    .card-body {
+      font-size: 0.98rem;
+      line-height: 1.82;
+      color: var(--text-secondary);
+      word-break: keep-all;
+    }
+
+    /* ===== Section 3: Team Members (5 Quantum Synapse Nodes) ===== */
+    .team-section {
+      padding-bottom: 7.5rem;
+    }
+
+    .team-stage {
+      position: relative;
+      padding: 1rem 0;
+    }
+
+    /* SVG Bridge Connecting Quantum Synapse Nodes */
+    .synapse-bridge-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: visible;
+    }
+
+    .synapse-base-line {
+      stroke: rgba(148, 179, 255, 0.14);
+      stroke-width: 1.25;
+      stroke-dasharray: 4 6;
+      fill: none;
+    }
+
+    .synapse-active-line {
+      stroke-width: 2;
+      fill: none;
+      opacity: 0;
+      transition: opacity 0.32s ease;
+      filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.75));
+    }
+
+    .synapse-active-line.is-lit {
+      opacity: 1;
+      animation: energyFlow 1.4s linear infinite;
+    }
+
+    @keyframes energyFlow {
+      from { stroke-dashoffset: 28; }
+      to   { stroke-dashoffset: 0; }
+    }
+
+    .team-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .member-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.3rem;
+      padding: 2.3rem 1.1rem;
+      border-radius: 20px;
+      background: linear-gradient(160deg, rgba(13, 19, 38, 0.72) 0%, rgba(7, 10, 22, 0.65) 100%);
+      border: 1px solid var(--border-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      cursor: default;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+    }
+
+    .member-card::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      background: radial-gradient(circle at 50% 35%, rgba(0, 240, 255, 0.18), rgba(138, 43, 226, 0.12) 48%, transparent 75%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      z-index: -1;
+    }
+
+    .member-node-wrap {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(10, 16, 34, 0.85);
+      border: 1px solid rgba(148, 179, 255, 0.18);
+      box-shadow: inset 0 0 18px rgba(0, 240, 255, 0.06);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .member-node-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: 50%;
+      border: 1px dashed rgba(0, 240, 255, 0.32);
+      opacity: 0;
+      transform: scale(0.85);
+      transition: opacity 0.35s ease, transform 0.45s ease;
+    }
+
+    .node-icon {
+      width: 36px;
+      height: 36px;
+      color: var(--cyan);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
+    }
+
+    .member-name {
+      font-family: var(--font-sans);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      transition: color 0.3s ease, text-shadow 0.3s ease;
+    }
+
+    /* Hovered & Connected Node States */
+    .member-card.is-active {
+      transform: translateY(-8px) scale(1.02);
+      border-color: rgba(0, 240, 255, 0.62);
+      background: linear-gradient(160deg, rgba(16, 28, 54, 0.85) 0%, rgba(18, 14, 42, 0.78) 100%);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), 0 0 34px rgba(0, 240, 255, 0.24), 0 0 60px rgba(138, 43, 226, 0.18);
+    }
+
+    .member-card.is-active::after {
+      opacity: 1;
+    }
+
+    .member-card.is-active .member-node-wrap {
+      transform: scale(1.08);
+      border-color: var(--cyan);
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.42), inset 0 0 16px rgba(138, 43, 226, 0.35);
+    }
+
+    .member-card.is-active .member-node-wrap::before {
+      opacity: 1;
+      transform: scale(1);
+      animation: spinSlow 8s linear infinite;
+    }
+
+    .member-card.is-active .node-icon {
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.75));
+    }
+
+    .member-card.is-active .member-name {
+      color: #FFFFFF;
+      text-shadow: 0 0 14px rgba(0, 240, 255, 0.55);
+    }
+
+    /* Neighboring Linked Nodes Resonance */
+    .member-card.is-linked {
+      border-color: rgba(138, 43, 226, 0.48);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 24px rgba(138, 43, 226, 0.2);
+    }
+
+    .member-card.is-linked .member-node-wrap {
+      border-color: rgba(138, 43, 226, 0.65);
+      box-shadow: 0 0 16px rgba(138, 43, 226, 0.35);
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* ===== Footer ===== */
+    .site-footer {
+      position: relative;
+      z-index: 10;
+      border-top: 1px solid rgba(148, 179, 255, 0.1);
+      background: rgba(5, 7, 14, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    .footer-text {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    /* ===== Scroll Reveal Animations ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== Responsive Design ===== */
+    @media (max-width: 1024px) {
+      .team-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .identity-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .glass-card {
+        padding: 1.9rem 1.6rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .top-nav {
+        padding: 0.9rem 1.15rem;
+      }
+
+      .nav-links {
+        gap: 1.1rem;
+      }
+
+      .nav-links a {
+        font-size: 0.8rem;
+      }
+
+      .hero-badge {
+        font-size: 0.64rem;
+        letter-spacing: 0.1em;
+        padding: 0.4rem 0.85rem;
+      }
+
+      .hero-actions {
+        width: 100%;
+      }
+
+      .btn {
+        width: 100%;
+        max-width: 280px;
+      }
+
+      .section {
+        padding: 4.5rem 0;
+      }
+
+      .team-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.95rem;
+      }
+
+      .member-card:last-child {
+        grid-column: span 2;
+        max-width: 220px;
+        width: 100%;
+        justify-self: center;
+      }
+
+      .member-card {
+        padding: 1.75rem 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Deep Space Nebula Layer -->
+  <div class="nebula-backdrop" aria-hidden="true">
+    <div class="nebula-blob nebula-1"></div>
+    <div class="nebula-blob nebula-2"></div>
+    <div class="nebula-blob nebula-3"></div>
+  </div>
+
+  <!-- HTML5 Quantum Wave, Starfield & Synapse Canvas -->
+  <canvas id="quantum-canvas" aria-hidden="true"></canvas>
+  <div class="quantum-vignette" aria-hidden="true"></div>
+
+  <!-- Minimal Floating Navigation -->
+  <header class="top-nav" id="top-nav">
+    <a href="#hero" class="brand-link" aria-label="Q-Napse Home">
+      <svg class="brand-emblem" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="17" fill="#151722" stroke="rgba(0,240,255,0.28)" stroke-width="2" />
+        <path d="M43 37.5 A14 14 0 1 1 38.5 21.5" fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" />
+        <circle cx="44" cy="44" r="4.5" fill="#FF6347" />
+      </svg>
+      <span>Q-Napse</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="#identity">Identity</a>
+      <a href="#team">Team</a>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Hero Section (100vh) -->
+    <section id="hero" class="hero-section">
+      <div class="hero-badge">
+        <span class="badge-pulse" aria-hidden="true"></span>
+        <span>SEJONG UNIV. · QuMLa RESEARCH GROUP</span>
+      </div>
+
+      <h1 class="hero-title">Q-Napse</h1>
+
+      <p class="hero-subtitle">Architecting Quantum Synapses for Next-Generation Intelligence</p>
+
+      <p class="hero-desc">
+        인공지능의 뇌가 양자적이라면? — 우주의 근원 법칙인 양자 역학과 신경망을 연결하는 차세대 양자 머신러닝(QML) 연구 팀
+      </p>
+
+      <div class="hero-actions">
+        <a href="#identity" class="btn btn-primary">
+          <span>Explore Identity</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12l7 7 7-7"/>
+          </svg>
+        </a>
+
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <span>GitHub Archive</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7M7 7h10v10"/>
+          </svg>
+        </a>
+      </div>
+
+      <a href="#identity" class="scroll-cue" aria-label="Scroll to Identity">
+        <span>SCROLL</span>
+        <span class="scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- 2. Identity & Vision Section -->
+    <section id="identity" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">01 · Core Philosophy</span>
+          <h2 class="section-title">Identity &amp; Vision</h2>
+        </div>
+
+        <div class="identity-grid">
+          <!-- Card 1: Identity -->
+          <article class="glass-card reveal">
+            <div class="card-glow-orb orb-cyan" aria-hidden="true"></div>
+            <span class="card-tag tag-cyan">Identity</span>
+            <h3 class="card-heading">Q-Napse의 정체성</h3>
+            <p class="card-fullname">
+              Quantum Network &amp; Algorithm Project for Science &amp; Engineering
+            </p>
+            <p class="card-body">
+              양자(Quantum)의 중첩·얽힘 원리와 인공지능 신경망의 연결고리인 시냅스(Synapse)의 결합.
+              세종대학교 양자지능정보학과 신성욱 교수님 연구실(QuMLa)의 철학을 계승하여, 고전 데이터의 한계를 양자 힐베르트 공간으로 확장하는 탐구 집단.
+            </p>
+          </article>
+
+          <!-- Card 2: Vision -->
+          <article class="glass-card reveal" style="transition-delay: 0.1s;">
+            <div class="card-glow-orb orb-violet" aria-hidden="true"></div>
+            <span class="card-tag tag-violet">Vision</span>
+            <h3 class="card-heading">우리의 최종 목표</h3>
+            <p class="card-vision-highlight">
+              독자적인 양자 머신러닝(QML) 모델 구축 및 실증
+            </p>
+            <p class="card-body">
+              표준 라이브러리의 단순 구현을 넘어, 데이터 인코딩 병목·NISQ 하드웨어 노이즈·고차원 데이터 분리 난제를 해결하는 Q-Napse만의 고유한 양자 회로(PQC)와 하이브리드 머신러닝 파이프라인을 완성한다.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Team Members Section -->
+    <section id="team" class="section team-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">02 · Quantum Nodes</span>
+          <h2 class="section-title">Team Members</h2>
+        </div>
+
+        <div class="team-stage reveal" id="team-stage">
+          <!-- Dynamic Synapse Connection Lines SVG -->
+          <svg class="synapse-bridge-svg" id="synapse-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="synapseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#00F0FF" />
+                <stop offset="50%" stop-color="#4F46E5" />
+                <stop offset="100%" stop-color="#8A2BE2" />
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <div class="team-grid" id="team-grid">
+            <!-- Member 1: 윤예준 -->
+            <div class="member-card" data-index="0">
+              <div class="member-node-wrap">
+                <!-- Superposition Orbital Icon -->
+                <svg class="node-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <ellipse cx="24" cy="24" rx="18" ry="7.5" transform="rotate(30 24 24)" stroke="currentColor" stroke-width="1.8" />
+                  <ellipse cx="24" cy="24" rx="18" ry="7.5" transform="rotate(-30 24 24)" stroke="#8A2BE2" stroke-width="1.8" />
+                  <circle cx="24" cy="24" r="4" fill="currentColor" />
+                  <circle cx="38" cy="16" r="2.2" fill="#8A2BE2" />
+                </svg>
+              </div>
+              <span class="member-name">윤예준</span>
+            </div>
+
+            <!-- Member 2: 이찬형 -->
+            <div class="member-card" data-index="1">
+              <div class="member-node-wrap">
+                <!-- Quantum Entanglement Rings Icon -->
+                <svg class="node-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="18" cy="24" r="10.5" stroke="currentColor" stroke-width="1.8" />
+                  <circle cx="30" cy="24" r="10.5" stroke="#8A2BE2" stroke-width="1.8" />
+                  <circle cx="24" cy="24" r="2.6" fill="#FFFFFF" />
+                  <circle cx="10" cy="17" r="2" fill="currentColor" />
+                  <circle cx="38" cy="31" r="2" fill="#8A2BE2" />
+                </svg>
+              </div>
+              <span class="member-name">이찬형</span>
+            </div>
+
+            <!-- Member 3: 심규범 -->
+            <div class="member-card" data-index="2">
+              <div class="member-node-wrap">
+                <!-- Bloch Sphere / Quantum Spin Icon -->
+                <svg class="node-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="24" cy="24" r="15.5" stroke="currentColor" stroke-width="1.8" />
+                  <ellipse cx="24" cy="24" rx="15.5" ry="5.5" stroke="#8A2BE2" stroke-width="1.6" stroke-dasharray="3 3" />
+                  <line x1="24" y1="6" x2="24" y2="42" stroke="rgba(255,255,255,0.35)" stroke-width="1.3" />
+                  <path d="M24 24L33 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="33" cy="13" r="2.6" fill="#FFFFFF" />
+                </svg>
+              </div>
+              <span class="member-name">심규범</span>
+            </div>
+
+            <!-- Member 4: 조연휘 -->
+            <div class="member-card" data-index="3">
+              <div class="member-node-wrap">
+                <!-- Quantum Wave Interference Icon -->
+                <svg class="node-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M6 24C10 13 14 13 18 24C22 35 26 35 30 24C34 13 38 13 42 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  <path d="M6 24C10 35 14 35 18 24C22 13 26 13 30 24C34 35 38 35 42 24" stroke="#8A2BE2" stroke-width="1.8" stroke-linecap="round" />
+                  <circle cx="18" cy="24" r="2.4" fill="#FFFFFF" />
+                  <circle cx="30" cy="24" r="2.4" fill="#FFFFFF" />
+                </svg>
+              </div>
+              <span class="member-name">조연휘</span>
+            </div>
+
+            <!-- Member 5: 서유진 -->
+            <div class="member-card" data-index="4">
+              <div class="member-node-wrap">
+                <!-- PQC Quantum Lattice Synapse Icon -->
+                <svg class="node-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <polygon points="24,8 38,16 38,32 24,40 10,32 10,16" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                  <line x1="24" y1="8" x2="24" y2="40" stroke="#8A2BE2" stroke-width="1.4" />
+                  <line x1="10" y1="16" x2="38" y2="32" stroke="#8A2BE2" stroke-width="1.4" />
+                  <line x1="38" y1="16" x2="10" y2="32" stroke="#8A2BE2" stroke-width="1.4" />
+                  <circle cx="24" cy="24" r="3.4" fill="currentColor" />
+                </svg>
+              </div>
+              <span class="member-name">서유진</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 4. Footer -->
+  <footer class="site-footer">
+    <p class="footer-text">&copy; 2026 Q-Napse. Quantum Machine Learning &amp; Algorithms.</p>
+  </footer>
+
+  <script>
+    (function () {
+      /* ===== 1. Navbar Scroll Effect ===== */
+      const topNav = document.getElementById('top-nav');
+      const onScroll = () => {
+        if (window.scrollY > 36) {
+          topNav.classList.add('scrolled');
+        } else {
+          topNav.classList.remove('scrolled');
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      /* ===== 2. Intersection Observer for Reveal ===== */
+      const revealEls = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+      revealEls.forEach((el) => revealObserver.observe(el));
+
+      /* ===== 3. HTML5 Canvas: Stars + Quantum Waves + Synapse Network ===== */
+      const canvas = document.getElementById('quantum-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const mouse = { x: -9999, y: -9999, active: false };
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        mouse.active = true;
+      }, { passive: true });
+      window.addEventListener('mouseleave', () => {
+        mouse.active = false;
+      });
+
+      let stars = [];
+      let nodes = [];
+
+      function initParticles() {
+        const isMobile = width < 768;
+        const starCount = isMobile ? 65 : 130;
+        const nodeCount = isMobile ? 24 : 48;
+
+        stars = Array.from({ length: starCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.3 + 0.35,
+          alpha: Math.random() * 0.65 + 0.2,
+          twinkleSpeed: Math.random() * 0.018 + 0.005,
+          phase: Math.random() * Math.PI * 2,
+        }));
+
+        nodes = Array.from({ length: nodeCount }, (_, idx) => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.32,
+          vy: (Math.random() - 0.5) * 0.32,
+          r: Math.random() * 1.8 + 1.2,
+          hue: idx % 3 === 0 ? 'violet' : idx % 3 === 1 ? 'indigo' : 'cyan',
+          pulsePhase: Math.random() * Math.PI * 2,
+        }));
+      }
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initParticles();
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      let time = 0;
+
+      function drawQuantumWaves() {
+        const waves = [
+          { yRatio: 0.36, amp: 34, freq: 0.0042, speed: 0.009, color: 'rgba(0, 240, 255, 0.075)', width: 1.4 },
+          { yRatio: 0.52, amp: 46, freq: 0.0031, speed: -0.007, color: 'rgba(138, 43, 226, 0.075)', width: 1.5 },
+          { yRatio: 0.68, amp: 28, freq: 0.0052, speed: 0.011, color: 'rgba(79, 70, 229, 0.07)', width: 1.2 },
+        ];
+
+        waves.forEach((w, i) => {
+          ctx.beginPath();
+          const baseY = height * w.yRatio;
+          for (let x = 0; x <= width; x += 14) {
+            const modulation = Math.sin(x * 0.0015 + time * 0.005 + i) * 0.5 + 0.8;
+            const y = baseY + Math.sin(x * w.freq + time * w.speed + i * 2) * w.amp * modulation;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = w.color;
+          ctx.lineWidth = w.width;
+          ctx.stroke();
+        });
+      }
+
+      function render() {
+        time += 1;
+        ctx.clearRect(0, 0, width, height);
+
+        // 1. Twinkling Starfield
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          const twinkle = 0.55 + 0.45 * Math.sin(time * s.twinkleSpeed + s.phase);
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(225, 238, 255, ${(s.alpha * twinkle).toFixed(3)})`;
+          ctx.fill();
+        }
+
+        // 2. Quantum Probability Waves
+        drawQuantumWaves();
+
+        // 3. Drifting Quantum Synapse Network
+        const maxDist = width < 768 ? 125 : 165;
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+
+          if (n.x < -20) n.x = width + 20;
+          if (n.x > width + 20) n.x = -20;
+          if (n.y < -20) n.y = height + 20;
+          if (n.y > height + 20) n.y = -20;
+
+          // Subtle mouse field perturbation
+          if (mouse.active) {
+            const dxM = mouse.x - n.x;
+            const dyM = mouse.y - n.y;
+            const distM = Math.hypot(dxM, dyM);
+            if (distM < 180 && distM > 1) {
+              n.x -= (dxM / distM) * 0.25;
+              n.y -= (dyM / distM) * 0.25;
+            }
+          }
+
+          // Connect nearby nodes like quantum synapses
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dx = n.x - m.x;
+            const dy = n.y - m.y;
+            const dist = Math.hypot(dx, dy);
+
+            if (dist < maxDist) {
+              const alpha = (1 - dist / maxDist) * 0.22;
+              const grad = ctx.createLinearGradient(n.x, n.y, m.x, m.y);
+              grad.addColorStop(0, `rgba(0, 240, 255, ${alpha.toFixed(3)})`);
+              grad.addColorStop(1, `rgba(138, 43, 226, ${alpha.toFixed(3)})`);
+
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.strokeStyle = grad;
+              ctx.lineWidth = 0.85;
+              ctx.stroke();
+            }
+          }
+
+          // Node glow point
+          const pulse = 0.65 + 0.35 * Math.sin(time * 0.03 + n.pulsePhase);
+          const colorStr =
+            n.hue === 'cyan'
+              ? `rgba(0, 240, 255, ${(0.55 * pulse).toFixed(3)})`
+              : n.hue === 'violet'
+              ? `rgba(138, 43, 226, ${(0.55 * pulse).toFixed(3)})`
+              : `rgba(79, 70, 229, ${(0.55 * pulse).toFixed(3)})`;
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = colorStr;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      requestAnimationFrame(render);
+
+      /* ===== 4. Team Quantum Synapse Interactive Bridge ===== */
+      const teamStage = document.getElementById('team-stage');
+      const synapseSvg = document.getElementById('synapse-svg');
+      const memberCards = Array.from(document.querySelectorAll('.member-card'));
+      let linePairs = [];
+
+      function buildSynapseBridge() {
+        // Clear old paths except <defs>
+        Array.from(synapseSvg.querySelectorAll('path')).forEach((p) => p.remove());
+        linePairs = [];
+
+        const stageRect = teamStage.getBoundingClientRect();
+        if (stageRect.width === 0) return;
+
+        const centers = memberCards.map((card) => {
+          const nodeWrap = card.querySelector('.member-node-wrap');
+          const r = nodeWrap.getBoundingClientRect();
+          return {
+            x: r.left - stageRect.left + r.width / 2,
+            y: r.top - stageRect.top + r.height / 2,
+          };
+        });
+
+        // Connect sequential pairs and skip-one quantum entanglement arcs
+        const connections = [];
+        for (let i = 0; i < centers.length - 1; i++) {
+          connections.push([i, i + 1, 0]);
+        }
+        for (let i = 0; i < centers.length - 2; i++) {
+          connections.push([i, i + 2, -26]);
+        }
+
+        connections.forEach(([a, b, arcOffset]) => {
+          const p1 = centers[a];
+          const p2 = centers[b];
+          const mx = (p1.x + p2.x) / 2;
+          const my = (p1.y + p2.y) / 2 + arcOffset;
+          const d = arcOffset === 0
+            ? `M ${p1.x} ${p1.y} L ${p2.x} ${p2.y}`
+            : `M ${p1.x} ${p1.y} Q ${mx} ${my} ${p2.x} ${p2.y}`;
+
+          const basePath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          basePath.setAttribute('d', d);
+          basePath.setAttribute('class', 'synapse-base-line');
+          synapseSvg.appendChild(basePath);
+
+          const activePath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          activePath.setAttribute('d', d);
+          activePath.setAttribute('class', 'synapse-active-line');
+          activePath.setAttribute('stroke', 'url(#synapseGrad)');
+          activePath.setAttribute('stroke-dasharray', '10 4');
+          synapseSvg.appendChild(activePath);
+
+          linePairs.push({ a, b, activePath });
+        });
+      }
+
+      memberCards.forEach((card, idx) => {
+        card.addEventListener('mouseenter', () => {
+          memberCards.forEach((c) => c.classList.remove('is-active', 'is-linked'));
+          card.classList.add('is-active');
+
+          linePairs.forEach(({ a, b, activePath }) => {
+            if (a === idx || b === idx) {
+              activePath.classList.add('is-lit');
+              const neighborIdx = a === idx ? b : a;
+              memberCards[neighborIdx].classList.add('is-linked');
+            } else {
+              activePath.classList.remove('is-lit');
+            }
+          });
+        });
+
+        card.addEventListener('mouseleave', () => {
+          memberCards.forEach((c) => c.classList.remove('is-active', 'is-linked'));
+          linePairs.forEach(({ activePath }) => activePath.classList.remove('is-lit'));
+        });
+      });
+
+      window.addEventListener('resize', buildSynapseBridge);
+      window.addEventListener('load', buildSynapseBridge);
+      // Also rebuild after fonts/reveal settle
+      setTimeout(buildSynapseBridge, 350);
+    })();
+  </script>
+</body>
+</html>

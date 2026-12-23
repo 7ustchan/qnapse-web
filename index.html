@@ -93,7 +93,7 @@
 
     /* Content Sections inside views */
     .section { padding: 7rem 0 4.5rem; position: relative; }
-    .section-header { text-align: center; margin-bottom: 3.2rem; }
+    .section-header { text-align: center; margin-bottom: 3rem; }
     .section-eyebrow { display: inline-block; font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cyan); margin-bottom: 0.75rem; }
     .section-title { font-family: var(--font-display); font-size: clamp(1.85rem, 3.6vw, 2.6rem); font-weight: 700; color: var(--text-primary); }
 
@@ -112,17 +112,24 @@
     .research-card { display: flex; flex-direction: column; justify-content: space-between; }
     .research-metric { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid rgba(148,179,255,0.12); font-family: var(--font-mono); font-size: 0.78rem; color: var(--cyan); }
 
-    /* Paper Review */
-    .paper-card { padding: 2.5rem 2.4rem; border-radius: 22px; background: linear-gradient(155deg, rgba(16,23,43,0.72) 0%, rgba(8,12,24,0.62) 100%); border: 1px solid rgba(0,240,255,0.22); backdrop-filter: blur(18px); box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
-    .paper-meta { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.2rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); }
-    .paper-tldr { padding: 1rem 1.2rem; border-radius: 12px; background: rgba(0,240,255,0.06); border-left: 3px solid var(--cyan); color: #DCE7FF; font-size: 1rem; line-height: 1.75; margin: 1.2rem 0 1.8rem; word-break: keep-all; }
-    .paper-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin-bottom: 1.8rem; }
-    .paper-step-box { padding: 1.25rem; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(148,179,255,0.12); }
-    .paper-step-title { font-family: var(--font-display); font-size: 1.02rem; font-weight: 700; color: var(--cyan); margin-bottom: 0.5rem; }
-    .paper-step-desc { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.65; word-break: keep-all; }
-    .paper-stats { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.8rem; }
-    .stat-pill { padding: 0.45rem 0.95rem; border-radius: 999px; background: rgba(138,43,226,0.14); border: 1px solid rgba(138,43,226,0.35); font-family: var(--font-mono); font-size: 0.78rem; color: #E2D4FF; }
-    .paper-links { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+    /* Paper Review (Detailed) */
+    .paper-card { padding: 2.6rem 2.5rem; border-radius: 22px; background: linear-gradient(155deg, rgba(16,23,43,0.74) 0%, rgba(8,12,24,0.64) 100%); border: 1px solid rgba(0,240,255,0.22); backdrop-filter: blur(18px); box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
+    .paper-meta { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.3rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); }
+    .paper-tldr { padding: 1.15rem 1.35rem; border-radius: 12px; background: rgba(0,240,255,0.06); border-left: 3px solid var(--cyan); color: #DCE7FF; font-size: 1.01rem; line-height: 1.78; margin: 1.2rem 0 2rem; word-break: keep-all; }
+    .paper-subhead { font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; color: var(--text-primary); margin: 2rem 0 0.95rem; display: flex; align-items: center; gap: 0.5rem; }
+    .paper-subhead::before { content: ""; display: inline-block; width: 4px; height: 16px; border-radius: 2px; background: linear-gradient(to bottom, var(--cyan), var(--violet)); }
+    .paper-steps-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
+    .paper-step-box { padding: 1.35rem; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(148,179,255,0.12); }
+    .paper-step-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--cyan); margin-bottom: 0.55rem; }
+    .paper-step-desc { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7; word-break: keep-all; }
+    .paper-step-desc code { font-family: var(--font-mono); font-size: 0.84em; color: #C7F9FF; background: rgba(0,240,255,0.08); padding: 0.1rem 0.35rem; border-radius: 4px; }
+    .paper-compare-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
+    .compare-box { padding: 1.25rem; border-radius: 14px; background: rgba(138,43,226,0.06); border: 1px solid rgba(138,43,226,0.22); }
+    .compare-title { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 600; color: #D8B4FE; margin-bottom: 0.45rem; }
+    .compare-desc { font-size: 0.89rem; color: var(--text-secondary); line-height: 1.65; word-break: keep-all; }
+    .paper-stats { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.6rem; }
+    .stat-pill { padding: 0.48rem 1rem; border-radius: 999px; background: rgba(138,43,226,0.14); border: 1px solid rgba(138,43,226,0.35); font-family: var(--font-mono); font-size: 0.78rem; color: #E2D4FF; }
+    .paper-connection { margin-top: 1.8rem; padding: 1.25rem 1.4rem; border-radius: 14px; background: rgba(79,70,229,0.09); border: 1px solid rgba(79,70,229,0.3); font-size: 0.94rem; color: #DCE7FF; line-height: 1.75; word-break: keep-all; }
 
     /* Team Members */
     .team-stage { position: relative; padding: 1rem 0; }
@@ -143,8 +150,8 @@
     .site-footer { position: relative; z-index: 10; border-top: 1px solid rgba(148,179,255,0.1); background: rgba(5,7,14,0.8); padding: 1.6rem 1.5rem; text-align: center; }
     .footer-text { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); }
 
-    @media (max-width: 1024px) { .research-grid { grid-template-columns: 1fr; } .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (max-width: 860px) { .identity-grid, .paper-steps { grid-template-columns: 1fr; } .paper-card { padding: 1.8rem 1.4rem; } }
+    @media (max-width: 1024px) { .research-grid, .paper-compare-grid { grid-template-columns: 1fr; } .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 860px) { .identity-grid, .paper-steps-4 { grid-template-columns: 1fr; } .paper-card { padding: 1.8rem 1.4rem; } }
     @media (max-width: 640px) {
       .top-nav { padding: 0.9rem 1.15rem; }
       .btn { width: 100%; max-width: 280px; }
@@ -266,7 +273,7 @@
       </div>
     </section>
 
-    <!-- 03. Paper Review View -->
+    <!-- 03. Paper Review View (Detailed, No External Buttons) -->
     <section id="view-paper-review" class="page-view">
       <div class="section">
         <div class="container">
@@ -280,31 +287,57 @@
             <div class="paper-meta">
               <span>Seongwook Shin (QuMLa, Sejong Univ.) · Ryan Sweke · Jens Eisert</span>
             </div>
+
             <p class="paper-tldr">
-              <strong>한 줄 요약:</strong> 양자 회로 내부의 복잡한 상태를 일일이 시뮬레이션하지 않고, <strong>입력-출력 관계(양자 함수) 자체를 압축해 고전 컴퓨터로 똑같이 흉내 내는 '고전 대리인(Classical Surrogate)'</strong>을 만드는 <strong>FTCI</strong> 알고리즘을 제안한 논문입니다.
+              <strong>한 줄 요약:</strong> 복잡한 양자 회로의 상태 진화를 일일이 시뮬레이션하는 대신, <strong>입력 파라미터(x)와 출력 기댓값(f<sub>Q</sub>(x)) 사이의 함수 관계 자체를 텐서 네트워크로 압축</strong>해 고전 컴퓨터에서 똑같이 재현하는 <strong>고전 대리인(Classical Surrogate)</strong> 알고리즘 <strong>FTCI(Function Tensor Cross Interpolation)</strong>를 제안한 논문입니다. 한 번 학습해 두면 이후에는 양자 컴퓨터를 다시 켜지 않고도 빠르게 예측할 수 있습니다.
             </p>
-            <div class="paper-steps">
+
+            <h4 class="paper-subhead">FTCI 작동 원리 (4단계 쉬운 정리)</h4>
+            <div class="paper-steps-4">
               <div class="paper-step-box">
                 <div class="paper-step-title">01. 양자 함수 (Quantum Function)</div>
-                <p class="paper-step-desc">고전 파라미터 x를 넣으면 양자 회로를 거쳐 기댓값을 뱉어내는 블랙박스입니다. QML 모델 추론이나 해밀토니안 시뮬레이션이 대표적입니다.</p>
+                <p class="paper-step-desc">외부의 고전 파라미터 <code>x</code>를 게이트 회전각으로 넣어주고, 마지막에 관측량 <code>O</code>의 기댓값을 출력하는 전체 과정을 하나의 블랙박스 함수 <code>f<sub>Q</sub>(x) = Tr{C(x)[ρ]O}</code>로 정의합니다. 해밀토니안 시뮬레이션, 변분 QML 모델 추론, BQP 결정 문제까지 모두 이 틀 안에 들어옵니다.</p>
               </div>
               <div class="paper-step-box">
-                <div class="paper-step-title">02. 문제점 (지수 폭발)</div>
-                <p class="paper-step-desc">양자 함수는 삼각함수(푸리에 기저)들의 합으로 쓸 수 있지만, 변수가 늘수록 필요한 계수가 지수적으로 늘어나 직접 구하기 어렵습니다.</p>
+                <div class="paper-step-title">02. 푸리에 기저와 지수 폭발</div>
+                <p class="paper-step-desc">양자 함수는 게이트 생성자(Generator)의 고유값 차이에서 나오는 삼각함수들, 즉 <strong>함수 사전(Function Dictionary)</strong>들의 곱과 <strong>계수 텐서(C)</strong>의 내적으로 표현됩니다. 문제는 파라미터 개수 <code>L</code>이 늘어날수록 필요한 계수 개수가 <code>O(D<sup>L</sup>)</code>으로 지수 폭발해 직접 구할 수 없다는 점입니다.</p>
               </div>
               <div class="paper-step-box">
-                <div class="paper-step-title">03. 해결책 (FTCI 압축)</div>
-                <p class="paper-step-desc">가상 텐서(F)를 쿼리해 TCI 알고리즘으로 핵심 뼈대만 MPS 형태로 압축합니다. 희소성(Sparsity) 가정 없이도 적은 샘플로 복원할 수 있습니다.</p>
+                <div class="paper-step-title">03. 가상 텐서(F)와 TCI 교차 보간</div>
+                <p class="paper-step-desc">우리는 계수 텐서 <code>C</code>를 직접 볼 수 없고 함수값만 쿼리할 수 있습니다. 이를 해결하기 위해 보조 입력 격자를 대입해 <strong>가상 텐서 F</strong>를 정의합니다. 이후 <strong>TCI</strong> 알고리즘으로 필요한 원소만 선택적으로 쿼리해 <code>F</code>를 낮은 본드 차원(<code>χ</code>)의 MPS 형태로 효율적으로 압축합니다.</p>
+              </div>
+              <div class="paper-step-box">
+                <div class="paper-step-title">04. 의사역행렬 복원 및 예측</div>
+                <p class="paper-step-desc">압축된 <code>F̃</code>의 각 다리에 로컬 기저 행렬의 의사역행렬 <code>V<sup>(k)+</sup></code>을 곱해 근사 계수 텐서 <code>C̃</code>를 복원합니다. 최종적으로 이 <code>C̃</code>와 원래의 함수 사전을 결합하면, 고전 컴퓨터에서 연속 도메인 입력에 대해 즉시 값을 계산하는 대리 함수 <code>f̃<sub>Q</sub>(x)</code>가 완성됩니다.</p>
               </div>
             </div>
+
+            <h4 class="paper-subhead">기존 기법과 무엇이 다른가?</h4>
+            <div class="paper-compare-grid">
+              <div class="compare-box">
+                <div class="compare-title">vs. 푸리에·TMK·RFF 기법</div>
+                <p class="compare-desc">기존 기법은 계수가 드문드문(Sparse) 있거나 저차항에 몰려 있어야만 잘 작동합니다. 반면 FTCI는 계수가 넓게 퍼져 있어도 <strong>MPS 본드 차원(χ)만 작으면</strong> 효율적으로 학습합니다.</p>
+              </div>
+              <div class="compare-box">
+                <div class="compare-title">vs. Classical Shadows</div>
+                <p class="compare-desc">섀도우는 단일 양자 상태의 관측량을 예측하는 데 초점을 맞추며 전역 관측량에 불리합니다. FTCI는 파라미터에 따라 변하는 <strong>양자 과정 전체</strong>를 다루며, 관측량 크기보다 계수 텐서의 얽힘에 의해 성능이 결정됩니다.</p>
+              </div>
+              <div class="compare-box">
+                <div class="compare-title">vs. 직접 고전 시뮬레이션</div>
+                <p class="compare-desc">내부 게이트 구조를 모두 알아야 하는 시뮬레이션과 달리, FTCI는 인코딩 생성자와 전처리 함수만 알면 나머지는 <strong>블랙박스</strong>로 취급합니다. 중간 상태가 복잡해도 최종 입출력 함수만 단순하면 학습할 수 있습니다.</p>
+              </div>
+            </div>
+
+            <h4 class="paper-subhead">핵심 실험 결과</h4>
             <div class="paper-stats">
-              <span class="stat-pill">QCNN 32큐비트 오차 ~10⁻¹³</span>
-              <span class="stat-pill">140억 개 기저(L=12) 머신 정밀도 복원</span>
-              <span class="stat-pill">오버샘플링(α=2,3)으로 샷 노이즈 방어</span>
+              <span class="stat-pill">합성 데이터: 기저 7¹²(약 140억 개) 머신 정밀도 복원</span>
+              <span class="stat-pill">QCNN: 최대 32큐비트 모델 오차 ~10⁻¹³ 달성</span>
+              <span class="stat-pill">Heisenberg 체인: n=16 동역학 상대 오차 0.4% 미만</span>
+              <span class="stat-pill">샷 노이즈 방어: 오버샘플링(α=2, 3) 시 안정적 수렴</span>
             </div>
-            <div class="paper-links">
-              <a href="https://github.com/wookshin26/ftci" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><span>FTCI Code &amp; Studio</span><span>↗</span></a>
-              <a href="https://qumla.github.io/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><span>QuMLa Lab</span><span>↗</span></a>
+
+            <div class="paper-connection">
+              <strong>Q-Napse 연구와의 연결고리:</strong> 이 논문에서 양자 회로의 데이터 인코딩 구조(Feature Map)는 그대로 <strong>함수 사전(Φ<sup>(k)</sup>(x))</strong>이 됩니다. 또한 샷 노이즈가 섞인 실제 환경에서도 보조 샘플 수(오버샘플링 계수 α)를 2~3배로 늘리면 역행렬 오차 증폭이 <code>10³⁹</code> 수준에서 급감한다는 결과는, 우리 팀이 다루는 <strong>경량 인코딩 설계(Track 01) 및 NISQ 노이즈 완화(Track 02)</strong> 연구와 직결되는 핵심 인사이트입니다.
             </div>
           </article>
         </div>
@@ -414,112 +447,3 @@
       }
 
       navTabs.forEach((tab) => {
-        tab.addEventListener('click', (e) => {
-          e.preventDefault();
-          const target = tab.dataset.target;
-          if (target) switchPage(target);
-        });
-      });
-
-      /* 3. Background Canvas */
-      const canvas = document.getElementById('quantum-canvas');
-      const ctx = canvas.getContext('2d');
-      let width = 0, height = 0, stars = [], nodes = [], time = 0;
-
-      function resizeCanvas() {
-        width = window.innerWidth;
-        height = window.innerHeight;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        stars = Array.from({ length: width < 768 ? 60 : 120 }, () => ({
-          x: Math.random() * width, y: Math.random() * height, r: Math.random() * 1.3 + 0.35,
-          alpha: Math.random() * 0.65 + 0.2, speed: Math.random() * 0.018 + 0.005, phase: Math.random() * Math.PI * 2
-        }));
-        nodes = Array.from({ length: width < 768 ? 22 : 44 }, (_, i) => ({
-          x: Math.random() * width, y: Math.random() * height, vx: (Math.random() - 0.5) * 0.32,
-          vy: (Math.random() - 0.5) * 0.32, r: Math.random() * 1.8 + 1.2, hue: i % 2 === 0 ? '0,240,255' : '138,43,226'
-        }));
-      }
-      window.addEventListener('resize', resizeCanvas);
-      resizeCanvas();
-
-      function render() {
-        time += 1;
-        ctx.clearRect(0, 0, width, height);
-        stars.forEach((s) => {
-          const a = s.alpha * (0.55 + 0.45 * Math.sin(time * s.speed + s.phase));
-          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(225,238,255,${a.toFixed(3)})`; ctx.fill();
-        });
-        const maxDist = width < 768 ? 120 : 160;
-        for (let i = 0; i < nodes.length; i++) {
-          const n = nodes[i];
-          n.x = (n.x + n.vx + width) % width;
-          n.y = (n.y + n.vy + height) % height;
-          for (let j = i + 1; j < nodes.length; j++) {
-            const m = nodes[j];
-            const dist = Math.hypot(n.x - m.x, n.y - m.y);
-            if (dist < maxDist) {
-              ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, m.y);
-              ctx.strokeStyle = `rgba(0,240,255,${((1 - dist / maxDist) * 0.2).toFixed(3)})`;
-              ctx.lineWidth = 0.85; ctx.stroke();
-            }
-          }
-          ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${n.hue},0.55)`; ctx.fill();
-        }
-        requestAnimationFrame(render);
-      }
-      requestAnimationFrame(render);
-
-      /* 4. Team Synapse Bridge */
-      const teamStage = document.getElementById('team-stage');
-      const synapseSvg = document.getElementById('synapse-svg');
-      const memberCards = Array.from(document.querySelectorAll('.member-card'));
-      let linePairs = [];
-
-      function buildSynapseBridge() {
-        Array.from(synapseSvg.querySelectorAll('path')).forEach((p) => p.remove());
-        linePairs = [];
-        const stageRect = teamStage.getBoundingClientRect();
-        if (!stageRect.width) return;
-        const centers = memberCards.map((c) => {
-          const r = c.querySelector('.member-node-wrap').getBoundingClientRect();
-          return { x: r.left - stageRect.left + r.width / 2, y: r.top - stageRect.top + r.height / 2 };
-        });
-        for (let i = 0; i < centers.length - 1; i++) {
-          const d = `M ${centers[i].x} ${centers[i].y} L ${centers[i+1].x} ${centers[i+1].y}`;
-          const base = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-          base.setAttribute('d', d); base.setAttribute('class', 'synapse-base-line');
-          synapseSvg.appendChild(base);
-          const act = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-          act.setAttribute('d', d); act.setAttribute('class', 'synapse-active-line');
-          act.setAttribute('stroke', 'url(#synapseGrad)'); act.setAttribute('stroke-dasharray', '10 4');
-          synapseSvg.appendChild(act);
-          linePairs.push({ a: i, b: i + 1, act });
-        }
-      }
-
-      memberCards.forEach((card, idx) => {
-        card.addEventListener('mouseenter', () => {
-          memberCards.forEach((c) => c.classList.remove('is-active', 'is-linked'));
-          card.classList.add('is-active');
-          linePairs.forEach(({ a, b, act }) => {
-            if (a === idx || b === idx) {
-              act.classList.add('is-lit');
-              memberCards[a === idx ? b : a].classList.add('is-linked');
-            } else { act.classList.remove('is-lit'); }
-          });
-        });
-        card.addEventListener('mouseleave', () => {
-          memberCards.forEach((c) => c.classList.remove('is-active', 'is-linked'));
-          linePairs.forEach(({ act }) => act.classList.remove('is-lit'));
-        });
-      });
-      window.addEventListener('resize', buildSynapseBridge);
-    })();
-  </script>
-</body>
-</html>

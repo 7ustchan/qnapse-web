@@ -27,8 +27,8 @@
       --font-mono: 'JetBrains Mono', monospace;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background: var(--bg-void); color: var(--text-primary); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-    body { position: relative; min-height: 100vh; overflow-x: hidden; background: var(--bg-void); line-height: 1.65; }
+    html { background: var(--bg-void); color: var(--text-primary); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+    body { position: relative; min-height: 100vh; overflow-x: hidden; background: var(--bg-void); line-height: 1.65; display: flex; flex-direction: column; }
 
     /* Deep Space Nebula */
     .nebula-backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
@@ -42,10 +42,9 @@
     .quantum-vignette { position: fixed; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle at 50% 45%, transparent 35%, rgba(5,7,14,0.72) 100%); }
 
     /* Top Navigation (Left Hamburger + Brand) */
-    .top-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: 1.1rem 2rem; display: flex; align-items: center; justify-content: flex-start; gap: 1rem; transition: background 0.35s ease, border-color 0.35s ease; border-bottom: 1px solid transparent; }
-    .top-nav.scrolled { background: rgba(5,7,14,0.78); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom-color: rgba(148,179,255,0.1); }
+    .top-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: 1.1rem 2rem; display: flex; align-items: center; justify-content: flex-start; gap: 1rem; background: rgba(5,7,14,0.68); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(148,179,255,0.1); }
     .menu-dropdown { position: relative; display: inline-flex; align-items: center; }
-    .menu-toggle-btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.62rem 0.68rem; border-radius: 10px; background: rgba(13,20,38,0.75); border: 1px solid rgba(0,240,255,0.3); cursor: pointer; backdrop-filter: blur(12px); transition: all 0.25s ease; }
+    .menu-toggle-btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.62rem 0.68rem; border-radius: 10px; background: rgba(13,20,38,0.75); border: 1px solid rgba(0,240,255,0.3); cursor: pointer; transition: all 0.25s ease; }
     .menu-toggle-btn:hover { border-color: var(--cyan); background: rgba(18,28,52,0.9); box-shadow: 0 0 18px rgba(0,240,255,0.28); }
     .hamburger-bars { display: flex; flex-direction: column; justify-content: space-between; width: 19px; height: 13px; }
     .hamburger-bars span { display: block; width: 100%; height: 2px; border-radius: 2px; background: var(--text-primary); transition: transform 0.25s ease, opacity 0.2s ease, background 0.25s ease; }
@@ -54,39 +53,47 @@
     .menu-dropdown.is-open .hamburger-bars span:nth-child(2) { opacity: 0; }
     .menu-dropdown.is-open .hamburger-bars span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
 
-    .menu-panel { position: absolute; top: calc(100% + 0.65rem); left: 0; min-width: 220px; padding: 0.55rem; border-radius: 14px; background: rgba(9,14,28,0.94); border: 1px solid rgba(148,179,255,0.22); backdrop-filter: blur(18px); box-shadow: 0 18px 40px rgba(0,0,0,0.65), 0 0 26px rgba(0,240,255,0.14); display: flex; flex-direction: column; gap: 0.25rem; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: all 0.25s cubic-bezier(0.16,1,0.3,1); }
+    .menu-panel { position: absolute; top: calc(100% + 0.65rem); left: 0; min-width: 225px; padding: 0.55rem; border-radius: 14px; background: rgba(9,14,28,0.96); border: 1px solid rgba(148,179,255,0.22); backdrop-filter: blur(18px); box-shadow: 0 18px 40px rgba(0,0,0,0.65), 0 0 26px rgba(0,240,255,0.14); display: flex; flex-direction: column; gap: 0.25rem; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: all 0.25s cubic-bezier(0.16,1,0.3,1); }
     .menu-dropdown.is-open .menu-panel { opacity: 1; visibility: visible; transform: translateY(0); }
-    .menu-panel a { display: flex; align-items: center; justify-content: space-between; padding: 0.68rem 0.95rem; border-radius: 9px; color: var(--text-secondary); text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: background 0.2s ease, color 0.2s ease; }
-    .menu-panel a:hover { background: rgba(0,240,255,0.12); color: var(--cyan); }
+    .menu-panel a { display: flex; align-items: center; justify-content: space-between; padding: 0.68rem 0.95rem; border-radius: 9px; color: var(--text-secondary); text-decoration: none; font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
+    .menu-panel a:hover, .menu-panel a.is-current { background: rgba(0,240,255,0.12); color: var(--cyan); }
     .menu-num { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
-    .menu-panel a:hover .menu-num { color: var(--cyan); }
+    .menu-panel a:hover .menu-num, .menu-panel a.is-current .menu-num { color: var(--cyan); }
 
-    .brand-link { display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none; color: var(--text-primary); font-family: var(--font-display); font-weight: 700; font-size: 1.12rem; letter-spacing: -0.02em; }
+    .brand-link { display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none; color: var(--text-primary); font-family: var(--font-display); font-weight: 700; font-size: 1.12rem; letter-spacing: -0.02em; cursor: pointer; }
     .brand-emblem { width: 32px; height: 32px; border-radius: 10px; box-shadow: 0 0 14px rgba(0,240,255,0.18); transition: transform 0.3s ease; }
     .brand-link:hover .brand-emblem { transform: scale(1.06); }
 
-    main { position: relative; z-index: 10; }
+    /* SPA View Switching */
+    main { position: relative; z-index: 10; flex: 1; display: flex; flex-direction: column; }
+    .page-view { display: none; width: 100%; min-height: calc(100vh - 76px); animation: pageFadeIn 0.38s cubic-bezier(0.16,1,0.3,1) both; }
+    .page-view.is-active { display: flex; flex-direction: column; justify-content: center; }
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
     .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
 
     /* Hero */
-    .hero-section { position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6rem 1.5rem 4.5rem; }
-    .hero-badge { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.45rem 1.05rem; border-radius: 999px; background: rgba(13,20,38,0.65); border: 1px solid rgba(0,240,255,0.28); backdrop-filter: blur(12px); font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.14em; color: var(--cyan); margin-bottom: 1.85rem; animation: fadeUp 0.8s ease both; }
+    .hero-section { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6.5rem 1.5rem 4rem; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.45rem 1.05rem; border-radius: 999px; background: rgba(13,20,38,0.65); border: 1px solid rgba(0,240,255,0.28); backdrop-filter: blur(12px); font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.14em; color: var(--cyan); margin-bottom: 1.85rem; }
     .badge-pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); animation: pulseGlow 2.2s infinite; }
     @keyframes pulseGlow { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.75); } }
-    .hero-title { font-family: var(--font-display); font-size: clamp(3.6rem, 10vw, 6.8rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.04em; margin-bottom: 1.1rem; background: linear-gradient(135deg, #FFFFFF 0%, #B8F8FF 32%, #00F0FF 58%, #A36BFF 86%, #6B66FF 100%); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 34px rgba(0,240,255,0.24)); animation: fadeUp 0.9s ease 0.1s both, shimmerGradient 9s ease infinite; }
+    .hero-title { font-family: var(--font-display); font-size: clamp(3.6rem, 10vw, 6.8rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.04em; margin-bottom: 1.1rem; background: linear-gradient(135deg, #FFFFFF 0%, #B8F8FF 32%, #00F0FF 58%, #A36BFF 86%, #6B66FF 100%); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 34px rgba(0,240,255,0.24)); animation: shimmerGradient 9s ease infinite; }
     @keyframes shimmerGradient { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-    .hero-subtitle { font-family: var(--font-display); font-size: clamp(1.05rem, 2.2vw, 1.45rem); font-weight: 500; color: #DCE7FF; max-width: 740px; margin-bottom: 1.3rem; animation: fadeUp 0.9s ease 0.2s both; }
-    .hero-desc { font-size: clamp(0.95rem, 1.5vw, 1.08rem); color: var(--text-secondary); max-width: 680px; line-height: 1.78; word-break: keep-all; margin-bottom: 2.75rem; animation: fadeUp 0.9s ease 0.3s both; }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; animation: fadeUp 0.9s ease 0.4s both; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; padding: 0.88rem 1.75rem; border-radius: 12px; font-family: var(--font-display); font-size: 0.94rem; font-weight: 600; text-decoration: none; transition: all 0.28s ease; }
+    .hero-subtitle { font-family: var(--font-display); font-size: clamp(1.05rem, 2.2vw, 1.45rem); font-weight: 500; color: #DCE7FF; max-width: 740px; margin-bottom: 1.3rem; }
+    .hero-desc { font-size: clamp(0.95rem, 1.5vw, 1.08rem); color: var(--text-secondary); max-width: 680px; line-height: 1.78; word-break: keep-all; margin-bottom: 2.75rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; padding: 0.88rem 1.75rem; border-radius: 12px; font-family: var(--font-display); font-size: 0.94rem; font-weight: 600; text-decoration: none; cursor: pointer; border: none; transition: all 0.28s ease; }
     .btn-primary { color: #040812; background: linear-gradient(135deg, #00F0FF 0%, #5CE1FF 50%, #7C73FF 100%); box-shadow: 0 0 28px rgba(0,240,255,0.32); }
     .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 38px rgba(0,240,255,0.55); }
     .btn-ghost { color: var(--text-primary); background: rgba(13,19,36,0.58); border: 1px solid rgba(148,179,255,0.24); backdrop-filter: blur(14px); }
     .btn-ghost:hover { transform: translateY(-3px); border-color: rgba(138,43,226,0.65); box-shadow: 0 0 26px rgba(138,43,226,0.32); }
 
-    /* Shared Sections */
-    .section { padding: 6.2rem 0; position: relative; }
-    .section-header { text-align: center; margin-bottom: 3.4rem; }
+    /* Content Sections inside views */
+    .section { padding: 7rem 0 4.5rem; position: relative; }
+    .section-header { text-align: center; margin-bottom: 3.2rem; }
     .section-eyebrow { display: inline-block; font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cyan); margin-bottom: 0.75rem; }
     .section-title { font-family: var(--font-display); font-size: clamp(1.85rem, 3.6vw, 2.6rem); font-weight: 700; color: var(--text-primary); }
 
@@ -118,7 +125,6 @@
     .paper-links { display: flex; flex-wrap: wrap; gap: 0.9rem; }
 
     /* Team Members */
-    .team-section { padding-bottom: 7.5rem; }
     .team-stage { position: relative; padding: 1rem 0; }
     .synapse-bridge-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
     .synapse-base-line { stroke: rgba(148,179,255,0.14); stroke-width: 1.25; stroke-dasharray: 4 6; fill: none; }
@@ -134,19 +140,15 @@
     .member-card.is-active .member-node-wrap { border-color: var(--cyan); box-shadow: 0 0 24px rgba(0,240,255,0.42); }
     .member-card.is-linked { border-color: rgba(138,43,226,0.48); box-shadow: 0 0 24px rgba(138,43,226,0.2); }
 
-    .site-footer { position: relative; z-index: 10; border-top: 1px solid rgba(148,179,255,0.1); background: rgba(5,7,14,0.8); padding: 2rem 1.5rem; text-align: center; }
+    .site-footer { position: relative; z-index: 10; border-top: 1px solid rgba(148,179,255,0.1); background: rgba(5,7,14,0.8); padding: 1.6rem 1.5rem; text-align: center; }
     .footer-text { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); }
-
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
-    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.75s ease, transform 0.75s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 1024px) { .research-grid { grid-template-columns: 1fr; } .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 860px) { .identity-grid, .paper-steps { grid-template-columns: 1fr; } .paper-card { padding: 1.8rem 1.4rem; } }
     @media (max-width: 640px) {
       .top-nav { padding: 0.9rem 1.15rem; }
       .btn { width: 100%; max-width: 280px; }
-      .section { padding: 4.5rem 0; }
+      .section { padding: 5.8rem 0 3.5rem; }
       .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.95rem; }
       .member-card:last-child { grid-column: span 2; max-width: 220px; width: 100%; justify-self: center; }
     }
@@ -168,13 +170,14 @@
         <span class="hamburger-bars" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
       <nav class="menu-panel" aria-label="Primary Navigation">
-        <a href="#identity"><span>Identity &amp; Vision</span><span class="menu-num">01</span></a>
-        <a href="#research"><span>Core Research</span><span class="menu-num">02</span></a>
-        <a href="#paper-review"><span>Paper Review</span><span class="menu-num">03</span></a>
-        <a href="#team"><span>Team Members</span><span class="menu-num">04</span></a>
+        <a data-target="home" class="nav-tab is-current"><span>Home</span><span class="menu-num">00</span></a>
+        <a data-target="identity" class="nav-tab"><span>Identity &amp; Vision</span><span class="menu-num">01</span></a>
+        <a data-target="research" class="nav-tab"><span>Core Research</span><span class="menu-num">02</span></a>
+        <a data-target="paper-review" class="nav-tab"><span>Paper Review</span><span class="menu-num">03</span></a>
+        <a data-target="team" class="nav-tab"><span>Team Members</span><span class="menu-num">04</span></a>
       </nav>
     </div>
-    <a href="#hero" class="brand-link" aria-label="Q-Napse Home">
+    <a data-target="home" class="brand-link nav-tab" aria-label="Q-Napse Home">
       <svg class="brand-emblem" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect x="2" y="2" width="60" height="60" rx="20" fill="#18191D" />
         <path d="M36 45 A14 14 0 1 1 45 31" fill="none" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" />
@@ -185,168 +188,178 @@
   </header>
 
   <main>
-    <!-- Hero -->
-    <section id="hero" class="hero-section">
-      <div class="hero-badge"><span class="badge-pulse"></span><span>SEJONG UNIV. · QuMLa RESEARCH GROUP</span></div>
-      <h1 class="hero-title">Q-Napse</h1>
-      <p class="hero-subtitle">Architecting Quantum Synapses for Next-Generation Intelligence</p>
-      <p class="hero-desc">인공지능의 뇌가 양자적이라면? — 우주의 근원 법칙인 양자 역학과 신경망을 연결하는 차세대 양자 머신러닝(QML) 연구 팀</p>
-      <div class="hero-actions">
-        <a href="#identity" class="btn btn-primary"><span>Explore Identity</span><span>↓</span></a>
-        <a href="https://qumla.github.io/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><span>QuMLa Lab</span><span>↗</span></a>
-      </div>
-    </section>
-
-    <!-- 01. Identity & Vision -->
-    <section id="identity" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">01 · Core Philosophy</span>
-          <h2 class="section-title">Identity &amp; Vision</h2>
-        </div>
-        <div class="identity-grid">
-          <article class="glass-card reveal">
-            <span class="card-tag tag-cyan">Identity</span>
-            <h3 class="card-heading">Q-Napse의 정체성</h3>
-            <p class="card-fullname">Quantum Network &amp; Algorithm Project for Science &amp; Engineering</p>
-            <p class="card-body">양자(Quantum)의 중첩·얽힘 원리와 인공지능 신경망의 연결고리인 시냅스(Synapse)의 결합. 세종대학교 양자지능정보학과 신성욱 교수님 연구실(QuMLa)의 철학을 계승하여, 고전 데이터의 한계를 양자 힐베르트 공간으로 확장하는 탐구 집단.</p>
-          </article>
-          <article class="glass-card reveal">
-            <span class="card-tag tag-violet">Vision</span>
-            <h3 class="card-heading">우리의 최종 목표</h3>
-            <p class="card-vision-highlight">독자적인 양자 머신러닝(QML) 모델 구축 및 실증</p>
-            <p class="card-body">표준 라이브러리의 단순 구현을 넘어, 데이터 인코딩 병목·NISQ 하드웨어 노이즈·고차원 데이터 분리 난제를 해결하는 Q-Napse만의 고유한 양자 회로(PQC)와 하이브리드 머신러닝 파이프라인을 완성한다.</p>
-          </article>
+    <!-- 00. Home View -->
+    <section id="view-home" class="page-view is-active">
+      <div class="hero-section">
+        <div class="hero-badge"><span class="badge-pulse"></span><span>SEJONG UNIV. · QuMLa RESEARCH GROUP</span></div>
+        <h1 class="hero-title">Q-Napse</h1>
+        <p class="hero-subtitle">Architecting Quantum Synapses for Next-Generation Intelligence</p>
+        <p class="hero-desc">인공지능의 뇌가 양자적이라면? — 우주의 근원 법칙인 양자 역학과 신경망을 연결하는 차세대 양자 머신러닝(QML) 연구 팀</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary nav-tab" data-target="identity"><span>Explore Identity</span><span>→</span></button>
+          <a href="https://qumla.github.io/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><span>QuMLa Lab</span><span>↗</span></a>
         </div>
       </div>
     </section>
 
-    <!-- 02. Core Research Tracks -->
-    <section id="research" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">02 · Research Focus</span>
-          <h2 class="section-title">Core Research Tracks</h2>
+    <!-- 01. Identity & Vision View -->
+    <section id="view-identity" class="page-view">
+      <div class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">01 · Core Philosophy</span>
+            <h2 class="section-title">Identity &amp; Vision</h2>
+          </div>
+          <div class="identity-grid">
+            <article class="glass-card">
+              <span class="card-tag tag-cyan">Identity</span>
+              <h3 class="card-heading">Q-Napse의 정체성</h3>
+              <p class="card-fullname">Quantum Network &amp; Algorithm Project for Science &amp; Engineering</p>
+              <p class="card-body">양자(Quantum)의 중첩·얽힘 원리와 인공지능 신경망의 연결고리인 시냅스(Synapse)의 결합. 세종대학교 양자지능정보학과 신성욱 교수님 연구실(QuMLa)의 철학을 계승하여, 고전 데이터의 한계를 양자 힐베르트 공간으로 확장하는 탐구 집단.</p>
+            </article>
+            <article class="glass-card">
+              <span class="card-tag tag-violet">Vision</span>
+              <h3 class="card-heading">우리의 최종 목표</h3>
+              <p class="card-vision-highlight">독자적인 양자 머신러닝(QML) 모델 구축 및 실증</p>
+              <p class="card-body">표준 라이브러리의 단순 구현을 넘어, 데이터 인코딩 병목·NISQ 하드웨어 노이즈·고차원 데이터 분리 난제를 해결하는 Q-Napse만의 고유한 양자 회로(PQC)와 하이브리드 머신러닝 파이프라인을 완성한다.</p>
+            </article>
+          </div>
         </div>
-        <div class="research-grid">
-          <article class="glass-card research-card reveal">
-            <div>
-              <span class="card-tag tag-cyan">Track 01 · Encoding</span>
-              <h3 class="card-heading">경량 데이터 인코딩 회로 설계</h3>
-              <p class="card-body">고전 데이터를 힐베르트 공간으로 매핑할 때 발생하는 회로 깊이 오버헤드를 줄이기 위해, 핵심 상관관계만 남기는 선택적 얽힘 가지치기(Ansatz Pruning) 기반 커스텀 Feature Map을 연구합니다.</p>
+      </div>
+    </section>
+
+    <!-- 02. Core Research Tracks View -->
+    <section id="view-research" class="page-view">
+      <div class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">02 · Research Focus</span>
+            <h2 class="section-title">Core Research Tracks</h2>
+          </div>
+          <div class="research-grid">
+            <article class="glass-card research-card">
+              <div>
+                <span class="card-tag tag-cyan">Track 01 · Encoding</span>
+                <h3 class="card-heading">경량 데이터 인코딩 회로 설계</h3>
+                <p class="card-body">고전 데이터를 힐베르트 공간으로 매핑할 때 발생하는 회로 깊이 오버헤드를 줄이기 위해, 핵심 상관관계만 남기는 선택적 얽힘 가지치기(Ansatz Pruning) 기반 커스텀 Feature Map을 연구합니다.</p>
+              </div>
+              <div class="research-metric">Ansatz Pruning · Custom Feature Map</div>
+            </article>
+            <article class="glass-card research-card">
+              <div>
+                <span class="card-tag tag-violet">Track 02 · NISQ Mitigation</span>
+                <h3 class="card-heading">하이브리드 하드웨어 노이즈 완화</h3>
+                <p class="card-body">Qiskit Fake Backend의 실제 양자 칩 노이즈 환경에서 밀도 행렬 순도(Purity)와 충실도(Fidelity) 감소를 정량화하고, 고전 신경망(MLP/Autoencoder) 사후 역보정을 결합해 측정 정확도를 복원합니다.</p>
+              </div>
+              <div class="research-metric">Qiskit Fake Backend · Purity &amp; Fidelity</div>
+            </article>
+            <article class="glass-card research-card">
+              <div>
+                <span class="card-tag tag-indigo">Track 03 · PQC &amp; Kernels</span>
+                <h3 class="card-heading">양자 커널 및 기울기 소실 완화</h3>
+                <p class="card-body">고차원 비선형 데이터 분류를 위한 양자 커널 기법과, 매개변수화된 양자 회로(PQC)의 큐비트 확장 시 발생하는 바렌 플래토(Barren Plateaus) 기울기 소실 문제를 극복하는 최적화 전략을 탐구합니다.</p>
+              </div>
+              <div class="research-metric">Quantum Kernels · Barren Plateaus</div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Paper Review View -->
+    <section id="view-paper-review" class="page-view">
+      <div class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">03 · QuMLa Paper Insights</span>
+            <h2 class="section-title">Paper Review</h2>
+          </div>
+          <article class="paper-card">
+            <span class="card-tag tag-cyan">arXiv:2611.35116 · 2026.11</span>
+            <h3 class="card-heading">Learning quantum functions using tensor cross interpolation</h3>
+            <div class="paper-meta">
+              <span>Seongwook Shin (QuMLa, Sejong Univ.) · Ryan Sweke · Jens Eisert</span>
             </div>
-            <div class="research-metric">Ansatz Pruning · Custom Feature Map</div>
-          </article>
-          <article class="glass-card research-card reveal">
-            <div>
-              <span class="card-tag tag-violet">Track 02 · NISQ Mitigation</span>
-              <h3 class="card-heading">하이브리드 하드웨어 노이즈 완화</h3>
-              <p class="card-body">Qiskit Fake Backend의 실제 양자 칩 노이즈 환경에서 밀도 행렬 순도(Purity)와 충실도(Fidelity) 감소를 정량화하고, 고전 신경망(MLP/Autoencoder) 사후 역보정을 결합해 측정 정확도를 복원합니다.</p>
+            <p class="paper-tldr">
+              <strong>한 줄 요약:</strong> 양자 회로 내부의 복잡한 상태를 일일이 시뮬레이션하지 않고, <strong>입력-출력 관계(양자 함수) 자체를 압축해 고전 컴퓨터로 똑같이 흉내 내는 '고전 대리인(Classical Surrogate)'</strong>을 만드는 <strong>FTCI</strong> 알고리즘을 제안한 논문입니다.
+            </p>
+            <div class="paper-steps">
+              <div class="paper-step-box">
+                <div class="paper-step-title">01. 양자 함수 (Quantum Function)</div>
+                <p class="paper-step-desc">고전 파라미터 x를 넣으면 양자 회로를 거쳐 기댓값을 뱉어내는 블랙박스입니다. QML 모델 추론이나 해밀토니안 시뮬레이션이 대표적입니다.</p>
+              </div>
+              <div class="paper-step-box">
+                <div class="paper-step-title">02. 문제점 (지수 폭발)</div>
+                <p class="paper-step-desc">양자 함수는 삼각함수(푸리에 기저)들의 합으로 쓸 수 있지만, 변수가 늘수록 필요한 계수가 지수적으로 늘어나 직접 구하기 어렵습니다.</p>
+              </div>
+              <div class="paper-step-box">
+                <div class="paper-step-title">03. 해결책 (FTCI 압축)</div>
+                <p class="paper-step-desc">가상 텐서(F)를 쿼리해 TCI 알고리즘으로 핵심 뼈대만 MPS 형태로 압축합니다. 희소성(Sparsity) 가정 없이도 적은 샘플로 복원할 수 있습니다.</p>
+              </div>
             </div>
-            <div class="research-metric">Qiskit Fake Backend · Purity &amp; Fidelity</div>
-          </article>
-          <article class="glass-card research-card reveal">
-            <div>
-              <span class="card-tag tag-indigo">Track 03 · PQC &amp; Kernels</span>
-              <h3 class="card-heading">양자 커널 및 기울기 소실 완화</h3>
-              <p class="card-body">고차원 비선형 데이터 분류를 위한 양자 커널 기법과, 매개변수화된 양자 회로(PQC)의 큐비트 확장 시 발생하는 바렌 플래토(Barren Plateaus) 기울기 소실 문제를 극복하는 최적화 전략을 탐구합니다.</p>
+            <div class="paper-stats">
+              <span class="stat-pill">QCNN 32큐비트 오차 ~10⁻¹³</span>
+              <span class="stat-pill">140억 개 기저(L=12) 머신 정밀도 복원</span>
+              <span class="stat-pill">오버샘플링(α=2,3)으로 샷 노이즈 방어</span>
             </div>
-            <div class="research-metric">Quantum Kernels · Barren Plateaus</div>
+            <div class="paper-links">
+              <a href="https://github.com/wookshin26/ftci" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><span>FTCI Code &amp; Studio</span><span>↗</span></a>
+              <a href="https://qumla.github.io/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><span>QuMLa Lab</span><span>↗</span></a>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 03. Paper Review -->
-    <section id="paper-review" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">03 · QuMLa Paper Insights</span>
-          <h2 class="section-title">Paper Review</h2>
-        </div>
-        <article class="paper-card reveal">
-          <span class="card-tag tag-cyan">arXiv:2611.35116 · 2026.11</span>
-          <h3 class="card-heading">Learning quantum functions using tensor cross interpolation</h3>
-          <div class="paper-meta">
-            <span>Seongwook Shin (QuMLa, Sejong Univ.) · Ryan Sweke · Jens Eisert</span>
+    <!-- 04. Team Members View -->
+    <section id="view-team" class="page-view">
+      <div class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">04 · Quantum Nodes</span>
+            <h2 class="section-title">Team Members</h2>
           </div>
-          <p class="paper-tldr">
-            <strong>한 줄 요약:</strong> 양자 회로 내부의 복잡한 상태를 일일이 시뮬레이션하지 않고, <strong>입력-출력 관계(양자 함수) 자체를 압축해 고전 컴퓨터로 똑같이 흉내 내는 '고전 대리인(Classical Surrogate)'</strong>을 만드는 <strong>FTCI</strong> 알고리즘을 제안한 논문입니다.
-          </p>
-          <div class="paper-steps">
-            <div class="paper-step-box">
-              <div class="paper-step-title">01. 양자 함수 (Quantum Function)</div>
-              <p class="paper-step-desc">고전 파라미터 x를 넣으면 양자 회로를 거쳐 기댓값을 뱉어내는 블랙박스입니다. QML 모델 추론이나 해밀토니안 시뮬레이션이 대표적입니다.</p>
-            </div>
-            <div class="paper-step-box">
-              <div class="paper-step-title">02. 문제점 (지수 폭발)</div>
-              <p class="paper-step-desc">양자 함수는 삼각함수(푸리에 기저)들의 합으로 쓸 수 있지만, 변수가 늘수록 필요한 계수가 지수적으로 늘어나 직접 구하기 어렵습니다.</p>
-            </div>
-            <div class="paper-step-box">
-              <div class="paper-step-title">03. 해결책 (FTCI 압축)</div>
-              <p class="paper-step-desc">가상 텐서(F)를 쿼리해 TCI 알고리즘으로 핵심 뼈대만 MPS 형태로 압축합니다. 희소성(Sparsity) 가정 없이도 적은 샘플로 복원할 수 있습니다.</p>
-            </div>
-          </div>
-          <div class="paper-stats">
-            <span class="stat-pill">QCNN 32큐비트 오차 ~10⁻¹³</span>
-            <span class="stat-pill">140억 개 기저(L=12) 머신 정밀도 복원</span>
-            <span class="stat-pill">오버샘플링(α=2,3)으로 샷 노이즈 방어</span>
-          </div>
-          <div class="paper-links">
-            <a href="https://github.com/wookshin26/ftci" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><span>FTCI Code &amp; Studio</span><span>↗</span></a>
-            <a href="https://qumla.github.io/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><span>QuMLa Lab</span><span>↗</span></a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 04. Team Members -->
-    <section id="team" class="section team-section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">04 · Quantum Nodes</span>
-          <h2 class="section-title">Team Members</h2>
-        </div>
-        <div class="team-stage reveal" id="team-stage">
-          <svg class="synapse-bridge-svg" id="synapse-svg" aria-hidden="true">
-            <defs>
-              <linearGradient id="synapseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#00F0FF" />
-                <stop offset="50%" stop-color="#4F46E5" />
-                <stop offset="100%" stop-color="#8A2BE2" />
-              </linearGradient>
-            </defs>
-          </svg>
-          <div class="team-grid" id="team-grid">
-            <div class="member-card" data-index="0">
-              <div class="member-node-wrap">
-                <svg class="node-icon" viewBox="0 0 48 48" fill="none"><ellipse cx="24" cy="24" rx="18" ry="7.5" transform="rotate(30 24 24)" stroke="currentColor" stroke-width="1.8" /><ellipse cx="24" cy="24" rx="18" ry="7.5" transform="rotate(-30 24 24)" stroke="#8A2BE2" stroke-width="1.8" /><circle cx="24" cy="24" r="4" fill="currentColor" /></svg>
+          <div class="team-stage" id="team-stage">
+            <svg class="synapse-bridge-svg" id="synapse-svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="synapseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#00F0FF" />
+                  <stop offset="50%" stop-color="#4F46E5" />
+                  <stop offset="100%" stop-color="#8A2BE2" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="team-grid" id="team-grid">
+              <div class="member-card" data-index="0">
+                <div class="member-node-wrap">
+                  <svg class="node-icon" viewBox="0 0 48 48" fill="none"><ellipse cx="24" cy="24" rx="18" ry="7.5" transform="rotate(30 24 24)" stroke="currentColor" stroke-width="1.8" /><ellipse cx="24" cy="24" rx="18" ry="7.5" transform="rotate(-30 24 24)" stroke="#8A2BE2" stroke-width="1.8" /><circle cx="24" cy="24" r="4" fill="currentColor" /></svg>
+                </div>
+                <span class="member-name">윤예준</span>
               </div>
-              <span class="member-name">이찬형</span>
-            </div>
-            <div class="member-card" data-index="1">
-              <div class="member-node-wrap">
-                <svg class="node-icon" viewBox="0 0 48 48" fill="none"><circle cx="18" cy="24" r="10.5" stroke="currentColor" stroke-width="1.8" /><circle cx="30" cy="24" r="10.5" stroke="#8A2BE2" stroke-width="1.8" /><circle cx="24" cy="24" r="2.6" fill="#FFFFFF" /></svg>
+              <div class="member-card" data-index="1">
+                <div class="member-node-wrap">
+                  <svg class="node-icon" viewBox="0 0 48 48" fill="none"><circle cx="18" cy="24" r="10.5" stroke="currentColor" stroke-width="1.8" /><circle cx="30" cy="24" r="10.5" stroke="#8A2BE2" stroke-width="1.8" /><circle cx="24" cy="24" r="2.6" fill="#FFFFFF" /></svg>
+                </div>
+                <span class="member-name">이찬형</span>
               </div>
-              <span class="member-name">이찬형</span>
-            </div>
-            <div class="member-card" data-index="2">
-              <div class="member-node-wrap">
-                <svg class="node-icon" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="15.5" stroke="currentColor" stroke-width="1.8" /><ellipse cx="24" cy="24" rx="15.5" ry="5.5" stroke="#8A2BE2" stroke-width="1.6" stroke-dasharray="3 3" /><path d="M24 24L33 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+              <div class="member-card" data-index="2">
+                <div class="member-node-wrap">
+                  <svg class="node-icon" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="15.5" stroke="currentColor" stroke-width="1.8" /><ellipse cx="24" cy="24" rx="15.5" ry="5.5" stroke="#8A2BE2" stroke-width="1.6" stroke-dasharray="3 3" /><path d="M24 24L33 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+                </div>
+                <span class="member-name">심규범</span>
               </div>
-              <span class="member-name">심규범</span>
-            </div>
-            <div class="member-card" data-index="3">
-              <div class="member-node-wrap">
-                <svg class="node-icon" viewBox="0 0 48 48" fill="none"><path d="M6 24C10 13 14 13 18 24C22 35 26 35 30 24C34 13 38 13 42 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path d="M6 24C10 35 14 35 18 24C22 13 26 13 30 24C34 35 38 35 42 24" stroke="#8A2BE2" stroke-width="1.8" stroke-linecap="round" /></svg>
+              <div class="member-card" data-index="3">
+                <div class="member-node-wrap">
+                  <svg class="node-icon" viewBox="0 0 48 48" fill="none"><path d="M6 24C10 13 14 13 18 24C22 35 26 35 30 24C34 13 38 13 42 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path d="M6 24C10 35 14 35 18 24C22 13 26 13 30 24C34 35 38 35 42 24" stroke="#8A2BE2" stroke-width="1.8" stroke-linecap="round" /></svg>
+                </div>
+                <span class="member-name">조연휘</span>
               </div>
-              <span class="member-name">조연휘</span>
-            </div>
-            <div class="member-card" data-index="4">
-              <div class="member-node-wrap">
-                <svg class="node-icon" viewBox="0 0 48 48" fill="none"><polygon points="24,8 38,16 38,32 24,40 10,32 10,16" stroke="currentColor" stroke-width="1.8" /><line x1="24" y1="8" x2="24" y2="40" stroke="#8A2BE2" stroke-width="1.4" /><circle cx="24" cy="24" r="3.4" fill="currentColor" /></svg>
+              <div class="member-card" data-index="4">
+                <div class="member-node-wrap">
+                  <svg class="node-icon" viewBox="0 0 48 48" fill="none"><polygon points="24,8 38,16 38,32 24,40 10,32 10,16" stroke="currentColor" stroke-width="1.8" /><line x1="24" y1="8" x2="24" y2="40" stroke="#8A2BE2" stroke-width="1.4" /><circle cx="24" cy="24" r="3.4" fill="currentColor" /></svg>
+                </div>
+                <span class="member-name">서유진</span>
               </div>
-              <span class="member-name">서유진</span>
             </div>
           </div>
         </div>
@@ -360,41 +373,55 @@
 
   <script>
     (function () {
-      const topNav = document.getElementById('top-nav');
-      window.addEventListener('scroll', () => {
-        topNav.classList.toggle('scrolled', window.scrollY > 36);
-      }, { passive: true });
-
+      /* 1. Dropdown Menu */
       const menuDropdown = document.getElementById('menu-dropdown');
       const menuToggleBtn = document.getElementById('menu-toggle-btn');
+
+      function closeMenu() {
+        menuDropdown.classList.remove('is-open');
+        menuToggleBtn.setAttribute('aria-expanded', 'false');
+      }
+
       menuToggleBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         const isOpen = menuDropdown.classList.toggle('is-open');
         menuToggleBtn.setAttribute('aria-expanded', isOpen);
       });
-      menuDropdown.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => {
-          menuDropdown.classList.remove('is-open');
-          menuToggleBtn.setAttribute('aria-expanded', 'false');
-        });
-      });
+
       document.addEventListener('click', (e) => {
-        if (!menuDropdown.contains(e.target)) {
-          menuDropdown.classList.remove('is-open');
-          menuToggleBtn.setAttribute('aria-expanded', 'false');
-        }
+        if (!menuDropdown.contains(e.target)) closeMenu();
       });
 
-      const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.14 });
-      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+      /* 2. SPA Page Switching */
+      const pageViews = document.querySelectorAll('.page-view');
+      const navTabs = document.querySelectorAll('.nav-tab');
 
+      function switchPage(targetId) {
+        pageViews.forEach((v) => v.classList.remove('is-active'));
+        const nextView = document.getElementById('view-' + targetId);
+        if (nextView) nextView.classList.add('is-active');
+
+        document.querySelectorAll('.menu-panel a').forEach((a) => {
+          a.classList.toggle('is-current', a.dataset.target === targetId);
+        });
+
+        closeMenu();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+
+        if (targetId === 'team') {
+          setTimeout(buildSynapseBridge, 80);
+        }
+      }
+
+      navTabs.forEach((tab) => {
+        tab.addEventListener('click', (e) => {
+          e.preventDefault();
+          const target = tab.dataset.target;
+          if (target) switchPage(target);
+        });
+      });
+
+      /* 3. Background Canvas */
       const canvas = document.getElementById('quantum-canvas');
       const ctx = canvas.getContext('2d');
       let width = 0, height = 0, stars = [], nodes = [], time = 0;
@@ -447,6 +474,7 @@
       }
       requestAnimationFrame(render);
 
+      /* 4. Team Synapse Bridge */
       const teamStage = document.getElementById('team-stage');
       const synapseSvg = document.getElementById('synapse-svg');
       const memberCards = Array.from(document.querySelectorAll('.member-card'));
@@ -491,7 +519,6 @@
         });
       });
       window.addEventListener('resize', buildSynapseBridge);
-      setTimeout(buildSynapseBridge, 350);
     })();
   </script>
 </body>

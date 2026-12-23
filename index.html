@@ -41,11 +41,36 @@
     #quantum-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
     .quantum-vignette { position: fixed; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle at 50% 45%, transparent 35%, rgba(5,7,14,0.72) 100%); }
 
-    /* Top Navigation (Left Hamburger + Brand) */
-    .top-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: 1.1rem 2rem; display: flex; align-items: center; justify-content: flex-start; gap: 1rem; background: rgba(5,7,14,0.68); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(148,179,255,0.1); }
+    /* Top Navigation (Fixed Topmost Layer) */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      padding: 1.1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 1rem;
+      background: rgba(5,7,14,0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(148,179,255,0.1);
+    }
     .menu-dropdown { position: relative; display: inline-flex; align-items: center; }
-    .menu-toggle-btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.62rem 0.68rem; border-radius: 10px; background: rgba(13,20,38,0.75); border: 1px solid rgba(0,240,255,0.3); cursor: pointer; transition: all 0.25s ease; }
-    .menu-toggle-btn:hover { border-color: var(--cyan); background: rgba(18,28,52,0.9); box-shadow: 0 0 18px rgba(0,240,255,0.28); }
+    .menu-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.62rem 0.68rem;
+      border-radius: 10px;
+      background: rgba(13,20,38,0.85);
+      border: 1px solid rgba(0,240,255,0.35);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .menu-toggle-btn:hover { border-color: var(--cyan); background: rgba(18,28,52,0.95); box-shadow: 0 0 18px rgba(0,240,255,0.28); }
     .hamburger-bars { display: flex; flex-direction: column; justify-content: space-between; width: 19px; height: 13px; }
     .hamburger-bars span { display: block; width: 100%; height: 2px; border-radius: 2px; background: var(--text-primary); transition: transform 0.25s ease, opacity 0.2s ease, background 0.25s ease; }
     .menu-toggle-btn:hover .hamburger-bars span { background: var(--cyan); }
@@ -53,10 +78,41 @@
     .menu-dropdown.is-open .hamburger-bars span:nth-child(2) { opacity: 0; }
     .menu-dropdown.is-open .hamburger-bars span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
 
-    .menu-panel { position: absolute; top: calc(100% + 0.65rem); left: 0; min-width: 225px; padding: 0.55rem; border-radius: 14px; background: rgba(9,14,28,0.96); border: 1px solid rgba(148,179,255,0.22); backdrop-filter: blur(18px); box-shadow: 0 18px 40px rgba(0,0,0,0.65), 0 0 26px rgba(0,240,255,0.14); display: flex; flex-direction: column; gap: 0.25rem; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: all 0.25s cubic-bezier(0.16,1,0.3,1); }
-    .menu-dropdown.is-open .menu-panel { opacity: 1; visibility: visible; transform: translateY(0); }
-    .menu-panel a { display: flex; align-items: center; justify-content: space-between; padding: 0.68rem 0.95rem; border-radius: 9px; color: var(--text-secondary); text-decoration: none; font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
-    .menu-panel a:hover, .menu-panel a.is-current { background: rgba(0,240,255,0.12); color: var(--cyan); }
+    .menu-panel {
+      position: absolute;
+      top: calc(100% + 0.65rem);
+      left: 0;
+      z-index: 10000;
+      min-width: 225px;
+      padding: 0.55rem;
+      border-radius: 14px;
+      background: rgba(9,14,28,0.98);
+      border: 1px solid rgba(0,240,255,0.3);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.75), 0 0 26px rgba(0,240,255,0.14);
+      display: none;
+      flex-direction: column;
+      gap: 0.25rem;
+      pointer-events: none;
+    }
+    .menu-dropdown.is-open .menu-panel {
+      display: flex;
+      pointer-events: auto;
+    }
+    .menu-panel a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.68rem 0.95rem;
+      border-radius: 9px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .menu-panel a:hover, .menu-panel a.is-current { background: rgba(0,240,255,0.14); color: var(--cyan); }
     .menu-num { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
     .menu-panel a:hover .menu-num, .menu-panel a.is-current .menu-num { color: var(--cyan); }
 
@@ -411,18 +467,23 @@
       const menuToggleBtn = document.getElementById('menu-toggle-btn');
 
       function closeMenu() {
-        menuDropdown.classList.remove('is-open');
-        menuToggleBtn.setAttribute('aria-expanded', 'false');
+        if (menuDropdown) menuDropdown.classList.remove('is-open');
+        if (menuToggleBtn) menuToggleBtn.setAttribute('aria-expanded', 'false');
       }
 
-      menuToggleBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isOpen = menuDropdown.classList.toggle('is-open');
-        menuToggleBtn.setAttribute('aria-expanded', isOpen);
-      });
+      if (menuToggleBtn && menuDropdown) {
+        menuToggleBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const isOpen = menuDropdown.classList.toggle('is-open');
+          menuToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      }
 
-      document.addEventListener('click', (e) => {
-        if (!menuDropdown.contains(e.target)) closeMenu();
+      document.addEventListener('click', function (e) {
+        if (menuDropdown && !menuDropdown.contains(e.target)) {
+          closeMenu();
+        }
       });
 
       /* 2. SPA Page Switching */
@@ -439,11 +500,122 @@
         });
 
         closeMenu();
-        window.scrollTo({ top: 0, behavior: 'instant' });
+        window.scrollTo(0, 0);
 
-        if (targetId === 'team') {
-          setTimeout(buildSynapseBridge, 80);
+        if (targetId === 'team' && typeof buildSynapseBridge === 'function') {
+          setTimeout(buildSynapseBridge, 100);
         }
       }
 
       navTabs.forEach((tab) => {
+        tab.addEventListener('click', function (e) {
+          const target = this.getAttribute('data-target');
+          if (target) {
+            e.preventDefault();
+            switchPage(target);
+          }
+        });
+      });
+
+      /* 3. Background Canvas */
+      const canvas = document.getElementById('quantum-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0, height = 0, stars = [], nodes = [], time = 0;
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        stars = Array.from({ length: width < 768 ? 60 : 120 }, () => ({
+          x: Math.random() * width, y: Math.random() * height, r: Math.random() * 1.3 + 0.35,
+          alpha: Math.random() * 0.65 + 0.2, speed: Math.random() * 0.018 + 0.005, phase: Math.random() * Math.PI * 2
+        }));
+        nodes = Array.from({ length: width < 768 ? 22 : 44 }, (_, i) => ({
+          x: Math.random() * width, y: Math.random() * height, vx: (Math.random() - 0.5) * 0.32,
+          vy: (Math.random() - 0.5) * 0.32, r: Math.random() * 1.8 + 1.2, hue: i % 2 === 0 ? '0,240,255' : '138,43,226'
+        }));
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function render() {
+        time += 1;
+        ctx.clearRect(0, 0, width, height);
+        stars.forEach((s) => {
+          const a = s.alpha * (0.55 + 0.45 * Math.sin(time * s.speed + s.phase));
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(225,238,255,${a.toFixed(3)})`; ctx.fill();
+        });
+        const maxDist = width < 768 ? 120 : 160;
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x = (n.x + n.vx + width) % width;
+          n.y = (n.y + n.vy + height) % height;
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dist = Math.hypot(n.x - m.x, n.y - m.y);
+            if (dist < maxDist) {
+              ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, m.y);
+              ctx.strokeStyle = `rgba(0,240,255,${((1 - dist / maxDist) * 0.2).toFixed(3)})`;
+              ctx.lineWidth = 0.85; ctx.stroke();
+            }
+          }
+          ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${n.hue},0.55)`; ctx.fill();
+        }
+        requestAnimationFrame(render);
+      }
+      requestAnimationFrame(render);
+
+      /* 4. Team Synapse Bridge */
+      const teamStage = document.getElementById('team-stage');
+      const synapseSvg = document.getElementById('synapse-svg');
+      const memberCards = Array.from(document.querySelectorAll('.member-card'));
+      let linePairs = [];
+
+      function buildSynapseBridge() {
+        Array.from(synapseSvg.querySelectorAll('path')).forEach((p) => p.remove());
+        linePairs = [];
+        const stageRect = teamStage.getBoundingClientRect();
+        if (!stageRect.width) return;
+        const centers = memberCards.map((c) => {
+          const r = c.querySelector('.member-node-wrap').getBoundingClientRect();
+          return { x: r.left - stageRect.left + r.width / 2, y: r.top - stageRect.top + r.height / 2 };
+        });
+        for (let i = 0; i < centers.length - 1; i++) {
+          const d = `M ${centers[i].x} ${centers[i].y} L ${centers[i+1].x} ${centers[i+1].y}`;
+          const base = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          base.setAttribute('d', d); base.setAttribute('class', 'synapse-base-line');
+          synapseSvg.appendChild(base);
+          const act = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          act.setAttribute('d', d); act.setAttribute('class', 'synapse-active-line');
+          act.setAttribute('stroke', 'url(#synapseGrad)'); act.setAttribute('stroke-dasharray', '10 4');
+          synapseSvg.appendChild(act);
+          linePairs.push({ a: i, b: i + 1, act });
+        }
+      }
+
+      memberCards.forEach((card, idx) => {
+        card.addEventListener('mouseenter', () => {
+          memberCards.forEach((c) => c.classList.remove('is-active', 'is-linked'));
+          card.classList.add('is-active');
+          linePairs.forEach(({ a, b, act }) => {
+            if (a === idx || b === idx) {
+              act.classList.add('is-lit');
+              memberCards[a === idx ? b : a].classList.add('is-linked');
+            } else { act.classList.remove('is-lit'); }
+          });
+        });
+        card.addEventListener('mouseleave', () => {
+          memberCards.forEach((c) => c.classList.remove('is-active', 'is-linked'));
+          linePairs.forEach(({ act }) => act.classList.remove('is-lit'));
+        });
+      });
+      window.addEventListener('resize', buildSynapseBridge);
+    })();
+  </script>
+</body>
+</html>

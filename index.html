@@ -86,7 +86,7 @@
     @keyframes viewEnter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     .wrap { width: 100%; max-width: 1060px; margin: 0 auto; padding: 0 1.5rem; }
-    .reading-wrap { width: 100%; max-width: 740px; margin: 0 auto; padding: 0 1.5rem; }
+    .reading-wrap { width: 100%; max-width: 780px; margin: 0 auto; padding: 0 1.5rem; }
 
     /* Home with Quantum Chandelier */
     .home-view { justify-content: center; padding: 3.5rem 0 4.5rem; }
@@ -140,7 +140,7 @@
 
     /* Section Header & Identity Stage */
     .section-pad { padding: 3.5rem 0 5rem; }
-    .doc-head { padding-bottom: 1.4rem; border-bottom: 1px solid var(--line); margin-bottom: 2.25rem; }
+    .doc-head { padding-bottom: 1.4rem; border-bottom: 1px solid var(--line); margin-bottom: 2rem; }
     .doc-index { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); letter-spacing: 0.08em; display: block; margin-bottom: 0.4rem; }
     .doc-title { font-family: var(--font-serif); font-size: clamp(1.9rem, 3.8vw, 2.55rem); font-weight: 400; letter-spacing: -0.015em; line-height: 1.2; }
 
@@ -148,79 +148,34 @@
       padding: 3.25rem 1.5rem;
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 1.5rem;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.5rem;
     }
     .identity-logo-wrap {
-      position: relative;
-      width: clamp(136px, 34vw, 196px);
-      aspect-ratio: 1 / 1;
-      border-radius: 36px;
-      overflow: hidden;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
+      position: relative; width: clamp(136px, 34vw, 196px); aspect-ratio: 1 / 1;
+      border-radius: 36px; overflow: hidden; border: 1px solid var(--line-strong); background: var(--surface);
       box-shadow: 0 0 0 1px rgba(138, 184, 200, 0.08), 0 18px 44px rgba(0, 0, 0, 0.55);
       animation: logoBreath 4.2s ease-in-out infinite;
     }
     .identity-logo-wrap::after {
-      content: "";
-      position: absolute;
-      inset: -20%;
-      background: linear-gradient(
-        115deg,
-        transparent 36%,
-        rgba(232, 236, 242, 0.06) 47%,
-        rgba(138, 184, 200, 0.28) 50%,
-        rgba(232, 236, 242, 0.06) 53%,
-        transparent 64%
-      );
+      content: ""; position: absolute; inset: -20%;
+      background: linear-gradient(115deg, transparent 36%, rgba(232, 236, 242, 0.06) 47%, rgba(138, 184, 200, 0.28) 50%, rgba(232, 236, 242, 0.06) 53%, transparent 64%);
       transform: translateX(-120%) skewX(-18deg);
-      animation: logoShimmer 5.6s ease-in-out infinite;
-      pointer-events: none;
+      animation: logoShimmer 5.6s ease-in-out infinite; pointer-events: none;
     }
-    .identity-logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .identity-logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     @keyframes logoBreath {
-      0%, 100% {
-        box-shadow: 0 0 0 1px rgba(138, 184, 200, 0.08), 0 16px 36px rgba(0, 0, 0, 0.5);
-      }
-      50% {
-        box-shadow: 0 0 0 1px rgba(138, 184, 200, 0.32), 0 0 38px rgba(138, 184, 200, 0.16);
-      }
+      0%, 100% { box-shadow: 0 0 0 1px rgba(138, 184, 200, 0.08), 0 16px 36px rgba(0, 0, 0, 0.5); }
+      50% { box-shadow: 0 0 0 1px rgba(138, 184, 200, 0.32), 0 0 38px rgba(138, 184, 200, 0.16); }
     }
     @keyframes logoShimmer {
       0%, 62% { transform: translateX(-125%) skewX(-18deg); opacity: 0; }
       72% { opacity: 1; }
       92%, 100% { transform: translateX(135%) skewX(-18deg); opacity: 0; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .identity-logo-wrap, .identity-logo-wrap::after { animation: none; }
-    }
-    .identity-acronym {
-      font-family: var(--font-serif);
-      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
-      font-weight: 400;
-      letter-spacing: 0.01em;
-      color: var(--ink);
-      max-width: 34rem;
-    }
-    .identity-acronym em {
-      font-style: normal;
-      color: var(--accent);
-    }
-    .identity-note {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--ink-dim);
-      letter-spacing: 0.05em;
-    }
+    @media (prefers-reduced-motion: reduce) { .identity-logo-wrap, .identity-logo-wrap::after { animation: none; } }
+    .identity-acronym { font-family: var(--font-serif); font-size: clamp(1.35rem, 2.8vw, 1.85rem); font-weight: 400; color: var(--ink); max-width: 34rem; }
+    .identity-acronym em { font-style: normal; color: var(--accent); }
+    .identity-note { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-dim); letter-spacing: 0.05em; }
 
     .draft-note {
       padding: 2rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
@@ -229,40 +184,73 @@
     .draft-tag { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.1em; }
     .draft-text { font-size: 0.95rem; color: var(--ink-muted); }
 
-    /* Paper Review Archive Column */
+    /* Paper Review Selector & Archive */
+    .paper-shelf-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .paper-tabs {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .paper-tab {
+      display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0.15rem;
+      padding: 0.65rem 0.9rem; border-radius: 7px;
+      border: 1px solid var(--line); background: var(--surface);
+      color: var(--ink-muted); font-family: var(--font-sans); text-align: left;
+      cursor: pointer; transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+    .paper-tab:hover { border-color: var(--line-strong); color: var(--ink); }
+    .paper-tab[aria-selected="true"] {
+      border-color: var(--accent); background: var(--accent-soft); color: var(--ink);
+    }
+    .paper-tab-code { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); }
+    .paper-tab-title { font-size: 0.85rem; font-weight: 500; }
+    .paper-count { font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-dim); }
+
+    .tldr-box {
+      margin-bottom: 1.8rem; padding: 1.05rem 1.2rem; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--line);
+    }
+    .tldr-label {
+      display: inline-block; font-family: var(--font-mono); font-size: 0.7rem;
+      color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.35rem;
+    }
+    .tldr-text { font-size: 0.94rem; color: var(--ink); }
+
     .paper-header-meta {
       display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem;
       font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-dim);
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.75rem;
     }
     .paper-arxiv { color: var(--accent); }
-    .paper-heading { font-family: var(--font-serif); font-size: clamp(1.45rem, 2.8vw, 1.95rem); font-weight: 400; line-height: 1.3; margin-bottom: 1.35rem; }
+    .paper-heading { font-family: var(--font-serif); font-size: clamp(1.45rem, 2.8vw, 1.95rem); font-weight: 400; line-height: 1.3; margin-bottom: 1.2rem; }
     .paper-abstract {
       padding-left: 1rem; border-left: 2px solid var(--accent);
-      color: var(--ink); font-size: 0.97rem; margin-bottom: 2.4rem;
+      color: var(--ink-muted); font-size: 0.96rem; margin-bottom: 2.2rem;
     }
     .paper-h2 {
       font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-dim);
       text-transform: uppercase; letter-spacing: 0.1em;
-      margin: 2.2rem 0 1rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--line);
+      margin: 2.1rem 0 0.95rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--line);
     }
     .step-list { list-style: none; counter-reset: step; }
     .step-list li {
       counter-increment: step; position: relative;
       padding: 0.95rem 0 0.95rem 2.4rem;
       border-bottom: 1px solid var(--line);
-      font-size: 0.95rem; color: var(--ink-muted);
+      font-size: 0.94rem; color: var(--ink-muted);
     }
     .step-list li::before {
       content: "0" counter(step); position: absolute; left: 0; top: 1.02rem;
       font-family: var(--font-mono); font-size: 0.76rem; color: var(--accent);
     }
     .step-list strong { color: var(--ink); font-weight: 500; }
-    .step-list code, .paper-footnote code, .compare-row code {
+    .step-sub { display: block; margin-top: 0.25rem; font-size: 0.86rem; color: var(--ink-dim); }
+    code {
       font-family: var(--font-mono); font-size: 0.84em; color: var(--ink);
       background: var(--accent-soft); padding: 0.08rem 0.35rem; border-radius: 3px;
     }
-    .compare-table { width: 100%; border-collapse: collapse; font-size: 0.91rem; }
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
     .compare-row td { padding: 0.85rem 0.25rem; border-bottom: 1px solid var(--line); vertical-align: top; }
     .compare-row td:first-child { width: 11.5rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink); padding-right: 1rem; }
     .compare-row td:last-child { color: var(--ink-muted); }
@@ -272,12 +260,12 @@
     .metrics-list span { display: block; font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-dim); margin-bottom: 0.15rem; }
 
     .paper-footnote {
-      margin-top: 2rem; padding: 1rem 1.15rem; border-radius: 6px;
+      margin-top: 1.8rem; padding: 1rem 1.15rem; border-radius: 6px;
       background: var(--surface); border: 1px solid var(--line);
       font-size: 0.9rem; color: var(--ink-muted);
     }
     .paper-footnote strong { color: var(--ink); font-weight: 500; }
-    .paper-footer-actions { margin-top: 1.75rem; }
+    .paper-footer-actions { margin-top: 1.65rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
     /* Team Roster */
     .roster-list { list-style: none; border-top: 1px solid var(--line); }
@@ -391,60 +379,12 @@
           <h2 class="doc-title">Paper Review</h2>
         </div>
 
-        <article>
-          <div class="paper-header-meta">
-            <span class="paper-arxiv">arXiv:2611.35116v1</span>
-            <span>2026.11</span>
-            <span>Seongwook Shin · Ryan Sweke · Jens Eisert</span>
-          </div>
-          <h3 class="paper-heading">Learning quantum functions using tensor cross interpolation</h3>
+        <div class="paper-shelf-bar">
+          <div class="paper-tabs" id="paper-tabs" role="tablist" aria-label="리뷰 논문 목록"></div>
+          <span class="paper-count" id="paper-count"></span>
+        </div>
 
-          <p class="paper-abstract">
-            양자 상태 전체를 고전으로 쫓아가는 대신, 입력 파라미터 <code>x</code>와 기댓값 <code>f<sub>Q</sub>(x)</code> 사이의 함수 관계 자체를 MPS 형태로 압축해 대리 모델(surrogate)을 만드는 FTCI 알고리즘을 다룬 논문입니다.
-          </p>
-
-          <h4 class="paper-h2">Procedure</h4>
-          <ol class="step-list">
-            <li><strong>양자 함수 정의</strong> — 파라미터 <code>x</code>를 넣었을 때 관측량 <code>O</code>의 기댓값이 나오는 과정을 <code>f<sub>Q</sub>(x) = Tr{C(x)[ρ]O}</code>로 둡니다.</li>
-            <li><strong>기저 확장과 지수 폭발</strong> — 생성자 고유값 차이로 만든 함수 사전과 계수 텐서 <code>C</code>로 표현되지만, 변수 <code>L</code>이 커지면 항 개수가 <code>O(D<sup>L</sup>)</code>으로 증가합니다.</li>
-            <li><strong>가상 텐서와 TCI</strong> — 보조 격자를 대입한 가상 텐서 <code>F</code>를 쿼리해 TCI로 핵심 성분만 골라 낮은 본드 차원(<code>χ</code>) MPS로 압축합니다.</li>
-            <li><strong>의사역행렬 복원</strong> — 로컬 기저 행렬의 의사역행렬 <code>V<sup>(k)+</sup></code>로 근사 계수 <code>C̃</code>를 복원해 연속 입력에서도 빠르게 평가합니다.</li>
-          </ol>
-
-          <h4 class="paper-h2">Comparison</h4>
-          <table class="compare-table">
-            <tbody>
-              <tr class="compare-row">
-                <td>vs. Fourier / TMK / RFF</td>
-                <td>희소성이나 저차 편중이 약해도 본드 차원 <code>χ</code>가 작으면 근사할 수 있습니다.</td>
-              </tr>
-              <tr class="compare-row">
-                <td>vs. Classical Shadows</td>
-                <td>단일 상태 추정보다 파라미터에 따라 바뀌는 과정 전체와 계수 텐서의 얽힘 구조에 초점을 둡니다.</td>
-              </tr>
-              <tr class="compare-row">
-                <td>vs. Direct Simulation</td>
-                <td>인코딩 구조와 전처리를 알면 내부 회로는 블랙박스로 두고 입출력 함수만 압축합니다.</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <h4 class="paper-h2">Reported Figures</h4>
-          <ul class="metrics-list">
-            <li><span>Synthetic basis</span>7¹² 기저 머신 정밀도 근접</li>
-            <li><span>QCNN (32 qubits)</span>오차 ~10⁻¹³ 수준</li>
-            <li><span>Heisenberg (n=16)</span>동역학 상대 오차 0.4% 미만</li>
-            <li><span>Shot noise</span>오버샘플링(α=2, 3)으로 안정화</li>
-          </ul>
-
-          <p class="paper-footnote">
-            <strong>Reading note:</strong> 인코딩 구조가 함수 사전을 이루고, 샷 노이즈 구간에서 오버샘플링으로 역행렬 오차 폭증을 누르는 대목이 핵심입니다.
-          </p>
-
-          <div class="paper-footer-actions">
-            <a href="https://arxiv.org/pdf/2611.35116v1" target="_blank" rel="noopener noreferrer" class="btn btn-primary">원문 PDF 열기 ↗</a>
-          </div>
-        </article>
+        <article id="paper-article" aria-live="polite"></article>
       </div>
     </section>
 
@@ -494,6 +434,165 @@
 
   <script>
     (function () {
+      const PAPERS = [
+        {
+          id: 'ftci-2611',
+          code: 'PAPER 01',
+          arxiv: 'arXiv:2611.35116v1',
+          date: '2026.11',
+          authors: 'Seongwook Shin · Ryan Sweke · Jens Eisert',
+          title: 'Learning quantum functions using tensor cross interpolation',
+          tldr: '양자 회로를 매번 돌리는 대신, “입력 x → 측정값” 규칙 자체를 가벼운 텐서(MPS)로 요약해 빠르게 예측하는 방법(FTCI)을 제안한 논문입니다.',
+          abstract: '양자 상태를 통째로 계산하려 하면 금방 한계에 부딪힙니다. 이 논문은 파라미터 <code>x</code>와 기댓값 <code>f<sub>Q</sub>(x)</code> 사이의 입출력 함수 관계만 압축해 대리 모델(surrogate)을 만듭니다.',
+          steps: [
+            {
+              title: '입출력 함수로 보기',
+              desc: '파라미터 <code>x</code>를 넣었을 때 관측량 <code>O</code>의 기댓값을 <code>f<sub>Q</sub>(x) = Tr{C(x)[ρ]O}</code>라는 하나의 함수로 둡니다.',
+              sub: '쉬운 비유: 복잡한 요리법 전체보다 “온도·시간 → 맛 점수” 표를 만드는 것과 비슷합니다.'
+            },
+            {
+              title: '항이 폭발하는 문제',
+              desc: '생성자 고유값 차이로 만든 함수 사전과 계수 텐서 <code>C</code>로 쓸 수 있지만, 변수 <code>L</code>이 늘면 항이 <code>O(D<sup>L</sup>)</code>으로 폭증합니다.',
+              sub: '쉬운 비유: 경우의 수가 기하급수적으로 늘어나서 전부 적는 게 불가능해집니다.'
+            },
+            {
+              title: 'TCI로 핵심만 추리기',
+              desc: '보조 격자를 넣은 가상 텐서 <code>F</code>를 일부만 조회해 TCI로 중요한 성분만 골라 낮은 본드 차원(<code>χ</code>) MPS로 압축합니다.',
+              sub: '쉬운 비유: 전체 지도 대신 핵심 교차로만 찍어 압축 지도를 그립니다.'
+            },
+            {
+              title: '빠른 복원과 평가',
+              desc: '로컬 기저 행렬의 의사역행렬 <code>V<sup>(k)+</sup></code>로 근사 계수 <code>C̃</code>를 복원해 새 입력 <code>x</code>가 와도 빠르게 계산합니다.',
+              sub: '쉬운 비유: 한 번 만든 요약 공식으로 새 값도 금방 찍어 봅니다.'
+            }
+          ],
+          comparisons: [
+            { label: 'vs. Fourier / TMK / RFF', desc: '희소성이나 저차 편향이 약해도 본드 차원 <code>χ</code>가 작으면 잘 근사합니다.' },
+            { label: 'vs. Classical Shadows', desc: '특정 상태 하나를 추정하기보다 파라미터 변화에 따른 과정 전체와 얽힘 구조를 봅니다.' },
+            { label: 'vs. Direct Simulation', desc: '인코딩 구조와 전처리를 알면 내부 회로는 블랙박스로 두고 입출력 함수만 압축합니다.' }
+          ],
+          metrics: [
+            { label: 'Synthetic basis', value: '7¹² 기저 머신 정밀도 근접' },
+            { label: 'QCNN (32 qubits)', value: '오차 ~10⁻¹³ 수준' },
+            { label: 'Heisenberg (n=16)', value: '동역학 상대 오차 0.4% 미만' },
+            { label: 'Shot noise', value: '오버샘플링(α=2, 3)으로 안정화' }
+          ],
+          note: '인코딩 구조가 함수 사전을 이루고, 샷 노이즈 구간에서 오버샘플링으로 역행렬 오차 폭증을 누르는 대목이 핵심입니다.',
+          pdfUrl: 'https://arxiv.org/pdf/2611.35116v1'
+        },
+        {
+          id: 'template-next',
+          code: 'PAPER 02',
+          arxiv: 'DRAFT SLOT',
+          date: 'TBD',
+          authors: 'Q-Napse Reading Group',
+          title: '다음 세미나 논문 메모 (템플릿)',
+          tldr: '팀 세미나에서 다룬 다음 논문을 여기에 추가할 수 있도록 만들어 둔 슬롯입니다.',
+          abstract: '이 논문에서 해결하려는 문제 한 문장과, 기존 방법과 무엇이 다른지 간단히 적습니다.',
+          steps: [
+            { title: '문제 정의', desc: '어떤 양자/ML 한계를 겨냥했는지 적습니다.', sub: '쉬운 비유: 한 줄 요약 메모' },
+            { title: '핵심 아이디어', desc: '제안 알고리즘의 주요 트릭을 적습니다.', sub: '쉬운 비유: 기존과 달라진 점' }
+          ],
+          comparisons: [
+            { label: 'vs. Baseline', desc: '기존 접근 대비 장점과 트레이드오프를 정리합니다.' }
+          ],
+          metrics: [
+            { label: 'Setting', value: '큐비트 수 / 데이터 크기' },
+            { label: 'Takeaway', value: '재현·실험 포인트' }
+          ],
+          note: '스크립트 안의 PAPERS 배열에 새 객체를 추가하면 탭이 자동으로 늘어납니다.',
+          pdfUrl: ''
+        }
+      ];
+
+      const tabsEl = document.getElementById('paper-tabs');
+      const countEl = document.getElementById('paper-count');
+      const articleEl = document.getElementById('paper-article');
+      let activePaperId = PAPERS[0].id;
+
+      function renderPapers() {
+        countEl.textContent = PAPERS.length + ' papers';
+        tabsEl.innerHTML = PAPERS.map((p) => {
+          const selected = p.id === activePaperId;
+          return `
+            <button
+              type="button"
+              class="paper-tab"
+              role="tab"
+              id="tab-${p.id}"
+              aria-selected="${selected}"
+              data-paper-id="${p.id}"
+            >
+              <span class="paper-tab-code">${p.code} · ${p.arxiv}</span>
+              <span class="paper-tab-title">${p.title}</span>
+            </button>
+          `;
+        }).join('');
+
+        const paper = PAPERS.find((p) => p.id === activePaperId) || PAPERS[0];
+        articleEl.innerHTML = `
+          <div class="tldr-box">
+            <span class="tldr-label">한줄 요약</span>
+            <p class="tldr-text">${paper.tldr}</p>
+          </div>
+
+          <div class="paper-header-meta">
+            <span class="paper-arxiv">${paper.arxiv}</span>
+            <span>${paper.date}</span>
+            <span>${paper.authors}</span>
+          </div>
+          <h3 class="paper-heading">${paper.title}</h3>
+          <p class="paper-abstract">${paper.abstract}</p>
+
+          <h4 class="paper-h2">쉽게 보는 흐름</h4>
+          <ol class="step-list">
+            ${paper.steps.map((s) => `
+              <li>
+                <strong>${s.title}</strong> — ${s.desc}
+                ${s.sub ? `<span class="paper-sub step-sub">${s.sub}</span>` : ''}
+              </li>
+            `).join('')}
+          </ol>
+
+          <h4 class="paper-h2">비교 포인트</h4>
+          <table class="compare-table">
+            <tbody>
+              ${paper.comparisons.map((c) => `
+                <tr class="compare-row">
+                  <td>${c.label}</td>
+                  <td>${c.desc}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+
+          <h4 class="paper-h2">주요 수치</h4>
+          <ul class="metrics-list">
+            ${paper.metrics.map((m) => `
+              <li><span>${m.label}</span>${m.value}</li>
+            `).join('')}
+          </ul>
+
+          <p class="paper-footnote"><strong>Reading note:</strong> ${paper.note}</p>
+
+          ${paper.pdfUrl ? `
+            <div class="paper-footer-actions">
+              <a href="${paper.pdfUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">원문 PDF 열기 ↗</a>
+            </div>
+          ` : ''}
+        `;
+
+        tabsEl.querySelectorAll('.paper-tab').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activePaperId = btn.dataset.paperId;
+            renderPapers();
+          });
+        });
+      }
+
+      renderPapers();
+
+      /* Top Menu & SPA Routing */
       const dropdown = document.getElementById('menu-dropdown');
       const toggleBtn = document.getElementById('menu-toggle-btn');
       const panel = document.getElementById('menu-panel');

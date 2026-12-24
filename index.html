@@ -126,15 +126,6 @@
       object-fit: cover;
       filter: contrast(1.04) saturate(0.72) brightness(0.92);
     }
-    .quantum-caption {
-      position: relative;
-      z-index: 2;
-      margin-top: 0.65rem;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--ink-dim);
-      letter-spacing: 0.04em;
-    }
 
     .btn {
       display: inline-flex; align-items: center; gap: 0.45rem;
@@ -147,11 +138,88 @@
     .btn-outline { color: var(--ink); background: transparent; border: 1px solid var(--line-strong); }
     .btn-outline:hover { border-color: var(--ink-muted); background: rgba(255,255,255,0.03); }
 
-    /* Section Header & Draft State */
+    /* Section Header & Identity Stage */
     .section-pad { padding: 3.5rem 0 5rem; }
     .doc-head { padding-bottom: 1.4rem; border-bottom: 1px solid var(--line); margin-bottom: 2.25rem; }
     .doc-index { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); letter-spacing: 0.08em; display: block; margin-bottom: 0.4rem; }
     .doc-title { font-family: var(--font-serif); font-size: clamp(1.9rem, 3.8vw, 2.55rem); font-weight: 400; letter-spacing: -0.015em; line-height: 1.2; }
+
+    .identity-stage {
+      padding: 3.25rem 1.5rem;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.5rem;
+    }
+    .identity-logo-wrap {
+      position: relative;
+      width: clamp(136px, 34vw, 196px);
+      aspect-ratio: 1 / 1;
+      border-radius: 36px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      box-shadow: 0 0 0 1px rgba(138, 184, 200, 0.08), 0 18px 44px rgba(0, 0, 0, 0.55);
+      animation: logoBreath 4.2s ease-in-out infinite;
+    }
+    .identity-logo-wrap::after {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background: linear-gradient(
+        115deg,
+        transparent 36%,
+        rgba(232, 236, 242, 0.06) 47%,
+        rgba(138, 184, 200, 0.28) 50%,
+        rgba(232, 236, 242, 0.06) 53%,
+        transparent 64%
+      );
+      transform: translateX(-120%) skewX(-18deg);
+      animation: logoShimmer 5.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .identity-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    @keyframes logoBreath {
+      0%, 100% {
+        box-shadow: 0 0 0 1px rgba(138, 184, 200, 0.08), 0 16px 36px rgba(0, 0, 0, 0.5);
+      }
+      50% {
+        box-shadow: 0 0 0 1px rgba(138, 184, 200, 0.32), 0 0 38px rgba(138, 184, 200, 0.16);
+      }
+    }
+    @keyframes logoShimmer {
+      0%, 62% { transform: translateX(-125%) skewX(-18deg); opacity: 0; }
+      72% { opacity: 1; }
+      92%, 100% { transform: translateX(135%) skewX(-18deg); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .identity-logo-wrap, .identity-logo-wrap::after { animation: none; }
+    }
+    .identity-acronym {
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+    }
+    .identity-acronym em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .identity-note {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-dim);
+      letter-spacing: 0.05em;
+    }
 
     .draft-note {
       padding: 2rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
@@ -251,7 +319,7 @@
       </button>
       <nav class="menu-panel" id="menu-panel" aria-label="Primary Navigation" hidden>
         <button type="button" class="menu-item nav-tab" data-target="home" aria-current="page"><span>Home</span><span class="menu-num">00</span></button>
-        <button type="button" class="menu-item nav-tab" data-target="identity"><span>Identity &amp; Vision</span><span class="menu-num">01</span></button>
+        <button type="button" class="menu-item nav-tab" data-target="identity"><span>Identity</span><span class="menu-num">01</span></button>
         <button type="button" class="menu-item nav-tab" data-target="research"><span>Core Research</span><span class="menu-num">02</span></button>
         <button type="button" class="menu-item nav-tab" data-target="paper-review"><span>Paper Review</span><span class="menu-num">03</span></button>
         <button type="button" class="menu-item nav-tab" data-target="team"><span>Team Members</span><span class="menu-num">04</span></button>
@@ -273,7 +341,7 @@
             <p class="home-subtitle">Quantum Machine Learning &amp; Algorithms working notes</p>
             <p class="home-lead">논문 정리와 팀 메모를 모아두는 아카이브입니다. 정체성과 연구 트랙은 논의가 끝나는 대로 채울 예정입니다.</p>
             <div class="home-actions">
-              <button type="button" class="btn btn-primary nav-tab" data-target="paper-review">Paper Review 읽기</button>
+              <button type="button" class="btn btn-primary nav-tab" data-target="identity">Q-Napse Identity</button>
               <a href="https://qumla.github.io/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">QuMLa Lab ↗</a>
             </div>
           </div>
@@ -289,12 +357,15 @@
     <section id="view-identity" class="page-view section-pad">
       <div class="reading-wrap">
         <div class="doc-head">
-          <span class="doc-index">01 / DRAFT</span>
-          <h2 class="doc-title">Identity &amp; Vision</h2>
+          <span class="doc-index">01 / IDENTITY</span>
+          <h2 class="doc-title">Identity</h2>
         </div>
-        <div class="draft-note">
-          <span class="draft-tag">Unsettled</span>
-          <p class="draft-text">아직 논의 중인 섹션이라 비워 두었습니다.</p>
+        <div class="identity-stage">
+          <div class="identity-logo-wrap">
+            <img src="./logo.jpg" alt="Q-Napse 로고" />
+          </div>
+          <p class="identity-acronym"><em>Q</em>uantum + Sy<em>napse</em></p>
+          <p class="identity-note">Sejong University · QuMLa Group</p>
         </div>
       </div>
     </section>

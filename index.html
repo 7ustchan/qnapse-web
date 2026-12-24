@@ -6,184 +6,200 @@
   <title>Q-Napse | Quantum Machine Learning &amp; Algorithms</title>
   <meta name="description" content="세종대 QuMLa에서 출발한 양자 머신러닝 연구 팀 Q-Napse" />
   <meta name="google-site-verification" content="5Z9578psEa6ATxDX2Aim5Sy-SrHK5IUtzaNKIJUKrB8" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='20' fill='%2318191D'/%3E%3Cpath d='M36 45 A14 14 0 1 1 45 31' fill='none' stroke='%23FFFFFF' stroke-width='8.5' stroke-linecap='round'/%3E%3Ccircle cx='43.5' cy='43.5' r='5' fill='%23FF6347'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='18' fill='%2312151B'/%3E%3Cpath d='M36 45 A14 14 0 1 1 45 31' fill='none' stroke='%23E6EAF0' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='43.5' cy='43.5' r='4.8' fill='%238AB8C8'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
     :root {
-      --bg-void: #05070E;
-      --cyan: #00F0FF;
-      --violet: #8A2BE2;
-      --indigo: #4F46E5;
-      --text-primary: #F4F7FF;
-      --text-secondary: #A6B2CE;
-      --text-muted: #6C7999;
-      --border-glass: rgba(148, 179, 255, 0.14);
+      --bg: #0B0D11;
+      --surface: #101319;
+      --line: rgba(226, 232, 240, 0.12);
+      --line-strong: rgba(226, 232, 240, 0.22);
+      --ink: #E8ECF2;
+      --ink-muted: #9AA4B2;
+      --ink-dim: #697382;
+      --accent: #8AB8C8;
+      --accent-soft: rgba(138, 184, 200, 0.12);
       --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-      --font-display: 'Space Grotesk', 'Pretendard', sans-serif;
+      --font-serif: 'Newsreader', 'Pretendard', Georgia, serif;
       --font-mono: 'JetBrains Mono', monospace;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { background: var(--bg-void); color: var(--text-primary); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-    body { position: relative; min-height: 100vh; overflow-x: hidden; background: var(--bg-void); line-height: 1.65; display: flex; flex-direction: column; }
+    html { background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+    body { min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); line-height: 1.72; }
 
-    /* Backdrop */
-    .nebula-backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-    .nebula-blob { position: absolute; border-radius: 50%; filter: blur(110px); opacity: 0.24; animation: nebulaDrift 24s ease-in-out infinite alternate; }
-    .nebula-1 { width: 58vw; height: 58vw; top: -18%; left: -14%; background: radial-gradient(circle, rgba(79,70,229,0.55) 0%, transparent 70%); }
-    .nebula-2 { width: 52vw; height: 52vw; top: 22%; right: -16%; background: radial-gradient(circle, rgba(138,43,226,0.45) 0%, transparent 70%); animation-delay: -8s; animation-duration: 30s; }
-    .nebula-3 { width: 48vw; height: 48vw; bottom: -18%; left: 24%; background: radial-gradient(circle, rgba(0,240,255,0.28) 0%, transparent 72%); animation-delay: -14s; animation-duration: 27s; }
-    @keyframes nebulaDrift { 0% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(3%,-3%,0) scale(1.07); } 100% { transform: translate3d(-2%,4%,0) scale(0.96); } }
-    #quantum-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-    .quantum-vignette { position: fixed; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle at 50% 45%, transparent 35%, rgba(5,7,14,0.72) 100%); }
-
-    /* Top Nav */
+    /* Top Bar */
     .top-nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
-      padding: 1rem 2rem; display: flex; align-items: center; gap: 1rem;
-      background: rgba(5,7,14,0.78); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(148,179,255,0.12);
+      height: 58px; padding: 0 1.5rem;
+      display: flex; align-items: center; gap: 0.9rem;
+      background: rgba(11, 13, 17, 0.9);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
     }
     .menu-dropdown { position: relative; }
     .menu-toggle-btn {
+      width: 36px; height: 36px; border-radius: 6px;
+      border: 1px solid var(--line); background: transparent;
       display: inline-flex; align-items: center; justify-content: center;
-      width: 42px; height: 40px; border-radius: 10px;
-      background: rgba(13,20,38,0.9); border: 1px solid rgba(0,240,255,0.35);
-      cursor: pointer; transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer; transition: border-color 0.18s ease, background 0.18s ease;
     }
-    .menu-toggle-btn:hover { border-color: var(--cyan); box-shadow: 0 0 16px rgba(0,240,255,0.25); }
-    .hamburger-bars { display: flex; flex-direction: column; justify-content: space-between; width: 19px; height: 13px; }
-    .hamburger-bars span { display: block; width: 100%; height: 2px; border-radius: 2px; background: var(--text-primary); transition: transform 0.22s ease, opacity 0.18s ease; }
-    .menu-toggle-btn[aria-expanded="true"] .hamburger-bars span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+    .menu-toggle-btn:hover { border-color: var(--line-strong); background: rgba(255,255,255,0.03); }
+    .hamburger-bars { display: flex; flex-direction: column; justify-content: space-between; width: 16px; height: 11px; }
+    .hamburger-bars span { display: block; height: 1.5px; background: var(--ink); transition: transform 0.2s ease, opacity 0.16s ease; }
+    .menu-toggle-btn[aria-expanded="true"] .hamburger-bars span:nth-child(1) { transform: translateY(4.75px) rotate(45deg); }
     .menu-toggle-btn[aria-expanded="true"] .hamburger-bars span:nth-child(2) { opacity: 0; }
-    .menu-toggle-btn[aria-expanded="true"] .hamburger-bars span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+    .menu-toggle-btn[aria-expanded="true"] .hamburger-bars span:nth-child(3) { transform: translateY(-4.75px) rotate(-45deg); }
 
     .menu-panel {
-      position: absolute; top: calc(100% + 0.6rem); left: 0; z-index: 10000;
-      min-width: 230px; padding: 0.55rem; border-radius: 14px;
-      background: rgba(9,14,28,0.98); border: 1px solid rgba(0,240,255,0.32);
-      box-shadow: 0 18px 40px rgba(0,0,0,0.75);
-      display: flex; flex-direction: column; gap: 0.25rem;
+      position: absolute; top: calc(100% + 0.5rem); left: 0; z-index: 10000;
+      min-width: 224px; padding: 0.35rem; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--line-strong);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+      display: flex; flex-direction: column; gap: 0.1rem;
     }
     .menu-panel[hidden] { display: none; }
     .menu-item {
-      display: flex; align-items: center; justify-content: space-between; width: 100%;
-      padding: 0.68rem 0.95rem; border-radius: 9px; border: none; background: transparent;
-      color: var(--text-secondary); font-family: var(--font-sans); font-size: 0.88rem; font-weight: 500;
-      text-align: left; cursor: pointer; transition: background 0.18s ease, color 0.18s ease;
+      width: 100%; padding: 0.6rem 0.75rem; border-radius: 5px; border: none; background: transparent;
+      color: var(--ink-muted); font-family: var(--font-sans); font-size: 0.88rem;
+      display: flex; align-items: center; justify-content: space-between;
+      text-align: left; cursor: pointer; transition: color 0.15s ease, background 0.15s ease;
     }
-    .menu-item:hover, .menu-item[aria-current="page"] { background: rgba(0,240,255,0.14); color: var(--cyan); }
-    .menu-num { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
-    .menu-item:hover .menu-num, .menu-item[aria-current="page"] .menu-num { color: var(--cyan); }
+    .menu-item:hover, .menu-item[aria-current="page"] { color: var(--ink); background: rgba(255,255,255,0.04); }
+    .menu-item[aria-current="page"] .menu-num { color: var(--accent); }
+    .menu-num { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-dim); }
 
     .brand-btn {
-      display: inline-flex; align-items: center; gap: 0.65rem; border: none; background: transparent;
-      color: var(--text-primary); font-family: var(--font-display); font-weight: 700; font-size: 1.12rem;
-      letter-spacing: -0.02em; cursor: pointer;
+      border: none; background: transparent; color: var(--ink);
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-family: var(--font-sans); font-size: 0.96rem; font-weight: 500; letter-spacing: 0.01em;
+      cursor: pointer;
     }
-    .brand-emblem { width: 32px; height: 32px; border-radius: 10px; box-shadow: 0 0 14px rgba(0,240,255,0.18); }
+    .brand-emblem { width: 24px; height: 24px; border-radius: 6px; }
 
     /* Views */
-    main { position: relative; z-index: 10; flex: 1; display: flex; flex-direction: column; padding-top: 72px; }
-    .page-view { display: none; width: 100%; flex: 1; animation: pageFadeIn 0.32s ease both; }
-    .page-view.is-active { display: flex; flex-direction: column; justify-content: center; }
-    @keyframes pageFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
+    main { flex: 1; display: flex; flex-direction: column; padding-top: 58px; }
+    .page-view { display: none; width: 100%; flex: 1; animation: viewEnter 0.24s ease both; }
+    .page-view.is-active { display: flex; flex-direction: column; }
+    @keyframes viewEnter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Hero */
-    .hero-section { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 3.5rem 1.5rem 4rem; }
-    .hero-badge { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.45rem 1.05rem; border-radius: 999px; background: rgba(13,20,38,0.65); border: 1px solid rgba(0,240,255,0.28); font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.14em; color: var(--cyan); margin-bottom: 1.8rem; }
-    .badge-pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); animation: pulseGlow 2.2s infinite; }
-    @keyframes pulseGlow { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.75); } }
-    .hero-title { font-family: var(--font-display); font-size: clamp(3.6rem, 10vw, 6.8rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.04em; margin-bottom: 1.1rem; background: linear-gradient(135deg, #FFFFFF 0%, #B8F8FF 32%, #00F0FF 58%, #A36BFF 86%, #6B66FF 100%); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmerGradient 9s ease infinite; }
-    @keyframes shimmerGradient { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-    .hero-subtitle { font-family: var(--font-display); font-size: clamp(1.05rem, 2.2vw, 1.45rem); font-weight: 500; color: #DCE7FF; max-width: 740px; margin-bottom: 1.2rem; }
-    .hero-desc { font-size: clamp(0.95rem, 1.5vw, 1.08rem); color: var(--text-secondary); max-width: 680px; line-height: 1.78; word-break: keep-all; margin-bottom: 2.6rem; }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; padding: 0.88rem 1.75rem; border-radius: 12px; font-family: var(--font-display); font-size: 0.94rem; font-weight: 600; text-decoration: none; cursor: pointer; border: none; transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease; }
-    .btn-primary { color: #040812; background: linear-gradient(135deg, #00F0FF 0%, #5CE1FF 50%, #7C73FF 100%); box-shadow: 0 0 28px rgba(0,240,255,0.32); }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 38px rgba(0,240,255,0.52); }
-    .btn-ghost { color: var(--text-primary); background: rgba(13,19,36,0.62); border: 1px solid rgba(148,179,255,0.24); }
-    .btn-ghost:hover { transform: translateY(-2px); border-color: rgba(138,43,226,0.65); }
+    .wrap { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+    .reading-wrap { width: 100%; max-width: 740px; margin: 0 auto; padding: 0 1.5rem; }
 
-    /* Sections & Empty Placeholders */
-    .section { padding: 3.5rem 0 4.5rem; }
-    .section-header { text-align: center; margin-bottom: 2.8rem; }
-    .section-eyebrow { display: inline-block; font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cyan); margin-bottom: 0.65rem; }
-    .section-title { font-family: var(--font-display); font-size: clamp(1.85rem, 3.6vw, 2.6rem); font-weight: 700; }
-    .empty-state {
-      min-height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem;
-      border-radius: 22px; padding: 2.5rem 1.5rem; text-align: center;
-      background: linear-gradient(155deg, rgba(16,23,43,0.52) 0%, rgba(8,12,24,0.42) 100%);
-      border: 1px dashed rgba(148,179,255,0.22); backdrop-filter: blur(14px);
+    /* Home */
+    .home-view { justify-content: center; padding: 4.5rem 0 5rem; }
+    .home-kicker { font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-dim); letter-spacing: 0.08em; margin-bottom: 1.25rem; }
+    .home-title { font-family: var(--font-serif); font-size: clamp(2.8rem, 6vw, 4.25rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.08; margin-bottom: 1rem; }
+    .home-subtitle { font-size: clamp(1.02rem, 2vw, 1.2rem); color: var(--ink-muted); max-width: 38rem; margin-bottom: 0.9rem; }
+    .home-lead { font-size: 0.96rem; color: var(--ink-dim); max-width: 36rem; margin-bottom: 2.25rem; }
+    .home-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.68rem 1.15rem; border-radius: 6px;
+      font-family: var(--font-sans); font-size: 0.88rem; font-weight: 500;
+      text-decoration: none; cursor: pointer; transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
     }
-    .empty-label { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); letter-spacing: 0.12em; text-transform: uppercase; }
-    .empty-desc { font-size: 0.96rem; color: var(--text-secondary); }
+    .btn-primary { color: var(--bg); background: var(--accent); border: 1px solid var(--accent); }
+    .btn-primary:hover { background: #9EC5D2; border-color: #9EC5D2; }
+    .btn-outline { color: var(--ink); background: transparent; border: 1px solid var(--line-strong); }
+    .btn-outline:hover { border-color: var(--ink-muted); background: rgba(255,255,255,0.03); }
 
-    /* Cards */
-    .card-tag { display: inline-flex; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.34rem 0.8rem; border-radius: 8px; margin-bottom: 1.15rem; }
-    .tag-cyan { color: var(--cyan); background: rgba(0,240,255,0.08); border: 1px solid rgba(0,240,255,0.22); }
-    .card-heading { font-family: var(--font-display); font-size: 1.42rem; font-weight: 700; margin-bottom: 0.75rem; word-break: keep-all; }
+    /* Section Header & Draft State */
+    .section-pad { padding: 3.5rem 0 5rem; }
+    .doc-head { padding-bottom: 1.4rem; border-bottom: 1px solid var(--line); margin-bottom: 2.25rem; }
+    .doc-index { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); letter-spacing: 0.08em; display: block; margin-bottom: 0.4rem; }
+    .doc-title { font-family: var(--font-serif); font-size: clamp(1.9rem, 3.8vw, 2.55rem); font-weight: 400; letter-spacing: -0.015em; line-height: 1.2; }
 
-    /* Paper Review */
-    .paper-card { padding: 2.5rem; border-radius: 22px; background: linear-gradient(155deg, rgba(16,23,43,0.74) 0%, rgba(8,12,24,0.64) 100%); border: 1px solid rgba(0,240,255,0.22); backdrop-filter: blur(18px); }
-    .paper-meta { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.2rem; }
-    .paper-tldr { padding: 1.15rem 1.35rem; border-radius: 12px; background: rgba(0,240,255,0.06); border-left: 3px solid var(--cyan); color: #DCE7FF; margin: 1.2rem 0 2rem; word-break: keep-all; }
-    .paper-subhead { font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; margin: 2rem 0 0.95rem; display: flex; align-items: center; gap: 0.5rem; }
-    .paper-subhead::before { content: ""; width: 4px; height: 16px; border-radius: 2px; background: linear-gradient(to bottom, var(--cyan), var(--violet)); }
-    .paper-steps-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
-    .paper-step-box { padding: 1.35rem; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid rgba(148,179,255,0.12); }
-    .paper-step-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--cyan); margin-bottom: 0.55rem; }
-    .paper-step-desc { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7; word-break: keep-all; }
-    .paper-step-desc code { font-family: var(--font-mono); font-size: 0.84em; color: #C7F9FF; background: rgba(0,240,255,0.08); padding: 0.1rem 0.35rem; border-radius: 4px; }
-    .paper-compare-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
-    .compare-box { padding: 1.25rem; border-radius: 14px; background: rgba(138,43,226,0.06); border: 1px solid rgba(138,43,226,0.22); }
-    .compare-title { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 600; color: #D8B4FE; margin-bottom: 0.45rem; }
-    .compare-desc { font-size: 0.89rem; color: var(--text-secondary); line-height: 1.65; word-break: keep-all; }
-    .paper-stats { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
-    .stat-pill { padding: 0.48rem 1rem; border-radius: 999px; background: rgba(138,43,226,0.14); border: 1px solid rgba(138,43,226,0.35); font-family: var(--font-mono); font-size: 0.78rem; color: #E2D4FF; }
-    .paper-connection { margin-top: 1.8rem; padding: 1.25rem 1.4rem; border-radius: 14px; background: rgba(79,70,229,0.09); border: 1px solid rgba(79,70,229,0.3); font-size: 0.94rem; color: #DCE7FF; line-height: 1.75; word-break: keep-all; }
-    .paper-actions { margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: 0.85rem; }
+    .draft-note {
+      padding: 2rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 0.35rem;
+    }
+    .draft-tag { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.1em; }
+    .draft-text { font-size: 0.95rem; color: var(--ink-muted); }
 
-    /* Team */
-    .team-stage { position: relative; padding: 1rem 0; }
-    .synapse-bridge-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
-    .synapse-base-line { stroke: rgba(148,179,255,0.14); stroke-width: 1.25; stroke-dasharray: 4 6; fill: none; }
-    .synapse-active-line { stroke-width: 2; fill: none; opacity: 0; transition: opacity 0.3s ease; }
-    .synapse-active-line.is-lit { opacity: 1; animation: energyFlow 1.4s linear infinite; }
-    @keyframes energyFlow { from { stroke-dashoffset: 28; } to { stroke-dashoffset: 0; } }
-    .team-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.25rem; }
-    .member-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.3rem; padding: 2.3rem 1.1rem; border-radius: 20px; background: linear-gradient(160deg, rgba(13,19,38,0.72) 0%, rgba(7,10,22,0.65) 100%); border: 1px solid var(--border-glass); backdrop-filter: blur(16px); transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
-    .member-node-wrap { width: 68px; height: 68px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(10,16,34,0.85); border: 1px solid rgba(148,179,255,0.18); }
-    .node-icon { width: 36px; height: 36px; color: var(--cyan); }
-    .member-name { font-size: 1.15rem; font-weight: 600; }
-    .member-card.is-active { transform: translateY(-8px); border-color: rgba(0,240,255,0.62); box-shadow: 0 18px 42px rgba(0,0,0,0.55), 0 0 34px rgba(0,240,255,0.24); }
-    .member-card.is-linked { border-color: rgba(138,43,226,0.48); }
+    /* Paper Review Archive Column */
+    .paper-header-meta {
+      display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem;
+      font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-dim);
+      margin-bottom: 0.85rem;
+    }
+    .paper-arxiv { color: var(--accent); }
+    .paper-heading { font-family: var(--font-serif); font-size: clamp(1.45rem, 2.8vw, 1.95rem); font-weight: 400; line-height: 1.3; margin-bottom: 1.35rem; }
+    .paper-abstract {
+      padding-left: 1rem; border-left: 2px solid var(--accent);
+      color: var(--ink); font-size: 0.97rem; margin-bottom: 2.4rem;
+    }
+    .paper-h2 {
+      font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-dim);
+      text-transform: uppercase; letter-spacing: 0.1em;
+      margin: 2.2rem 0 1rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--line);
+    }
+    .step-list { list-style: none; counter-reset: step; }
+    .step-list li {
+      counter-increment: step; position: relative;
+      padding: 0.95rem 0 0.95rem 2.4rem;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.95rem; color: var(--ink-muted);
+    }
+    .step-list li::before {
+      content: "0" counter(step); position: absolute; left: 0; top: 1.02rem;
+      font-family: var(--font-mono); font-size: 0.76rem; color: var(--accent);
+    }
+    .step-list strong { color: var(--ink); font-weight: 500; }
+    .step-list code, .paper-footnote code, .compare-row code {
+      font-family: var(--font-mono); font-size: 0.84em; color: var(--ink);
+      background: var(--accent-soft); padding: 0.08rem 0.35rem; border-radius: 3px;
+    }
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 0.91rem; }
+    .compare-row td { padding: 0.85rem 0.25rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .compare-row td:first-child { width: 11.5rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink); padding-right: 1rem; }
+    .compare-row td:last-child { color: var(--ink-muted); }
 
-    .site-footer { position: relative; z-index: 10; border-top: 1px solid rgba(148,179,255,0.1); background: rgba(5,7,14,0.8); padding: 1.6rem 1.5rem; text-align: center; }
-    .footer-text { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); }
+    .metrics-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 1.75rem; list-style: none; }
+    .metrics-list li { padding: 0.55rem 0; border-bottom: 1px solid var(--line); font-size: 0.88rem; color: var(--ink-muted); }
+    .metrics-list span { display: block; font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-dim); margin-bottom: 0.15rem; }
 
-    @media (max-width: 1024px) { .paper-compare-grid { grid-template-columns: 1fr; } .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (max-width: 860px) { .paper-steps-4 { grid-template-columns: 1fr; } .paper-card { padding: 1.8rem 1.4rem; } }
+    .paper-footnote {
+      margin-top: 2rem; padding: 1rem 1.15rem; border-radius: 6px;
+      background: var(--surface); border: 1px solid var(--line);
+      font-size: 0.9rem; color: var(--ink-muted);
+    }
+    .paper-footnote strong { color: var(--ink); font-weight: 500; }
+    .paper-footer-actions { margin-top: 1.75rem; }
+
+    /* Team Roster */
+    .roster-list { list-style: none; border-top: 1px solid var(--line); }
+    .roster-item {
+      display: grid; grid-template-columns: 3.5rem 1fr auto; align-items: baseline; gap: 1rem;
+      padding: 1.15rem 0.25rem; border-bottom: 1px solid var(--line);
+      transition: background 0.15s ease;
+    }
+    .roster-item:hover { background: rgba(255,255,255,0.015); }
+    .roster-idx { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-dim); }
+    .roster-name { font-size: 1.05rem; font-weight: 500; color: var(--ink); }
+    .roster-role { font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-dim); }
+    .roster-item.is-lead .roster-idx { color: var(--accent); }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--line); padding: 1.35rem 1.5rem;
+      font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-dim);
+    }
+    .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
+
     @media (max-width: 640px) {
-      .top-nav { padding: 0.9rem 1.15rem; }
-      .btn { width: 100%; max-width: 280px; }
-      .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.95rem; }
-      .member-card:last-child { grid-column: span 2; max-width: 220px; width: 100%; justify-self: center; }
+      .metrics-list { grid-template-columns: 1fr; }
+      .compare-row td { display: block; width: 100%; padding: 0.45rem 0; }
+      .compare-row td:first-child { padding-top: 0.9rem; padding-bottom: 0.2rem; }
+      .roster-item { grid-template-columns: 2.6rem 1fr; }
+      .roster-role { grid-column: 2; }
     }
   </style>
 </head>
 <body>
-  <div class="nebula-backdrop" aria-hidden="true">
-    <div class="nebula-blob nebula-1"></div>
-    <div class="nebula-blob nebula-2"></div>
-    <div class="nebula-blob nebula-3"></div>
-  </div>
-  <canvas id="quantum-canvas" aria-hidden="true"></canvas>
-  <div class="quantum-vignette" aria-hidden="true"></div>
-
   <header class="top-nav" id="top-nav">
     <div class="menu-dropdown" id="menu-dropdown">
       <button type="button" class="menu-toggle-btn" id="menu-toggle-btn" aria-expanded="false" aria-controls="menu-panel" aria-label="메뉴 열기">
@@ -199,189 +215,160 @@
     </div>
     <button type="button" class="brand-btn nav-tab" data-target="home" aria-label="Q-Napse Home">
       <svg class="brand-emblem" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="2" y="2" width="60" height="60" rx="20" fill="#18191D" />
-        <path d="M36 45 A14 14 0 1 1 45 31" fill="none" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" />
-        <circle cx="43.5" cy="43.5" r="5" fill="#FF6347" />
+        <rect x="2" y="2" width="60" height="60" rx="18" fill="#12151B" />
+        <path d="M36 45 A14 14 0 1 1 45 31" fill="none" stroke="#E6EAF0" stroke-width="8" stroke-linecap="round" />
+        <circle cx="43.5" cy="43.5" r="4.8" fill="#8AB8C8" />
       </svg>
       <span>Q-Napse</span>
     </button>
   </header>
 
   <main>
-    <section id="view-home" class="page-view is-active">
-      <div class="hero-section">
-        <div class="hero-badge"><span class="badge-pulse"></span><span>SEJONG UNIV. · QuMLa RESEARCH GROUP</span></div>
-        <h1 class="hero-title">Q-Napse</h1>
-        <p class="hero-subtitle">Architecting Quantum Synapses for Next-Generation Intelligence</p>
-        <p class="hero-desc">양자 역학의 중첩·얽힘을 신경망 쪽으로 끌고 와서 굴려보는 연구 팀</p>
-        <div class="hero-actions">
-          <button type="button" class="btn btn-primary nav-tab" data-target="paper-review"><span>Paper Review</span><span>→</span></button>
-          <a href="https://qumla.github.io/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><span>QuMLa Lab</span><span>↗</span></a>
+    <section id="view-home" class="page-view home-view is-active">
+      <div class="reading-wrap">
+        <p class="home-kicker">Sejong University · QuMLa Group</p>
+        <h1 class="home-title">Q-Napse</h1>
+        <p class="home-subtitle">Quantum Machine Learning &amp; Algorithms working notes</p>
+        <p class="home-lead">논문 정리와 팀 메모를 모아두는 아카이브입니다. 정체성과 연구 트랙은 논의가 끝나는 대로 채울 예정입니다.</p>
+        <div class="home-actions">
+          <button type="button" class="btn btn-primary nav-tab" data-target="paper-review">Paper Review 읽기</button>
+          <a href="https://qumla.github.io/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">QuMLa Lab ↗</a>
         </div>
       </div>
     </section>
 
-    <section id="view-identity" class="page-view">
-      <div class="section">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-eyebrow">01 · Core Philosophy</span>
-            <h2 class="section-title">Identity &amp; Vision</h2>
-          </div>
-          <div class="empty-state">
-            <span class="empty-label">Drafting</span>
-            <p class="empty-desc">아직 논의 중인 섹션이라 비워 두었습니다.</p>
-          </div>
+    <section id="view-identity" class="page-view section-pad">
+      <div class="reading-wrap">
+        <div class="doc-head">
+          <span class="doc-index">01 / DRAFT</span>
+          <h2 class="doc-title">Identity &amp; Vision</h2>
+        </div>
+        <div class="draft-note">
+          <span class="draft-tag">Unsettled</span>
+          <p class="draft-text">아직 논의 중인 섹션이라 비워 두었습니다.</p>
         </div>
       </div>
     </section>
 
-    <section id="view-research" class="page-view">
-      <div class="section">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-eyebrow">02 · Research Focus</span>
-            <h2 class="section-title">Core Research Tracks</h2>
-          </div>
-          <div class="empty-state">
-            <span class="empty-label">Drafting</span>
-            <p class="empty-desc">아직 논의 중인 섹션이라 비워 두었습니다.</p>
-          </div>
+    <section id="view-research" class="page-view section-pad">
+      <div class="reading-wrap">
+        <div class="doc-head">
+          <span class="doc-index">02 / DRAFT</span>
+          <h2 class="doc-title">Core Research</h2>
+        </div>
+        <div class="draft-note">
+          <span class="draft-tag">Unsettled</span>
+          <p class="draft-text">아직 논의 중인 섹션이라 비워 두었습니다.</p>
         </div>
       </div>
     </section>
 
-    <section id="view-paper-review" class="page-view">
-      <div class="section">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-eyebrow">03 · QuMLa Paper Insights</span>
-            <h2 class="section-title">Paper Review</h2>
-          </div>
-          <article class="paper-card">
-            <span class="card-tag tag-cyan">arXiv:2611.35116 · 2026.11</span>
-            <h3 class="card-heading">Learning quantum functions using tensor cross interpolation</h3>
-            <div class="paper-meta">Seongwook Shin (QuMLa, Sejong Univ.) · Ryan Sweke · Jens Eisert</div>
-
-            <p class="paper-tldr">
-              <strong>요약:</strong> 양자 상태 전체를 고전으로 쫓아가는 대신, <strong>입력 파라미터(x)와 기댓값(f<sub>Q</sub>(x)) 사이의 함수 관계</strong>를 MPS 형태로 압축해 대리 모델(surrogate)을 만드는 <strong>FTCI</strong>를 제안한 논문입니다.
-            </p>
-
-            <h4 class="paper-subhead">작동 흐름</h4>
-            <div class="paper-steps-4">
-              <div class="paper-step-box">
-                <div class="paper-step-title">01. 양자 함수 정의</div>
-                <p class="paper-step-desc">파라미터 <code>x</code>를 넣었을 때 관측량 <code>O</code>의 기댓값이 나오는 과정을 <code>f<sub>Q</sub>(x) = Tr{C(x)[ρ]O}</code>로 둡니다.</p>
-              </div>
-              <div class="paper-step-box">
-                <div class="paper-step-title">02. 기저 확장과 지수 폭발</div>
-                <p class="paper-step-desc">생성자 고유값 차이로 만든 함수 사전과 계수 텐서 <code>C</code>로 쓰이지만, 변수 <code>L</code>이 커지면 항 개수가 <code>O(D<sup>L</sup>)</code>으로 뜁니다.</p>
-              </div>
-              <div class="paper-step-box">
-                <div class="paper-step-title">03. 가상 텐서 &amp; TCI</div>
-                <p class="paper-step-desc">보조 격자를 넣어 만든 가상 텐서 <code>F</code>를 쿼리해 TCI로 핵심 성분만 골라 낮은 본드 차원(<code>χ</code>) MPS로 줄입니다.</p>
-              </div>
-              <div class="paper-step-box">
-                <div class="paper-step-title">04. 의사역행렬 복원</div>
-                <p class="paper-step-desc">로컬 기저 행렬의 의사역행렬 <code>V<sup>(k)+</sup></code>로 근사 계수 <code>C̃</code>를 복원해 연속 입력에서도 빠르게 평가합니다.</p>
-              </div>
-            </div>
-
-            <h4 class="paper-subhead">기존 접근과의 차이</h4>
-            <div class="paper-compare-grid">
-              <div class="compare-box">
-                <div class="compare-title">vs. 푸리에·TMK·RFF</div>
-                <p class="compare-desc">희소성이나 저차 편중이 약해도 본드 차원 <code>χ</code>가 작으면 근사할 수 있습니다.</p>
-              </div>
-              <div class="compare-box">
-                <div class="compare-title">vs. Classical Shadows</div>
-                <p class="compare-desc">단일 상태 추정보다 파라미터에 따라 바뀌는 과정 전체와 계수 텐서의 얽힘 구조에 초점을 둡니다.</p>
-              </div>
-              <div class="compare-box">
-                <div class="compare-title">vs. 직접 시뮬레이션</div>
-                <p class="compare-desc">인코딩 구조와 전처리를 알면 내부 회로는 블랙박스로 두고 입출력 함수만 압축합니다.</p>
-              </div>
-            </div>
-
-            <h4 class="paper-subhead">실험 메모</h4>
-            <div class="paper-stats">
-              <span class="stat-pill">합성 데이터: 7¹² 기저 머신 정밀도 근접</span>
-              <span class="stat-pill">QCNN: 32큐비트 오차 ~10⁻¹³</span>
-              <span class="stat-pill">Heisenberg n=16: 상대 오차 0.4% 미만</span>
-              <span class="stat-pill">샷 노이즈: 오버샘플링(α=2, 3)으로 안정화</span>
-            </div>
-
-            <div class="paper-connection">
-              <strong>메모:</strong> 인코딩 구조가 함수 사전을 이루고, 샷 노이즈 구간에서 오버샘플링으로 역행렬 오차 폭증을 누르는 점이 눈에 띕니다.
-            </div>
-
-            <div class="paper-actions">
-              <a href="https://arxiv.org/pdf/2611.35116v1" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                <span>원문 PDF 열기</span><span>↗</span>
-              </a>
-            </div>
-          </article>
+    <section id="view-paper-review" class="page-view section-pad">
+      <div class="reading-wrap">
+        <div class="doc-head">
+          <span class="doc-index">03 / NOTE</span>
+          <h2 class="doc-title">Paper Review</h2>
         </div>
+
+        <article>
+          <div class="paper-header-meta">
+            <span class="paper-arxiv">arXiv:2611.35116v1</span>
+            <span>2026.11</span>
+            <span>Seongwook Shin · Ryan Sweke · Jens Eisert</span>
+          </div>
+          <h3 class="paper-heading">Learning quantum functions using tensor cross interpolation</h3>
+
+          <p class="paper-abstract">
+            양자 상태 전체를 고전으로 쫓아가는 대신, 입력 파라미터 <code>x</code>와 기댓값 <code>f<sub>Q</sub>(x)</code> 사이의 함수 관계 자체를 MPS 형태로 압축해 대리 모델(surrogate)을 만드는 FTCI 알고리즘을 다룬 논문입니다.
+          </p>
+
+          <h4 class="paper-h2">Procedure</h4>
+          <ol class="step-list">
+            <li><strong>양자 함수 정의</strong> — 파라미터 <code>x</code>를 넣었을 때 관측량 <code>O</code>의 기댓값이 나오는 과정을 <code>f<sub>Q</sub>(x) = Tr{C(x)[ρ]O}</code>로 둡니다.</li>
+            <li><strong>기저 확장과 지수 폭발</strong> — 생성자 고유값 차이로 만든 함수 사전과 계수 텐서 <code>C</code>로 표현되지만, 변수 <code>L</code>이 커지면 항 개수가 <code>O(D<sup>L</sup>)</code>으로 증가합니다.</li>
+            <li><strong>가상 텐서와 TCI</strong> — 보조 격자를 대입한 가상 텐서 <code>F</code>를 쿼리해 TCI로 핵심 성분만 골라 낮은 본드 차원(<code>χ</code>) MPS로 압축합니다.</li>
+            <li><strong>의사역행렬 복원</strong> — 로컬 기저 행렬의 의사역행렬 <code>V<sup>(k)+</sup></code>로 근사 계수 <code>C̃</code>를 복원해 연속 입력에서도 빠르게 평가합니다.</li>
+          </ol>
+
+          <h4 class="paper-h2">Comparison</h4>
+          <table class="compare-table">
+            <tbody>
+              <tr class="compare-row">
+                <td>vs. Fourier / TMK / RFF</td>
+                <td>희소성이나 저차 편중이 약해도 본드 차원 <code>χ</code>가 작으면 근사할 수 있습니다.</td>
+              </tr>
+              <tr class="compare-row">
+                <td>vs. Classical Shadows</td>
+                <td>단일 상태 추정보다 파라미터에 따라 바뀌는 과정 전체와 계수 텐서의 얽힘 구조에 초점을 둡니다.</td>
+              </tr>
+              <tr class="compare-row">
+                <td>vs. Direct Simulation</td>
+                <td>인코딩 구조와 전처리를 알면 내부 회로는 블랙박스로 두고 입출력 함수만 압축합니다.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h4 class="paper-h2">Reported Figures</h4>
+          <ul class="metrics-list">
+            <li><span>Synthetic basis</span>7¹² 기저 머신 정밀도 근접</li>
+            <li><span>QCNN (32 qubits)</span>오차 ~10⁻¹³ 수준</li>
+            <li><span>Heisenberg (n=16)</span>동역학 상대 오차 0.4% 미만</li>
+            <li><span>Shot noise</span>오버샘플링(α=2, 3)으로 안정화</li>
+          </ul>
+
+          <p class="paper-footnote">
+            <strong>Reading note:</strong> 인코딩 구조가 함수 사전을 이루고, 샷 노이즈 구간에서 오버샘플링으로 역행렬 오차 폭증을 누르는 대목이 핵심입니다.
+          </p>
+
+          <div class="paper-footer-actions">
+            <a href="https://arxiv.org/pdf/2611.35116v1" target="_blank" rel="noopener noreferrer" class="btn btn-primary">원문 PDF 열기 ↗</a>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section id="view-team" class="page-view">
-      <div class="section">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-eyebrow">04 · Quantum Nodes</span>
-            <h2 class="section-title">Team Members</h2>
-          </div>
-          <div class="team-stage" id="team-stage">
-            <svg class="synapse-bridge-svg" id="synapse-svg" aria-hidden="true">
-              <defs>
-                <linearGradient id="synapseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#00F0FF" />
-                  <stop offset="50%" stop-color="#4F46E5" />
-                  <stop offset="100%" stop-color="#8A2BE2" />
-                </linearGradient>
-              </defs>
-            </svg>
-            <div class="team-grid" id="team-grid">
-              <div class="member-card" data-index="0">
-                <div class="member-node-wrap">
-                  <svg class="node-icon" viewBox="0 0 48 48" fill="none"><circle cx="18" cy="24" r="10.5" stroke="currentColor" stroke-width="1.8" /><circle cx="30" cy="24" r="10.5" stroke="#8A2BE2" stroke-width="1.8" /><circle cx="24" cy="24" r="2.6" fill="#FFFFFF" /></svg>
-                </div>
-                <span class="member-name">이찬형</span>
-              </div>
-              <div class="member-card" data-index="1">
-                <div class="member-node-wrap">
-                  <svg class="node-icon" viewBox="0 0 48 48" fill="none"><ellipse cx="24" cy="24" rx="18" ry="7.5" transform="rotate(30 24 24)" stroke="currentColor" stroke-width="1.8" /><ellipse cx="24" cy="24" rx="18" ry="7.5" transform="rotate(-30 24 24)" stroke="#8A2BE2" stroke-width="1.8" /><circle cx="24" cy="24" r="4" fill="currentColor" /></svg>
-                </div>
-                <span class="member-name">윤예준</span>
-              </div>
-              <div class="member-card" data-index="2">
-                <div class="member-node-wrap">
-                  <svg class="node-icon" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="15.5" stroke="currentColor" stroke-width="1.8" /><ellipse cx="24" cy="24" rx="15.5" ry="5.5" stroke="#8A2BE2" stroke-width="1.6" stroke-dasharray="3 3" /><path d="M24 24L33 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
-                </div>
-                <span class="member-name">심규범</span>
-              </div>
-              <div class="member-card" data-index="3">
-                <div class="member-node-wrap">
-                  <svg class="node-icon" viewBox="0 0 48 48" fill="none"><path d="M6 24C10 13 14 13 18 24C22 35 26 35 30 24C34 13 38 13 42 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path d="M6 24C10 35 14 35 18 24C22 13 26 13 30 24C34 35 38 35 42 24" stroke="#8A2BE2" stroke-width="1.8" stroke-linecap="round" /></svg>
-                </div>
-                <span class="member-name">조연휘</span>
-              </div>
-              <div class="member-card" data-index="4">
-                <div class="member-node-wrap">
-                  <svg class="node-icon" viewBox="0 0 48 48" fill="none"><polygon points="24,8 38,16 38,32 24,40 10,32 10,16" stroke="currentColor" stroke-width="1.8" /><line x1="24" y1="8" x2="24" y2="40" stroke="#8A2BE2" stroke-width="1.4" /><circle cx="24" cy="24" r="3.4" fill="currentColor" /></svg>
-                </div>
-                <span class="member-name">서유진</span>
-              </div>
-            </div>
-          </div>
+    <section id="view-team" class="page-view section-pad">
+      <div class="wrap">
+        <div class="doc-head">
+          <span class="doc-index">04 / ROSTER</span>
+          <h2 class="doc-title">Team Members</h2>
         </div>
+        <ul class="roster-list">
+          <li class="roster-item is-lead">
+            <span class="roster-idx">01</span>
+            <span class="roster-name">이찬형</span>
+            <span class="roster-role">Member</span>
+          </li>
+          <li class="roster-item">
+            <span class="roster-idx">02</span>
+            <span class="roster-name">윤예준</span>
+            <span class="roster-role">Member</span>
+          </li>
+          <li class="roster-item">
+            <span class="roster-idx">03</span>
+            <span class="roster-name">심규범</span>
+            <span class="roster-role">Member</span>
+          </li>
+          <li class="roster-item">
+            <span class="roster-idx">04</span>
+            <span class="roster-name">조연휘</span>
+            <span class="roster-role">Member</span>
+          </li>
+          <li class="roster-item">
+            <span class="roster-idx">05</span>
+            <span class="roster-name">서유진</span>
+            <span class="roster-role">Member</span>
+          </li>
+        </ul>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p class="footer-text">&copy; 2026 Q-Napse. Quantum Machine Learning &amp; Algorithms.</p>
+    <div class="wrap">
+      <span>Q-Napse · Quantum Machine Learning &amp; Algorithms</span>
+      <span>2026</span>
+    </div>
   </footer>
 
   <script>
@@ -431,10 +418,6 @@
 
         setMenuOpen(false);
         window.scrollTo(0, 0);
-
-        if (targetId === 'team') {
-          requestAnimationFrame(() => requestAnimationFrame(buildSynapseBridge));
-        }
       }
 
       navButtons.forEach((btn) => {
@@ -443,105 +426,6 @@
           if (target) showView(target);
         });
       });
-
-      /* Background Canvas */
-      const canvas = document.getElementById('quantum-canvas');
-      const ctx = canvas.getContext('2d');
-      let width = 0, height = 0, stars = [], nodes = [], time = 0;
-
-      function resizeCanvas() {
-        width = window.innerWidth;
-        height = window.innerHeight;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        stars = Array.from({ length: width < 768 ? 60 : 120 }, () => ({
-          x: Math.random() * width, y: Math.random() * height, r: Math.random() * 1.3 + 0.35,
-          alpha: Math.random() * 0.65 + 0.2, speed: Math.random() * 0.018 + 0.005, phase: Math.random() * Math.PI * 2
-        }));
-        nodes = Array.from({ length: width < 768 ? 22 : 44 }, (_, i) => ({
-          x: Math.random() * width, y: Math.random() * height, vx: (Math.random() - 0.5) * 0.32,
-          vy: (Math.random() - 0.5) * 0.32, r: Math.random() * 1.8 + 1.2, hue: i % 2 === 0 ? '0,240,255' : '138,43,226'
-        }));
-      }
-      window.addEventListener('resize', resizeCanvas);
-      resizeCanvas();
-
-      function render() {
-        time += 1;
-        ctx.clearRect(0, 0, width, height);
-        stars.forEach((s) => {
-          const a = s.alpha * (0.55 + 0.45 * Math.sin(time * s.speed + s.phase));
-          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(225,238,255,${a.toFixed(3)})`; ctx.fill();
-        });
-        const maxDist = width < 768 ? 120 : 160;
-        for (let i = 0; i < nodes.length; i++) {
-          const n = nodes[i];
-          n.x = (n.x + n.vx + width) % width;
-          n.y = (n.y + n.vy + height) % height;
-          for (let j = i + 1; j < nodes.length; j++) {
-            const m = nodes[j];
-            const dist = Math.hypot(n.x - m.x, n.y - m.y);
-            if (dist < maxDist) {
-              ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, m.y);
-              ctx.strokeStyle = `rgba(0,240,255,${((1 - dist / maxDist) * 0.2).toFixed(3)})`;
-              ctx.lineWidth = 0.85; ctx.stroke();
-            }
-          }
-          ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${n.hue},0.55)`; ctx.fill();
-        }
-        requestAnimationFrame(render);
-      }
-      requestAnimationFrame(render);
-
-      /* Team Synapse Bridge */
-      const teamStage = document.getElementById('team-stage');
-      const synapseSvg = document.getElementById('synapse-svg');
-      const memberCards = Array.from(document.querySelectorAll('.member-card'));
-      let linePairs = [];
-
-      function buildSynapseBridge() {
-        Array.from(synapseSvg.querySelectorAll('path')).forEach((p) => p.remove());
-        linePairs = [];
-        const stageRect = teamStage.getBoundingClientRect();
-        if (!stageRect.width) return;
-        const centers = memberCards.map((c) => {
-          const r = c.querySelector('.member-node-wrap').getBoundingClientRect();
-          return { x: r.left - stageRect.left + r.width / 2, y: r.top - stageRect.top + r.height / 2 };
-        });
-        for (let i = 0; i < centers.length - 1; i++) {
-          const d = `M ${centers[i].x} ${centers[i].y} L ${centers[i+1].x} ${centers[i+1].y}`;
-          const base = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-          base.setAttribute('d', d); base.setAttribute('class', 'synapse-base-line');
-          synapseSvg.appendChild(base);
-          const act = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-          act.setAttribute('d', d); act.setAttribute('class', 'synapse-active-line');
-          act.setAttribute('stroke', 'url(#synapseGrad)'); act.setAttribute('stroke-dasharray', '10 4');
-          synapseSvg.appendChild(act);
-          linePairs.push({ a: i, b: i + 1, act });
-        }
-      }
-
-      memberCards.forEach((card, idx) => {
-        card.addEventListener('mouseenter', () => {
-          memberCards.forEach((c) => c.classList.remove('is-active', 'is-linked'));
-          card.classList.add('is-active');
-          linePairs.forEach(({ a, b, act }) => {
-            if (a === idx || b === idx) {
-              act.classList.add('is-lit');
-              memberCards[a === idx ? b : a].classList.add('is-linked');
-            } else { act.classList.remove('is-lit'); }
-          });
-        });
-        card.addEventListener('mouseleave', () => {
-          memberCards.forEach((c) => c.classList.remove('is-active', 'is-linked'));
-          linePairs.forEach(({ act }) => act.classList.remove('is-lit'));
-        });
-      });
-      window.addEventListener('resize', buildSynapseBridge);
     })();
   </script>
 </body>

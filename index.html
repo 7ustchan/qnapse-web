@@ -234,8 +234,14 @@
     .rv-title { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.75rem, 4vw, 2.4rem); line-height: 1.22; letter-spacing: -0.01em; }
     .rv-title:focus { outline: none; }
     .rv-ko { margin-top: 0.5rem; font-size: 1.05rem; color: var(--ink-muted); }
-    .rv-meta { margin-top: 1rem; font-size: 0.88rem; color: var(--ink-muted); }
+    .rv-meta { margin-top: 1rem; font-size: 0.88rem; color: var(--ink-muted); display: flex; flex-wrap: wrap; gap: 0.4rem 0.85rem; align-items: center; }
     .rv-meta a, .rv-refs a { color: var(--accent); }
+    .rv-link-btn {
+      display: inline-flex; align-items: center; gap: 0.25rem;
+      padding: 0.22rem 0.55rem; border-radius: 5px;
+      border: 1px solid var(--line-strong); background: var(--accent-soft);
+      color: var(--accent); font-size: 0.82rem; text-decoration: none;
+    }
     .rv-lead { margin: 2rem 0 0; padding: 1.3rem 0; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); font-size: 1.12rem; line-height: 1.75; }
     .rv-body h4 { font-size: 1.25rem; font-weight: 600; line-height: 1.4; margin: 3rem 0 0.9rem; }
     .rv-body p { font-size: 1rem; line-height: 1.85; color: #C9D1DB; margin-bottom: 1rem; }
@@ -389,12 +395,12 @@
     </div>
   </footer>
 
-  <script src="./reviews.js"></script>
+  <script src="./reviews.js?v=20261230"></script>
   <script>
     (function () {
-      const REVIEWS = window.REVIEWS || [];
-
+      const REVIEWS = Array.isArray(window.REVIEWS) ? window.REVIEWS : [];
       const rvRoot = document.getElementById('rv-root');
+
       const RV_FIGS = {
         ceiling() {
           const X = (g) => 50 + ((Math.log10(g) - 1) / 4) * 408;
@@ -436,13 +442,17 @@
           const tr = rows.map((r) => '<tr>' + r.map((x, i) => `<td data-label="${head[i]}">${x}</td>`).join('') + '</tr>');
           return `<table class="rv-table"><thead><tr>${th}</tr></thead><tbody>${tr.join('')}</tbody></table>`;
         }
-        if (b.fig) {
-          return `<figure class="rv-fig">${RV_FIGS[b.fig]()}<figcaption>${b.cap}</figcaption></figure>`;
+        if (b.fig && RV_FIGS[b.fig]) {
+          return `<figure class="rv-fig">${RV_FIGS[b.fig]()}<figcaption>${b.cap || ''}</figcaption></figure>`;
         }
         return '';
       }
 
       function rvShowList() {
+        if (!REVIEWS.length) {
+          rvRoot.innerHTML = '<p class="draft-text">불러온 논문 리뷰가 없습니다. reviews.js 파일을 확인해 주세요.</p>';
+          return;
+        }
         rvRoot.innerHTML = '<ul class="rv-list">' + REVIEWS.map((r, i) => `
           <li><button type="button" class="rv-row" data-i="${i}">
             <span class="rv-no">${String(i + 1).padStart(2, '0')}</span>
@@ -459,15 +469,19 @@
 
       function rvShowPaper(i) {
         const r = REVIEWS[i];
+        if (!r) return;
         rvRoot.innerHTML = `
           <button type="button" class="rv-back">← 논문 목록</button>
           <article>
             <h3 class="rv-title" tabindex="-1">${r.title}</h3>
             <p class="rv-ko">${r.ko}</p>
-            <p class="rv-meta">${r.authors} ${r.venue} <a href="${r.url}" target="_blank" rel="noopener noreferrer">원문 보기</a></p>
+            <p class="rv-meta">
+              <span>${r.authors} · ${r.venue}</span>
+              ${r.url ? `<a class="rv-link-btn" href="${r.url}" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>` : ''}
+            </p>
             <p class="rv-lead">${r.lead}</p>
-            <div class="rv-body">${r.sections.map((s) => `<h4>${s.h}</h4>${s.blocks.map(rvBlock).join('')}`).join('')}</div>
-            <div class="rv-refs">${r.refs.map((x) => `<p>${x}</p>`).join('')}</div>
+            <div class="rv-body">${(r.sections || []).map((s) => `<h4>${s.h}</h4>${(s.blocks || []).map(rvBlock).join('')}`).join('')}</div>
+            <div class="rv-refs">${(r.refs || []).map((x) => `<p>${x}</p>`).join('')}</div>
           </article>`;
         rvRoot.querySelector('.rv-back').addEventListener('click', () => { rvShowList(); window.scrollTo(0, 0); });
         window.scrollTo(0, 0);

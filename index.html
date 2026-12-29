@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.4/dist/katex.min.css" />
   <style>
     :root {
       --bg: #0B0D11;
@@ -248,7 +249,8 @@
     .rv-body strong { color: var(--ink); font-weight: 600; }
     .rv-body ul { padding-left: 1.2rem; margin-bottom: 1rem; }
     .rv-body li { font-size: 1rem; line-height: 1.8; color: #C9D1DB; margin-bottom: 0.45rem; }
-    .rv-table { width: 100%; border-collapse: collapse; margin: 0.5rem 0 1.2rem; font-size: 0.93rem; line-height: 1.65; }
+    .rv-tw { margin: 0.5rem 0 1.2rem; overflow-x: auto; }
+    .rv-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; line-height: 1.65; }
     .rv-table th { text-align: left; font-weight: 500; color: var(--ink-muted); padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 1px solid var(--line-strong); }
     .rv-table td { padding: 0.8rem 0.75rem 0.8rem 0; color: #C9D1DB; border-bottom: 1px solid var(--line); vertical-align: top; }
     .rv-table td:first-child { color: var(--ink); font-weight: 500; }
@@ -266,6 +268,18 @@
       .rv-table td:first-child { font-size: 1rem; }
       .rv-table td:not(:first-child)::before { content: attr(data-label) ": "; color: var(--ink-muted); }
     }
+
+    /* Paper Review: 수식, 세 줄 요약, 단계 목록 */
+    .rv-summary { margin-top: 2rem; padding: 1.3rem 1.5rem; background: var(--surface); border-radius: 10px; }
+    .rv-summary h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.6rem; }
+    .rv-summary ol { padding-left: 1.25rem; }
+    .rv-summary li { line-height: 1.8; color: #C9D1DB; margin-bottom: 0.45rem; }
+    .rv-summary li::marker { color: var(--accent); }
+    .rv-math { margin: 1.2rem 0; padding: 0.2rem 0; overflow-x: auto; overflow-y: hidden; }
+    .rv-body ol.rv-steps { padding-left: 1.3rem; margin-bottom: 1rem; }
+    .rv-steps li::marker { color: var(--accent); font-weight: 700; }
+    .rv-steps strong { display: block; }
+    .nb { white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -395,10 +409,12 @@
     </div>
   </footer>
 
-  <script src="./reviews.js?v=20261230"></script>
+  <script src="./reviews.js?v=20261230-3"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.19.4/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.19.4/dist/contrib/auto-render.min.js"></script>
   <script>
     (function () {
-      const REVIEWS = Array.isArray(window.REVIEWS) ? window.REVIEWS : [];
+      const REVIEWS = (Array.isArray(window.REVIEWS) ? window.REVIEWS : []).filter((r) => r.published !== false);
       const rvRoot = document.getElementById('rv-root');
 
       const RV_FIGS = {
@@ -428,24 +444,42 @@
           });
           s += T(254, 264, '게이트 수 (로그 눈금)', mute, 'middle');
           return `<svg viewBox="0 0 480 272" role="img" aria-label="게이트 수가 1/오류율에 가까워지면 무오류 확률이 급격히 떨어지는 그래프">${s}</svg>`;
+        },
+        tree() {
+          return '<svg viewBox="0 0 520 210" role="img" aria-label="제곱값 1, 4, 4, 16을 잎으로 하는 이진 트리"><g stroke="rgba(226,232,240,.3)" stroke-width="1.2"><path d="M260 36L140 92M140 92L80 156M140 92L200 156M380 92L320 156"/><path stroke="#8AB8C8" stroke-width="2" d="M260 36L380 92M380 92L440 156"/></g><g font-family="JetBrains Mono,monospace" font-size="15" text-anchor="middle" fill="#E8ECF2"><rect x="232" y="13" width="56" height="34" rx="6" fill="#101319" stroke="#8AB8C8"/><text x="260" y="35">25</text><rect x="112" y="75" width="56" height="34" rx="6" fill="#101319" stroke="rgba(226,232,240,.3)"/><text x="140" y="97">5</text><rect x="352" y="75" width="56" height="34" rx="6" fill="#101319" stroke="#8AB8C8"/><text x="380" y="97">20</text><rect x="52" y="139" width="56" height="34" rx="6" fill="#101319" stroke="rgba(226,232,240,.3)"/><text x="80" y="161">1</text><rect x="172" y="139" width="56" height="34" rx="6" fill="#101319" stroke="rgba(226,232,240,.3)"/><text x="200" y="161">4</text><rect x="292" y="139" width="56" height="34" rx="6" fill="#101319" stroke="rgba(226,232,240,.3)"/><text x="320" y="161">4</text><rect x="412" y="139" width="56" height="34" rx="6" fill="#101319" stroke="#8AB8C8"/><text x="440" y="161">16</text></g><g font-family="Pretendard,sans-serif" font-size="13" text-anchor="middle" fill="#9AA4B2"><text x="80" y="197">1²</text><text x="200" y="197">(−2)²</text><text x="320" y="197">2²</text><text x="440" y="197">4²</text></g></svg>';
         }
       };
 
+      /* 짧은 수식 뒤의 조사가 다음 줄로 떨어지지 않게 묶는다 */
+      const rvKeep = (t) => t.replace(/\$[^$]{1,28}\$[가-힣.,)\-]+/g, '<span class="nb">$&</span>');
+
       function rvBlock(b) {
-        if (b.p) return `<p>${b.p}</p>`;
+        if (b.p) return `<p>${rvKeep(b.p)}</p>`;
+        if (b.math) return `<div class="rv-math">$$${b.math}$$</div>`;
+        if (b.steps) {
+          return `<ol class="rv-steps">${b.steps.map(([t, d]) => `<li><strong>${t}</strong>${rvKeep(d)}</li>`).join('')}</ol>`;
+        }
         if (b.list) {
-          return `<ul>${b.list.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+          return `<ul>${b.list.map((x) => `<li>${rvKeep(x)}</li>`).join('')}</ul>`;
         }
         if (b.table) {
           const { head, rows } = b.table;
-          const th = head.map((x) => `<th scope="col">${x}</th>`).join('');
-          const tr = rows.map((r) => '<tr>' + r.map((x, i) => `<td data-label="${head[i]}">${x}</td>`).join('') + '</tr>');
-          return `<table class="rv-table"><thead><tr>${th}</tr></thead><tbody>${tr.join('')}</tbody></table>`;
+          const th = head.map((x) => `<th scope="col">${rvKeep(x)}</th>`).join('');
+          const tr = rows.map((r) => '<tr>' + r.map((x, i) => `<td data-label="${head[i]}">${rvKeep(x)}</td>`).join('') + '</tr>');
+          return `<div class="rv-tw"><table class="rv-table"><thead><tr>${th}</tr></thead><tbody>${tr.join('')}</tbody></table></div>`;
         }
         if (b.fig && RV_FIGS[b.fig]) {
-          return `<figure class="rv-fig">${RV_FIGS[b.fig]()}<figcaption>${b.cap || ''}</figcaption></figure>`;
+          return `<figure class="rv-fig">${RV_FIGS[b.fig]()}<figcaption>${rvKeep(b.cap || '')}</figcaption></figure>`;
         }
         return '';
+      }
+
+      function rvMath() {
+        if (!window.renderMathInElement) return;
+        window.renderMathInElement(rvRoot, {
+          delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }],
+          throwOnError: false
+        });
       }
 
       function rvShowList() {
@@ -454,22 +488,21 @@
           return;
         }
         rvRoot.innerHTML = '<ul class="rv-list">' + REVIEWS.map((r, i) => `
-          <li><button type="button" class="rv-row" data-i="${i}">
+          <li><button type="button" class="rv-row" data-id="${r.id}">
             <span class="rv-no">${String(i + 1).padStart(2, '0')}</span>
             <span>
               <span class="rv-row-title">${r.title}</span>
-              <span class="rv-row-meta">${r.authors} ${r.venue}</span>
+              <span class="rv-row-meta">${r.authors} · ${r.venue}</span>
               <span class="rv-row-line">${r.line}</span>
             </span>
           </button></li>`).join('') + '</ul>';
         rvRoot.querySelectorAll('.rv-row').forEach((el) => {
-          el.addEventListener('click', () => rvShowPaper(+el.dataset.i));
+          el.addEventListener('click', () => go('paper-review', el.dataset.id));
         });
+        rvMath();
       }
 
-      function rvShowPaper(i) {
-        const r = REVIEWS[i];
-        if (!r) return;
+      function rvShowPaper(r) {
         rvRoot.innerHTML = `
           <button type="button" class="rv-back">← 논문 목록</button>
           <article>
@@ -478,18 +511,18 @@
             <p class="rv-meta">
               <span>${r.authors} · ${r.venue}</span>
               ${r.url ? `<a class="rv-link-btn" href="${r.url}" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>` : ''}
+              ${r.pdf ? `<a class="rv-link-btn" href="${r.pdf}" target="_blank" rel="noopener noreferrer">PDF ↗</a>` : ''}
             </p>
-            <p class="rv-lead">${r.lead}</p>
+            ${r.lead ? `<p class="rv-lead">${r.lead}</p>` : ''}
+            ${r.summary ? `<div class="rv-summary"><h4>세 줄 요약</h4><ol>${r.summary.map((x) => `<li>${rvKeep(x)}</li>`).join('')}</ol></div>` : ''}
             <div class="rv-body">${(r.sections || []).map((s) => `<h4>${s.h}</h4>${(s.blocks || []).map(rvBlock).join('')}`).join('')}</div>
             <div class="rv-refs">${(r.refs || []).map((x) => `<p>${x}</p>`).join('')}</div>
           </article>`;
-        rvRoot.querySelector('.rv-back').addEventListener('click', () => { rvShowList(); window.scrollTo(0, 0); });
+        rvRoot.querySelector('.rv-back').addEventListener('click', () => go('paper-review'));
+        rvMath();
         window.scrollTo(0, 0);
         rvRoot.querySelector('.rv-title').focus({ preventScroll: true });
       }
-
-      document.querySelectorAll('.nav-tab[data-target="paper-review"]').forEach((el) => el.addEventListener('click', rvShowList));
-      rvShowList();
 
       /* Top Menu & SPA Routing */
       const dropdown = document.getElementById('menu-dropdown');
@@ -542,9 +575,33 @@
       navButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
           const target = btn.dataset.target;
-          if (target) showView(target);
+          if (target) go(target);
         });
       });
+
+      /* 주소: #/paper-review, #/paper-review/<id>. 다른 메뉴는 해시 없이 동작한다. */
+      function route() {
+        const m = location.hash.match(/^#\/paper-review(?:\/([^/]+))?$/);
+        if (!m) {
+          showView((history.state && history.state.view) || 'home');
+          return;
+        }
+        showView('paper-review');
+        const paper = REVIEWS.find((r) => r.id === m[1]);
+        if (paper) rvShowPaper(paper);
+        else rvShowList();
+      }
+
+      function go(view, id) {
+        const hash = view === 'paper-review' ? '#/paper-review' + (id ? '/' + id : '') : '';
+        const url = location.pathname + location.search + hash;
+        history.pushState({ view }, '', url);
+        route();
+      }
+
+      window.addEventListener('popstate', route);
+      window.addEventListener('hashchange', route);
+      route();
     })();
   </script>
 </body>

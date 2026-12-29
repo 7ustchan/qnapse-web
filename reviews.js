@@ -1,5 +1,192 @@
 window.REVIEWS = [
   {
+    id: 'tang-2019-recsys',
+    published: true,
+    title: 'A quantum-inspired classical algorithm for recommendation systems',
+    ko: '추천 시스템을 위한 양자 영감 고전 알고리즘',
+    authors: 'Ewin Tang',
+    venue: 'STOC 2019 · arXiv:1807.04271v3',
+    url: 'https://arxiv.org/abs/1807.04271',
+    pdf: 'https://arxiv.org/pdf/1807.04271',
+    line: '양자 추천 알고리즘의 지수적 속도 우위가, 데이터를 같은 방식으로 저장한 고전 컴퓨터 앞에서 사라진다는 것을 보인 논문입니다.',
+    summary: [
+      '양자 추천 알고리즘은 기존 고전 알고리즘보다 지수적으로 빨라서, 양자 머신러닝의 대표적인 성공 사례로 꼽혔습니다.',
+      String.raw`그 속도는 데이터를 이진 트리에 미리 담아 둔다는 가정에 기대고 있습니다. 같은 트리를 고전 컴퓨터에 주면 값이 큰 항목을 골라 뽑는 $\ell^2$-노름 샘플링을 할 수 있습니다.`,
+      '이 샘플링만으로 같은 품질의 추천을 다항식 정도의 차이로 얻습니다. 그래서 이 문제에서는 양자의 지수적 우위가 성립하지 않습니다.'
+    ],
+    sections: [
+      {
+        h: '무엇을 푸는 문제인가',
+        blocks: [
+          {
+            p: '사용자 $m$명과 상품 $n$개가 있습니다. 누가 무엇을 좋아하는지 일부만 알 때, 사용자 $i$가 좋아할 만한 상품 하나를 뽑는 것이 목표입니다.'
+          },
+          {
+            p: '사람들의 취향이 몇 가지 유형으로 나뉜다고 보면, 선호 행렬은 랭크가 작은 행렬에 가깝습니다. 그러면 관측한 행렬 $A$를 저랭크로 근사했을 때 비어 있던 칸이 그럴듯한 값으로 채워집니다. 근사 행렬 $D$의 $i$번째 행에서 값이 큰 칸을 고르면 좋은 추천이 됩니다.'
+          },
+          {
+            p: String.raw`기존 고전 알고리즘은 추천 하나에 $m,n$에 비례하는 시간이 필요했습니다. 2016년에 나온 Kerenidis와 Prakash의 양자 알고리즘은 이를 $\operatorname{poly}(k)\,\operatorname{polylog}(mn)$으로 줄였습니다. 여기서 $k$는 근사 행렬의 랭크입니다.`
+          }
+        ]
+      },
+      {
+        h: '핵심 발견: 양자의 준비물이 고전에도 통한다',
+        blocks: [
+          {
+            p: '양자 알고리즘은 벡터 $x$를 양자 상태로 빨리 만들어야 합니다. 이를 위해 제곱값을 잎에 두고 부모에 합을 적은 이진 트리를 사용합니다. Tang은 이 트리가 고전 컴퓨터에도 다음 분포로 번호를 뽑는 능력을 준다는 점에 주목했습니다.'
+          },
+          {
+            math: String.raw`\mathcal D_x(i)=\frac{x_i^2}{\lVert x\rVert^2}`
+          },
+          {
+            p: String.raw`이것은 양자 상태 $|x\rangle$를 측정했을 때 나오는 분포와 똑같습니다.`
+          },
+          {
+            fig: 'tree',
+            cap: String.raw`$x=(1,-2,2,4)$를 담은 트리. 위에서부터 값에 비례하는 확률로 내려가면, 네 번째 성분은 $\frac{20}{25}\times\frac{16}{20}=0.64$의 확률로 뽑힙니다. 높이가 $\log n$이라 $O(\log n)$ 시간이 걸립니다.`
+          },
+          {
+            table: {
+              head: [
+                '양자 알고리즘',
+                '고전 알고리즘'
+              ],
+              rows: [
+                [
+                  String.raw`상태 $|x\rangle$를 준비한다`,
+                  String.raw`$\mathcal D_x$에서 샘플링한다`
+                ],
+                [
+                  '중첩으로 큰 데이터를 표현한다',
+                  '확률분포와 부분 표본으로 표현한다'
+                ],
+                [
+                  '위상 추정으로 특이값을 구한다',
+                  '행과 열을 뽑아 만든 작은 행렬을 SVD한다'
+                ],
+                [
+                  '저랭크 공간에 사영한 뒤 측정한다',
+                  '내적을 추정한 뒤 거절 샘플링을 한다'
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        h: '알고리즘',
+        blocks: [
+          {
+            steps: [
+              [
+                '행과 열을 뽑아 작은 행렬을 만든다',
+                String.raw`노름이 큰 행을 자주 뽑는 방식으로 $A$에서 행 $q$개를 고르고, 그 행들에서 열 $q$개를 골라 $q\times q$ 행렬 $W$를 만듭니다.`
+              ],
+              [
+                '작은 행렬만 분해한다',
+                String.raw`$W$의 특이값 중 문턱 $\sigma$보다 큰 것만 남겨 $\hat U,\hat\Sigma$를 얻습니다. 뽑은 행을 정규화해 모은 행렬을 $S$라 하면, $\hat V=S^T\hat U\hat\Sigma^{-1}$이 $A$의 주요 취향 방향을 근사합니다. $\hat V$를 실제로 계산해 적지는 않습니다.`
+              ],
+              [
+                '사용자와 표본 행의 내적을 추정한다',
+                String.raw`$\mathcal D_{A_i}$에서 번호를 뽑아 비율을 평균 내면 $A_iS^T$를 어림할 수 있습니다. 필요한 표본 수는 벡터 길이 $n$과 무관합니다.`
+              ],
+              [
+                '섞은 결과에서 상품 하나를 뽑는다',
+                String.raw`추정값에 작은 행렬 $\hat U\hat\Sigma^{-2}\hat U^T$를 곱해 가중치를 얻고, 그 가중치로 $S$의 행을 섞은 벡터에서 거절 샘플링으로 상품을 뽑습니다.`
+              ]
+            ]
+          },
+          {
+            p: '네 단계는 근사 행렬 $D$의 $i$번째 행을 다음과 같이 나누어 계산하는 것과 같습니다. 길이가 $n$인 벡터를 통째로 적는 단계가 없다는 점이 핵심입니다.'
+          },
+          {
+            math: String.raw`D_i=(A_iS^T)\,(\hat U\hat\Sigma^{-2}\hat U^T)\,S`
+          }
+        ]
+      },
+      {
+        h: '결과',
+        blocks: [
+          {
+            p: String.raw`출력 분포는 목표 분포와 총변동거리로 $\varepsilon$만큼 가깝습니다. 자료구조에서 생기는 로그 인자를 빼면, 실행 시간은 $m,n$과 무관합니다.`
+          },
+          {
+            math: String.raw`O\!\left(\operatorname{poly}\!\left(\frac{\lVert A\rVert_F}{\sigma},\frac1\varepsilon,\frac1\eta,\frac{\lVert A_i\rVert}{\lVert D_i\rVert}\right)\right)`
+          },
+          {
+            table: {
+              head: [
+                '',
+                '기존 고전',
+                '양자',
+                '이 논문'
+              ],
+              rows: [
+                [
+                  '$m,n$에 대한 시간',
+                  '선형',
+                  String.raw`$\operatorname{polylog}(mn)$`,
+                  String.raw`$\operatorname{polylog}(mn)$`
+                ],
+                [
+                  String.raw`$\varepsilon$에 대한 시간`,
+                  '비교 대상 아님',
+                  '로그',
+                  '다항식'
+                ],
+                [
+                  '데이터 저장 방식',
+                  '제한 없음',
+                  '이진 트리',
+                  '이진 트리'
+                ],
+                [
+                  '추천 품질',
+                  '비교 대상 아님',
+                  '기준',
+                  '상수배 안에서 같음'
+                ]
+              ]
+            }
+          },
+          {
+            p: String.raw`저자는 여기서 비교의 원칙을 하나 제안합니다. 양자 머신러닝 알고리즘이 상태 준비를 가정한다면, 비교하는 고전 알고리즘에는 $\ell^2$-노름 샘플링을 허락해야 공정하다는 것입니다.`
+          }
+        ]
+      },
+      {
+        h: '한계',
+        blocks: [
+          {
+            list: [
+              String.raw`<strong>지수가 큽니다.</strong> 시간 복잡도에 $\lVert A\rVert_F^{24}/(\sigma^{24}\varepsilon^{12}\eta^6)$이 들어 있습니다. $\lVert A\rVert_F^2/\sigma^2=10$, $\varepsilon=0.1$, $\eta=0.2$만 넣어도 뽑을 행의 수 $q$가 상수를 빼고 약 25억입니다.`,
+              '<strong>데이터가 많아야 합니다.</strong> 선호 행렬의 일정한 비율을 이미 안다고 가정합니다. 저자도 이 가정이 비실용적이며 행렬 완성보다 불리하다고 적었습니다.',
+              '<strong>저랭크여야 합니다.</strong> 이 결과가 모든 양자 머신러닝 알고리즘의 우위를 부정하는 것은 아닙니다.',
+              '<strong>일부 사용자는 빠집니다.</strong> 품질 보장은 선호 개수가 평균에서 크게 벗어나지 않는 사용자 중 상수 비율에 대해서만 성립합니다.'
+            ]
+          }
+        ]
+      },
+      {
+        h: '이어지는 연구',
+        blocks: [
+          {
+            p: '이처럼 양자 알고리즘에 맞먹는 고전 알고리즘을 찾는 일을 역양자화(dequantization)라고 부릅니다. Chia 등은 이 논문의 방법을 일반화해 주성분 분석, 서포트 벡터 머신, 저랭크 회귀 등에도 적용했습니다.'
+          },
+          {
+            p: 'Shin, Teo, Jeong은 다른 방향에서 같은 질문을 다룹니다. 변분 양자 머신러닝 모델을 텐서 네트워크로 표현하고, 언제 고전 모델로 효율적으로 대체할 수 있는지 분석합니다. Tang이 샘플링으로 출력 분포를 따라잡았다면, 이쪽은 모델이 표현하는 함수를 봅니다.'
+          }
+        ]
+      }
+    ],
+    refs: [
+      '[1] E. Tang, “A quantum-inspired classical algorithm for recommendation systems,” STOC 2019. <a href="https://arxiv.org/abs/1807.04271" target="_blank" rel="noopener noreferrer">arXiv:1807.04271</a>',
+      '[2] I. Kerenidis, A. Prakash, “Quantum recommendation systems,” ITCS 2017. <a href="https://arxiv.org/abs/1603.08675" target="_blank" rel="noopener noreferrer">arXiv:1603.08675</a>',
+      '[3] N.-H. Chia et al., “Sampling-based sublinear low-rank matrix arithmetic framework for dequantizing quantum machine learning,” J. ACM 69(5), 2022. <a href="https://arxiv.org/abs/1910.06151" target="_blank" rel="noopener noreferrer">arXiv:1910.06151</a>',
+      '[4] S. Shin, Y. S. Teo, H. Jeong, “Dequantizing quantum machine learning models using tensor networks,” Phys. Rev. Research 6, 023218, 2024. <a href="https://arxiv.org/abs/2307.06937" target="_blank" rel="noopener noreferrer">arXiv:2307.06937</a>'
+    ]
+  },
+  {
     id: 'nisq-2018',
     title: 'Quantum Computing in the NISQ era and beyond',
     ko: 'NISQ 시대와 그 이후의 양자컴퓨팅',

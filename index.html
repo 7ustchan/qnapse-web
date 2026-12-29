@@ -184,89 +184,6 @@
     .draft-tag { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.1em; }
     .draft-text { font-size: 0.95rem; color: var(--ink-muted); }
 
-    /* Paper Review Selector & Archive */
-    .paper-shelf-bar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
-      margin-bottom: 1.5rem;
-    }
-    .paper-tabs {
-      display: flex; flex-wrap: wrap; gap: 0.5rem;
-    }
-    .paper-tab {
-      display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0.15rem;
-      padding: 0.65rem 0.9rem; border-radius: 7px;
-      border: 1px solid var(--line); background: var(--surface);
-      color: var(--ink-muted); font-family: var(--font-sans); text-align: left;
-      cursor: pointer; transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
-    }
-    .paper-tab:hover { border-color: var(--line-strong); color: var(--ink); }
-    .paper-tab[aria-selected="true"] {
-      border-color: var(--accent); background: var(--accent-soft); color: var(--ink);
-    }
-    .paper-tab-code { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); }
-    .paper-tab-title { font-size: 0.85rem; font-weight: 500; }
-    .paper-count { font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-dim); }
-
-    .tldr-box {
-      margin-bottom: 1.8rem; padding: 1.05rem 1.2rem; border-radius: 8px;
-      background: var(--surface); border: 1px solid var(--line);
-    }
-    .tldr-label {
-      display: inline-block; font-family: var(--font-mono); font-size: 0.7rem;
-      color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.35rem;
-    }
-    .tldr-text { font-size: 0.94rem; color: var(--ink); }
-
-    .paper-header-meta {
-      display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem;
-      font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-dim);
-      margin-bottom: 0.75rem;
-    }
-    .paper-arxiv { color: var(--accent); }
-    .paper-heading { font-family: var(--font-serif); font-size: clamp(1.45rem, 2.8vw, 1.95rem); font-weight: 400; line-height: 1.3; margin-bottom: 1.2rem; }
-    .paper-abstract {
-      padding-left: 1rem; border-left: 2px solid var(--accent);
-      color: var(--ink-muted); font-size: 0.96rem; margin-bottom: 2.2rem;
-    }
-    .paper-h2 {
-      font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-dim);
-      text-transform: uppercase; letter-spacing: 0.1em;
-      margin: 2.1rem 0 0.95rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--line);
-    }
-    .step-list { list-style: none; counter-reset: step; }
-    .step-list li {
-      counter-increment: step; position: relative;
-      padding: 0.95rem 0 0.95rem 2.4rem;
-      border-bottom: 1px solid var(--line);
-      font-size: 0.94rem; color: var(--ink-muted);
-    }
-    .step-list li::before {
-      content: "0" counter(step); position: absolute; left: 0; top: 1.02rem;
-      font-family: var(--font-mono); font-size: 0.76rem; color: var(--accent);
-    }
-    .step-list strong { color: var(--ink); font-weight: 500; }
-    .step-sub { display: block; margin-top: 0.25rem; font-size: 0.86rem; color: var(--ink-dim); }
-    code {
-      font-family: var(--font-mono); font-size: 0.84em; color: var(--ink);
-      background: var(--accent-soft); padding: 0.08rem 0.35rem; border-radius: 3px;
-    }
-    .compare-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    .compare-row td { padding: 0.85rem 0.25rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-    .compare-row td:first-child { width: 11.5rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink); padding-right: 1rem; }
-    .compare-row td:last-child { color: var(--ink-muted); }
-
-    .metrics-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 1.75rem; list-style: none; }
-    .metrics-list li { padding: 0.55rem 0; border-bottom: 1px solid var(--line); font-size: 0.88rem; color: var(--ink-muted); }
-    .metrics-list span { display: block; font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-dim); margin-bottom: 0.15rem; }
-
-    .paper-footnote {
-      margin-top: 1.8rem; padding: 1rem 1.15rem; border-radius: 6px;
-      background: var(--surface); border: 1px solid var(--line);
-      font-size: 0.9rem; color: var(--ink-muted);
-    }
-    .paper-footnote strong { color: var(--ink); font-weight: 500; }
-    .paper-footer-actions { margin-top: 1.65rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
-
     /* Team Roster */
     .roster-list { list-style: none; border-top: 1px solid var(--line); }
     .roster-item {
@@ -292,11 +209,56 @@
       .quantum-figure { max-width: 440px; aspect-ratio: 16 / 11; }
     }
     @media (max-width: 640px) {
-      .metrics-list { grid-template-columns: 1fr; }
-      .compare-row td { display: block; width: 100%; padding: 0.45rem 0; }
-      .compare-row td:first-child { padding-top: 0.9rem; padding-bottom: 0.2rem; }
       .roster-item { grid-template-columns: 2.6rem 1fr; }
       .roster-role { grid-column: 2; }
+    }
+
+    /* ===== Paper Review v2 ===== */
+    .rv-list { list-style: none; border-top: 1px solid var(--line); }
+    .rv-row {
+      width: 100%; padding: 1.4rem 0.25rem; border: none;
+      border-bottom: 1px solid var(--line); background: transparent;
+      display: grid; grid-template-columns: 3.2rem 1fr; gap: 0.75rem;
+      color: var(--ink); font-family: var(--font-sans);
+      text-align: left; cursor: pointer; line-height: 1.65;
+    }
+    .rv-row:hover { background: rgba(255, 255, 255, 0.025); }
+    .rv-row:focus-visible, .rv-back:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 3px;
+    }
+    .rv-no { font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent); padding-top: 0.3rem; }
+    .rv-row-title { display: block; font-family: var(--font-serif); font-size: 1.3rem; line-height: 1.35; }
+    .rv-row-meta { display: block; margin-top: 0.25rem; font-size: 0.85rem; color: var(--ink-muted); }
+    .rv-row-line { display: block; margin-top: 0.6rem; font-size: 0.95rem; color: var(--ink-muted); }
+    .rv-back { border: none; background: transparent; cursor: pointer; color: var(--accent); font-family: var(--font-sans); font-size: 0.9rem; padding: 0.4rem 0; margin-bottom: 1.5rem; }
+    .rv-title { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.75rem, 4vw, 2.4rem); line-height: 1.22; letter-spacing: -0.01em; }
+    .rv-title:focus { outline: none; }
+    .rv-ko { margin-top: 0.5rem; font-size: 1.05rem; color: var(--ink-muted); }
+    .rv-meta { margin-top: 1rem; font-size: 0.88rem; color: var(--ink-muted); }
+    .rv-meta a, .rv-refs a { color: var(--accent); }
+    .rv-lead { margin: 2rem 0 0; padding: 1.3rem 0; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); font-size: 1.12rem; line-height: 1.75; }
+    .rv-body h4 { font-size: 1.25rem; font-weight: 600; line-height: 1.4; margin: 3rem 0 0.9rem; }
+    .rv-body p { font-size: 1rem; line-height: 1.85; color: #C9D1DB; margin-bottom: 1rem; }
+    .rv-body strong { color: var(--ink); font-weight: 600; }
+    .rv-body ul { padding-left: 1.2rem; margin-bottom: 1rem; }
+    .rv-body li { font-size: 1rem; line-height: 1.8; color: #C9D1DB; margin-bottom: 0.45rem; }
+    .rv-table { width: 100%; border-collapse: collapse; margin: 0.5rem 0 1.2rem; font-size: 0.93rem; line-height: 1.65; }
+    .rv-table th { text-align: left; font-weight: 500; color: var(--ink-muted); padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 1px solid var(--line-strong); }
+    .rv-table td { padding: 0.8rem 0.75rem 0.8rem 0; color: #C9D1DB; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .rv-table td:first-child { color: var(--ink); font-weight: 500; }
+    .rv-fig { margin: 1.2rem 0 1.5rem; }
+    .rv-fig svg { display: block; width: 100%; max-width: 580px; height: auto; }
+    .rv-fig figcaption { margin-top: 0.6rem; font-size: 0.86rem; color: var(--ink-muted); }
+    .rv-refs { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+    .rv-refs p { font-size: 0.86rem; line-height: 1.7; color: var(--ink-muted); margin-bottom: 0.4rem; overflow-wrap: anywhere; }
+    #rv-root { word-break: keep-all; overflow-wrap: break-word; }
+    @media (max-width: 640px) {
+      .rv-row { grid-template-columns: 2.2rem 1fr; gap: 0.4rem; }
+      .rv-table thead { display: none; }
+      .rv-table tr { display: block; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+      .rv-table td { display: block; padding: 0.15rem 0; border: none; }
+      .rv-table td:first-child { font-size: 1rem; }
+      .rv-table td:not(:first-child)::before { content: attr(data-label) ": "; color: var(--ink-muted); }
     }
   </style>
 </head>
@@ -379,12 +341,7 @@
           <h2 class="doc-title">Paper Review</h2>
         </div>
 
-        <div class="paper-shelf-bar">
-          <div class="paper-tabs" id="paper-tabs" role="tablist" aria-label="리뷰 논문 목록"></div>
-          <span class="paper-count" id="paper-count"></span>
-        </div>
-
-        <article id="paper-article" aria-live="polite"></article>
+        <div id="rv-root" aria-live="polite"></div>
       </div>
     </section>
 
@@ -434,7 +391,7 @@
 
   <script>
     (function () {
-      const PAPERS = [
+      const PAPERS_OLD = [
         {
           id: 'ftci-2611',
           code: 'PAPER 01',
@@ -449,148 +406,199 @@
               title: '입출력 함수로 보기',
               desc: '파라미터 <code>x</code>를 넣었을 때 관측량 <code>O</code>의 기댓값을 <code>f<sub>Q</sub>(x) = Tr{C(x)[ρ]O}</code>라는 하나의 함수로 둡니다.',
               sub: '쉬운 비유: 복잡한 요리법 전체보다 “온도·시간 → 맛 점수” 표를 만드는 것과 비슷합니다.'
-            },
-            {
-              title: '항이 폭발하는 문제',
-              desc: '생성자 고유값 차이로 만든 함수 사전과 계수 텐서 <code>C</code>로 쓸 수 있지만, 변수 <code>L</code>이 늘면 항이 <code>O(D<sup>L</sup>)</code>으로 폭증합니다.',
-              sub: '쉬운 비유: 경우의 수가 기하급수적으로 늘어나서 전부 적는 게 불가능해집니다.'
-            },
-            {
-              title: 'TCI로 핵심만 추리기',
-              desc: '보조 격자를 넣은 가상 텐서 <code>F</code>를 일부만 조회해 TCI로 중요한 성분만 골라 낮은 본드 차원(<code>χ</code>) MPS로 압축합니다.',
-              sub: '쉬운 비유: 전체 지도 대신 핵심 교차로만 찍어 압축 지도를 그립니다.'
-            },
-            {
-              title: '빠른 복원과 평가',
-              desc: '로컬 기저 행렬의 의사역행렬 <code>V<sup>(k)+</sup></code>로 근사 계수 <code>C̃</code>를 복원해 새 입력 <code>x</code>가 와도 빠르게 계산합니다.',
-              sub: '쉬운 비유: 한 번 만든 요약 공식으로 새 값도 금방 찍어 봅니다.'
             }
           ],
           comparisons: [
-            { label: 'vs. Fourier / TMK / RFF', desc: '희소성이나 저차 편향이 약해도 본드 차원 <code>χ</code>가 작으면 잘 근사합니다.' },
-            { label: 'vs. Classical Shadows', desc: '특정 상태 하나를 추정하기보다 파라미터 변화에 따른 과정 전체와 얽힘 구조를 봅니다.' },
-            { label: 'vs. Direct Simulation', desc: '인코딩 구조와 전처리를 알면 내부 회로는 블랙박스로 두고 입출력 함수만 압축합니다.' }
+            { label: 'vs. Fourier / TMK / RFF', desc: '희소성이나 저차 편향이 약해도 본드 차원 <code>χ</code>가 작으면 잘 근사합니다.' }
           ],
           metrics: [
-            { label: 'Synthetic basis', value: '7¹² 기저 머신 정밀도 근접' },
-            { label: 'QCNN (32 qubits)', value: '오차 ~10⁻¹³ 수준' },
-            { label: 'Heisenberg (n=16)', value: '동역학 상대 오차 0.4% 미만' },
-            { label: 'Shot noise', value: '오버샘플링(α=2, 3)으로 안정화' }
+            { label: 'Synthetic basis', value: '7¹² 기저 머신 정밀도 근접' }
           ],
           note: '인코딩 구조가 함수 사전을 이루고, 샷 노이즈 구간에서 오버샘플링으로 역행렬 오차 폭증을 누르는 대목이 핵심입니다.',
           pdfUrl: 'https://arxiv.org/pdf/2611.35116v1'
-        },
-        {
-          id: 'template-next',
-          code: 'PAPER 02',
-          arxiv: 'DRAFT SLOT',
-          date: 'TBD',
-          authors: 'Q-Napse Reading Group',
-          title: '다음 세미나 논문 메모 (템플릿)',
-          tldr: '팀 세미나에서 다룬 다음 논문을 여기에 추가할 수 있도록 만들어 둔 슬롯입니다.',
-          abstract: '이 논문에서 해결하려는 문제 한 문장과, 기존 방법과 무엇이 다른지 간단히 적습니다.',
-          steps: [
-            { title: '문제 정의', desc: '어떤 양자/ML 한계를 겨냥했는지 적습니다.', sub: '쉬운 비유: 한 줄 요약 메모' },
-            { title: '핵심 아이디어', desc: '제안 알고리즘의 주요 트릭을 적습니다.', sub: '쉬운 비유: 기존과 달라진 점' }
-          ],
-          comparisons: [
-            { label: 'vs. Baseline', desc: '기존 접근 대비 장점과 트레이드오프를 정리합니다.' }
-          ],
-          metrics: [
-            { label: 'Setting', value: '큐비트 수 / 데이터 크기' },
-            { label: 'Takeaway', value: '재현·실험 포인트' }
-          ],
-          note: '스크립트 안의 PAPERS 배열에 새 객체를 추가하면 탭이 자동으로 늘어납니다.',
-          pdfUrl: ''
         }
       ];
 
-      const tabsEl = document.getElementById('paper-tabs');
-      const countEl = document.getElementById('paper-count');
-      const articleEl = document.getElementById('paper-article');
-      let activePaperId = PAPERS[0].id;
+      const REVIEWS = [
+        {
+          id: 'nisq-2018',
+          title: 'Quantum Computing in the NISQ era and beyond',
+          ko: 'NISQ 시대와 그 이후의 양자컴퓨팅',
+          authors: 'John Preskill',
+          venue: 'Quantum 2, 79 (2018)',
+          url: 'https://doi.org/10.22331/q-2018-08-06-79',
+          line: '오류정정이 없는 50~수백 큐비트 양자컴퓨터로 무엇을 할 수 있고, 무엇은 아직 할 수 없는지 정리한 글입니다.',
+          lead: '잡음이 있는 50~수백 큐비트 기계는 고전 컴퓨터가 못 하는 일을 할 수도 있습니다. 하지만 당장 세상을 바꾸는 완성품은 아니며, 오류정정된 양자컴퓨터로 가는 디딤돌로 보아야 한다는 것이 이 글의 주장입니다.',
+          sections: [
+            {
+              h: 'NISQ가 뜻하는 것',
+              blocks: [
+                { p: 'NISQ는 Noisy Intermediate-Scale Quantum의 약자입니다. 저자가 2017년 12월 기조강연을 위해 만든 말이고, 이 논문은 그 강연을 바탕으로 합니다.' },
+                {
+                  list: [
+                    '<strong>중간 규모:</strong> 큐비트 50개에서 수백 개. 50개 안팎이면 슈퍼컴퓨터로 무차별 시뮬레이션을 하기 어려워집니다.',
+                    '<strong>잡음:</strong> 큐비트 제어가 불완전하고, 오류정정으로 보호되지 않습니다.',
+                    '오류정정을 쓰지 않는 이유는 비용입니다. 보호된 큐비트 하나를 만드는 데 물리 큐비트가 아주 많이 필요합니다.'
+                  ]
+                }
+              ]
+            },
+            {
+              h: '왜 약 1,000게이트가 한계인가',
+              blocks: [
+                { p: '논문이 나온 2018년에는 가장 좋은 장치도 2큐비트 게이트의 오류율이 0.1%보다 높았습니다. 게이트마다 0.1%씩 틀린다면 1,000번 연산하는 동안 한 번도 틀리지 않을 확률은 약 37%입니다. 그보다 훨씬 긴 회로에서는 신호가 잡음에 묻힙니다.' },
+                {
+                  fig: 'ceiling',
+                  cap: '게이트 오류율별로 오류가 한 번도 없을 확률. (1- 오류율)을 게이트 수만큼 거듭 곱해 직접 계산한 그림이며 논문에는 없습니다.'
+                },
+                { p: '큐비트 수만으로 장치를 비교할 수 없는 이유도 여기에 있습니다. 저자는 게이트 오류율, 게이트 속도, 측정 오류, 큐비트 사이의 연결성을 함께 보아야 한다고 말합니다.' },
+                { p: '다만 모든 오류가 똑같이 치명적이지는 않습니다. 잡음에 강한 회로를 설계하면 한계를 넓힐 수 있습니다. 대신 그런 회로는 고전 컴퓨터로 흉내 내기도 쉬워질 수 있습니다.' }
+              ]
+            },
+            {
+              h: '어디에 쓸 수 있을까',
+              blocks: [
+                { p: '저자가 2018년에 내린 평가를 분야별로 정리했습니다.' },
+                {
+                  table: {
+                    head: ['분야', '기대와 걸림돌', 'NISQ 전망'],
+                    rows: [
+                      ['양자 동역학', '고전 컴퓨터가 특히 약한 문제입니다. 결과를 검증하기 어렵다는 과제가 있습니다.', '특히 유망'],
+                      ['최적화 (QAOA, VQE)', '더 좋은 근사해를 기대합니다. 상대는 수십 년 다듬어진 고전 알고리즘입니다.', '해 봐야 안다'],
+                      ['양자 어닐링', '2000큐비트 장치가 있지만, 최고의 고전 방법보다 빠르다는 설득력 있는 증거는 없었습니다.', '실험이 더 필요'],
+                      ['양자 딥러닝', '고전 데이터는 넣고 꺼내는 과정이 병목입니다. 양자 데이터를 배우는 쪽이 자연스럽습니다.', '해 봐야 안다'],
+                      ['행렬 역변환 (HHL)', '지수적으로 빠르지만 행렬 조건과 데이터 적재 비용이 따릅니다.', '어려울 듯'],
+                      ['준정부호 계획법', '지수적 속도향상은 특정 열적 상태를 효율적으로 준비할 수 있을 때만 가능합니다.', '가능성 있음'],
+                      ['분자와 신소재 계산', '신약과 촉매 설계에 큰 영향을 줄 수 있지만 정확한 계산은 비용이 큽니다.', '오류정정이 필요할 듯']
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              h: '추천 시스템이 남긴 교훈',
+              blocks: [
+                { p: '논문 본문은 양자 추천 시스템을 지수적 속도향상의 사례로 소개합니다. 그런데 투고 뒤에 Ewin Tang이 같은 급의 실행 시간을 가진 고전 알고리즘을 찾아냈고, 저자는 지수적 이점이 사라졌다는 각주를 추가했습니다.' },
+                { p: '알려진 고전 방법보다 빠르다는 것과 고전 컴퓨터로는 불가능하다는 것은 다릅니다. 양자 머신러닝 논문에서 속도향상 주장을 읽을 때 가장 먼저 확인할 부분입니다.' }
+              ]
+            },
+            {
+              h: '논문 이후에 달라진 것',
+              blocks: [
+                { p: '2025년까지 공개된 자료를 기준으로 정리했습니다.' },
+                {
+                  list: [
+                    '<strong>오류정정:</strong> 2024년 구글은 Willow 칩에서 표면 부호를 3×3, 5×5, 7×7로 키울 때마다 논리 오류율이 약 절반으로 줄었다고 발표했습니다. [2, 3]',
+                    '<strong>게이트 오류율:</strong> 2025년 구글이 밝힌 Willow의 얽힘 게이트 충실도는 99.88%입니다. 오류율로는 약 0.12%입니다. [4]',
+                    '<strong>상업적 응용:</strong> 2025년 저자는 상업적 가치와 양자 이점이 함께 입증된 NISQ 응용은 아직 없다고 평가했습니다. 다음 목표로는 약 100만 번의 연산을 실행하는 기계를 제시했습니다. [3]'
+                  ]
+                }
+              ]
+            },
+            {
+              h: '세미나에서 이야기할 질문',
+              blocks: [
+                {
+                  list: [
+                    '잡음에 강하면서 고전 시뮬레이션은 어려운 회로를 어떻게 찾을 수 있을까?',
+                    '양자 머신러닝에 어울리는 양자 데이터에는 무엇이 있을까?',
+                    '양자 이점을 주장하려면 어떤 고전 알고리즘과 비교해야 할까?'
+                  ]
+                }
+              ]
+            }
+          ],
+          refs: [
+            '[1] J. Preskill, Quantum Computing in the NISQ era and beyond, Quantum 2, 79 (2018). <a href="https://doi.org/10.22331/q-2018-08-06-79" target="_blank" rel="noopener noreferrer">doi.org/10.22331/q-2018-08-06-79</a> (CC BY 4.0)',
+            '[2] Google, Meet Willow (2024). <a href="https://blog.google/technology/research/google-willow-quantum-chip/" target="_blank" rel="noopener noreferrer">blog.google</a>',
+            '[3] J. Preskill, Beyond NISQ: The Megaquop Machine (2025). <a href="https://arxiv.org/abs/2502.17368" target="_blank" rel="noopener noreferrer">arXiv:2502.17368</a>',
+            '[4] Google, Our quantum hardware: the engine for verifiable quantum advantage (2025). <a href="https://blog.google/technology/research/quantum-hardware-verifiable-advantage/" target="_blank" rel="noopener noreferrer">blog.google</a>'
+          ]
+        }
+      ];
 
-      function renderPapers() {
-        countEl.textContent = PAPERS.length + ' papers';
-        tabsEl.innerHTML = PAPERS.map((p) => {
-          const selected = p.id === activePaperId;
-          return `
-            <button
-              type="button"
-              class="paper-tab"
-              role="tab"
-              id="tab-${p.id}"
-              aria-selected="${selected}"
-              data-paper-id="${p.id}"
-            >
-              <span class="paper-tab-code">${p.code} · ${p.arxiv}</span>
-              <span class="paper-tab-title">${p.title}</span>
-            </button>
-          `;
-        }).join('');
-
-        const paper = PAPERS.find((p) => p.id === activePaperId) || PAPERS[0];
-        articleEl.innerHTML = `
-          <div class="tldr-box">
-            <span class="tldr-label">한줄 요약</span>
-            <p class="tldr-text">${paper.tldr}</p>
-          </div>
-
-          <div class="paper-header-meta">
-            <span class="paper-arxiv">${paper.arxiv}</span>
-            <span>${paper.date}</span>
-            <span>${paper.authors}</span>
-          </div>
-          <h3 class="paper-heading">${paper.title}</h3>
-          <p class="paper-abstract">${paper.abstract}</p>
-
-          <h4 class="paper-h2">쉽게 보는 흐름</h4>
-          <ol class="step-list">
-            ${paper.steps.map((s) => `
-              <li>
-                <strong>${s.title}</strong> — ${s.desc}
-                ${s.sub ? `<span class="paper-sub step-sub">${s.sub}</span>` : ''}
-              </li>
-            `).join('')}
-          </ol>
-
-          <h4 class="paper-h2">비교 포인트</h4>
-          <table class="compare-table">
-            <tbody>
-              ${paper.comparisons.map((c) => `
-                <tr class="compare-row">
-                  <td>${c.label}</td>
-                  <td>${c.desc}</td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-
-          <h4 class="paper-h2">주요 수치</h4>
-          <ul class="metrics-list">
-            ${paper.metrics.map((m) => `
-              <li><span>${m.label}</span>${m.value}</li>
-            `).join('')}
-          </ul>
-
-          <p class="paper-footnote"><strong>Reading note:</strong> ${paper.note}</p>
-
-          ${paper.pdfUrl ? `
-            <div class="paper-footer-actions">
-              <a href="${paper.pdfUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">원문 PDF 열기 ↗</a>
-            </div>
-          ` : ''}
-        `;
-
-        tabsEl.querySelectorAll('.paper-tab').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            activePaperId = btn.dataset.paperId;
-            renderPapers();
+      const rvRoot = document.getElementById('rv-root');
+      const RV_FIGS = {
+        ceiling() {
+          const X = (g) => 50 + ((Math.log10(g) - 1) / 4) * 408;
+          const Y = (p) => 16 + (1 - p) * 204;
+          const T = (x, y, s, fill, anchor) =>
+            `<text x="${x}" y="${y}" fill="${fill}" font-size="14" text-anchor="${anchor}">${s}</text>`;
+          const mute = '#9AA4B2';
+          let s = '';
+          [0, 0.5, 1].forEach((p) => {
+            s += `<line x1="50" x2="458" y1="${Y(p)}" y2="${Y(p)}" stroke="rgba(226, 232, 240, 0.16)"/>`;
+            s += T(43, Y(p) + 5, `${p * 100}%`, mute, 'end');
           });
+          [[10, '10'], [100, '100'], [1000, '1,000'], [10000, '1만'], [100000, '10만']].forEach(([g, t]) => {
+            s += T(X(g), 240, t, mute, 'middle');
+          });
+          [[0.01, '#D99A86', '1%'], [0.001, '#8AB8C8', '0.1%'], [0.0001, '#B9C48A', '0.01%']].forEach(([e, c, t]) => {
+            let d = '';
+            for (let i = 0; i <= 160; i += 1) {
+              const g = 10 ** (1 + (i / 160) * 4);
+              const prob = (1 - e) ** g;
+              d += `${i === 0 ? '' : ' '}${X(g).toFixed(1)},${Y(prob).toFixed(1)}`;
+            }
+            s += `<polyline points="${d}" fill="none" stroke="${c}" stroke-width="2.5"/>`;
+            s += T(Math.min(X(0.55 / e) + 8, 410), Y(0.6), t, c, 'start');
+          });
+          s += T(254, 264, '게이트 수 (로그 눈금)', mute, 'middle');
+          return `<svg viewBox="0 0 480 272" role="img" aria-label="게이트 수가 1/오류율에 가까워지면 무오류 확률이 급격히 떨어지는 그래프">${s}</svg>`;
+        }
+      };
+
+      function rvBlock(b) {
+        if (b.p) return `<p>${b.p}</p>`;
+        if (b.list) {
+          return `<ul>${b.list.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+        }
+        if (b.table) {
+          const { head, rows } = b.table;
+          const th = head.map((x) => `<th scope="col">${x}</th>`).join('');
+          const tr = rows.map((r) => '<tr>' + r.map((x, i) => `<td data-label="${head[i]}">${x}</td>`).join('') + '</tr>');
+          return `<table class="rv-table"><thead><tr>${th}</tr></thead><tbody>${tr.join('')}</tbody></table>`;
+        }
+        if (b.fig) {
+          return `<figure class="rv-fig">${RV_FIGS[b.fig]()}<figcaption>${b.cap}</figcaption></figure>`;
+        }
+        return '';
+      }
+
+      function rvShowList() {
+        rvRoot.innerHTML = '<ul class="rv-list">' + REVIEWS.map((r, i) => `
+          <li><button type="button" class="rv-row" data-i="${i}">
+            <span class="rv-no">${String(i + 1).padStart(2, '0')}</span>
+            <span>
+              <span class="rv-row-title">${r.title}</span>
+              <span class="rv-row-meta">${r.authors} ${r.venue}</span>
+              <span class="rv-row-line">${r.line}</span>
+            </span>
+          </button></li>`).join('') + '</ul>';
+        rvRoot.querySelectorAll('.rv-row').forEach((el) => {
+          el.addEventListener('click', () => rvShowPaper(+el.dataset.i));
         });
       }
 
-      renderPapers();
+      function rvShowPaper(i) {
+        const r = REVIEWS[i];
+        rvRoot.innerHTML = `
+          <button type="button" class="rv-back">← 논문 목록</button>
+          <article>
+            <h3 class="rv-title" tabindex="-1">${r.title}</h3>
+            <p class="rv-ko">${r.ko}</p>
+            <p class="rv-meta">${r.authors} ${r.venue} <a href="${r.url}" target="_blank" rel="noopener noreferrer">원문 보기</a></p>
+            <p class="rv-lead">${r.lead}</p>
+            <div class="rv-body">${r.sections.map((s) => `<h4>${s.h}</h4>${s.blocks.map(rvBlock).join('')}`).join('')}</div>
+            <div class="rv-refs">${r.refs.map((x) => `<p>${x}</p>`).join('')}</div>
+          </article>`;
+        rvRoot.querySelector('.rv-back').addEventListener('click', () => { rvShowList(); window.scrollTo(0, 0); });
+        window.scrollTo(0, 0);
+        rvRoot.querySelector('.rv-title').focus({ preventScroll: true });
+      }
+
+      document.querySelectorAll('.nav-tab[data-target="paper-review"]').forEach((el) => el.addEventListener('click', rvShowList));
+      rvShowList();
 
       /* Top Menu & SPA Routing */
       const dropdown = document.getElementById('menu-dropdown');

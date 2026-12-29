@@ -20,7 +20,7 @@
       --line-strong: rgba(226, 232, 240, 0.22);
       --ink: #E8ECF2;
       --ink-muted: #9AA4B2;
-      --ink-dim: #697382;
+      --ink-dim: #8691A1;
       --accent: #8AB8C8;
       --accent-soft: rgba(138, 184, 200, 0.12);
       --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
@@ -90,7 +90,10 @@
     .reading-wrap { width: 100%; max-width: 780px; margin: 0 auto; padding: 0 1.5rem; }
 
     /* Home with Quantum Chandelier */
-    .home-view { justify-content: center; padding: 3.5rem 0 4.5rem; }
+    .home-view { justify-content: center; padding: 3.5rem 0 4.5rem; position: relative; overflow: hidden; }
+    .home-view > .wrap { position: relative; z-index: 1; }
+    .home-circuit { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .home-state { font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-dim); margin: -1.4rem 0 1.8rem; }
     .home-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -141,7 +144,7 @@
 
     /* Section Header & Identity Stage */
     .section-pad { padding: 3.5rem 0 5rem; }
-    .doc-head { padding-bottom: 1.4rem; border-bottom: 1px solid var(--line); margin-bottom: 2rem; }
+    .doc-head { margin-bottom: 2rem; }
     .doc-index { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); letter-spacing: 0.08em; display: block; margin-bottom: 0.4rem; }
     .doc-title { font-family: var(--font-serif); font-size: clamp(1.9rem, 3.8vw, 2.55rem); font-weight: 400; letter-spacing: -0.015em; line-height: 1.2; }
 
@@ -208,6 +211,7 @@
     @media (max-width: 860px) {
       .home-grid { grid-template-columns: 1fr; gap: 2rem; }
       .quantum-figure { max-width: 440px; aspect-ratio: 16 / 11; }
+      .home-actions { margin-bottom: 170px; }
     }
     @media (max-width: 640px) {
       .roster-item { grid-template-columns: 2.6rem 1fr; }
@@ -304,15 +308,17 @@
 
   <main>
     <section id="view-home" class="page-view home-view is-active">
+      <canvas class="home-circuit" id="home-circuit" aria-hidden="true"></canvas>
       <div class="wrap">
         <div class="home-grid">
           <div>
             <p class="home-kicker">Sejong University · QuMLa Group</p>
-            <h1 class="home-title">Q-Napse</h1>
+            <h1 class="home-title" id="home-title">Q-Napse</h1>
             <p class="home-subtitle">Quantum Machine Learning &amp; Algorithms working notes</p>
             <p class="home-lead">논문 정리와 팀 메모를 모아두는 아카이브입니다. 정체성과 연구 트랙은 논의가 끝나는 대로 채울 예정입니다.</p>
-            <div class="home-actions">
-              <button type="button" class="btn btn-primary nav-tab" data-target="identity">Q-Napse Identity</button>
+            <p class="home-state" aria-hidden="true">|ψ⟩ = α|0⟩ + β|1⟩</p>
+            <div class="home-actions" id="home-actions">
+              <button type="button" class="btn btn-primary nav-tab" data-target="paper-review">Paper Review</button>
               <a href="https://qumla.github.io/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">QuMLa Lab ↗</a>
             </div>
           </div>
@@ -366,7 +372,7 @@
     </section>
 
     <section id="view-team" class="page-view section-pad">
-      <div class="wrap">
+      <div class="reading-wrap">
         <div class="doc-head">
           <span class="doc-index">04 / ROSTER</span>
           <h2 class="doc-title">Team Members</h2>
@@ -409,7 +415,7 @@
     </div>
   </footer>
 
-  <script src="./reviews.js?v=20261230-4"></script>
+  <script src="./reviews.js?v=20261230-5"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.19.4/dist/katex.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.19.4/dist/contrib/auto-render.min.js"></script>
   <script>
@@ -579,29 +585,110 @@
         });
       });
 
-      /* 주소: #/paper-review, #/paper-review/<id>. 다른 메뉴는 해시 없이 동작한다. */
+      /* 주소: #/identity, #/research, #/team, #/paper-review, #/paper-review/<id> */
       function route() {
-        const m = location.hash.match(/^#\/paper-review(?:\/([^/]+))?$/);
+        const m = location.hash.match(/^#\/(identity|research|team|paper-review)(?:\/([^/]+))?$/);
         if (!m) {
-          showView((history.state && history.state.view) || 'home');
+          showView('home');
           return;
         }
-        showView('paper-review');
-        const paper = REVIEWS.find((r) => r.id === m[1]);
+        showView(m[1]);
+        if (m[1] !== 'paper-review') return;
+        const paper = REVIEWS.find((r) => r.id === m[2]);
         if (paper) rvShowPaper(paper);
         else rvShowList();
       }
 
       function go(view, id) {
-        const hash = view === 'paper-review' ? '#/paper-review' + (id ? '/' + id : '') : '';
-        const url = location.pathname + location.search + hash;
-        history.pushState({ view }, '', url);
+        const hash = view === 'home' ? '' : '#/' + view + (id ? '/' + id : '');
+        history.pushState(null, '', location.pathname + location.search + hash);
         route();
       }
 
       window.addEventListener('popstate', route);
       window.addEventListener('hashchange', route);
       route();
+    })();
+
+    /* 첫 화면: 양자 회로 배경 + 제목 중첩 효과 */
+    (function () {
+      const canvas = document.getElementById('home-circuit');
+      const title = document.getElementById('home-title');
+      const actions = document.getElementById('home-actions');
+      const ctx = canvas.getContext('2d');
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const start = performance.now();
+
+      function gate(x, y, label) {
+        ctx.fillStyle = '#0B0D11';
+        ctx.strokeStyle = '#3F5864';
+        ctx.fillRect(x - 12, y - 12, 24, 24);
+        ctx.strokeRect(x - 12, y - 12, 24, 24);
+        ctx.fillStyle = '#8AB8C8';
+        ctx.fillText(label, x, y + 4);
+      }
+
+      function dot(x, y, r) {
+        ctx.fillStyle = '#8AB8C8';
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, 7);
+        ctx.fill();
+      }
+
+      function draw(now) {
+        if (!still) requestAnimationFrame(draw);
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        if (!w || !h) return;
+        const d = window.devicePixelRatio || 1;
+        if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) {
+          canvas.width = Math.round(w * d);
+          canvas.height = Math.round(h * d);
+        }
+        ctx.setTransform(d, 0, 0, d, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        ctx.font = '12px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.lineWidth = 1;
+
+        const top = actions.getBoundingClientRect().bottom - canvas.getBoundingClientRect().top + 36;
+        const ys = [0, 42, 84, 122].map((v) => top + v);
+        ys.forEach((y, i) => {
+          ctx.strokeStyle = '#222832';
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+          dot(still ? w * 0.6 : (now / 12 + i * 97) % (w + 60) - 30, y, 2.5);
+        });
+        gate(w * 0.14, ys[0], 'H');
+        gate(w * 0.14, ys[2], 'H');
+        gate(w * 0.62, ys[1], 'Rz');
+        gate(w * 0.84, ys[3], 'M');
+        [[0.34, 0, 1], [0.48, 2, 3], [0.74, 0, 2]].forEach(([fx, c, t]) => {
+          const x = w * fx;
+          ctx.strokeStyle = '#3F5864';
+          ctx.beginPath();
+          ctx.moveTo(x, ys[c]);
+          ctx.lineTo(x, ys[t] + 9);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(x, ys[t], 9, 0, 7);
+          ctx.moveTo(x - 9, ys[t]);
+          ctx.lineTo(x + 9, ys[t]);
+          ctx.stroke();
+          dot(x, ys[c], 4);
+        });
+
+        const k = still ? 0 : Math.max(0, 1 - (now - start) / 1600);
+        const o = k * 9 * Math.sin(now / 70);
+        title.style.textShadow = k > 0
+          ? o + 'px 0 0 rgba(138,184,200,.6), ' + (-o) + 'px 0 0 rgba(201,140,130,.5)'
+          : 'none';
+      }
+
+      if (still) window.addEventListener('resize', () => draw(performance.now()));
+      requestAnimationFrame(draw);
     })();
   </script>
 </body>

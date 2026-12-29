@@ -206,6 +206,8 @@
     .rv-no { font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent); padding-top: 0.3rem; }
     .rv-row-title { display: block; font-family: var(--font-serif); font-size: 1.3rem; line-height: 1.35; }
     .rv-row-meta { display: block; margin-top: 0.25rem; font-size: 0.85rem; color: var(--ink-muted); }
+    .rv-row-by, .rv-by { display: block; margin-top: 0.2rem; font-size: 0.82rem; color: var(--accent); }
+    .rv-by { margin-top: 0.6rem; }
     .rv-row-line { display: block; margin-top: 0.6rem; font-size: 0.95rem; color: var(--ink-muted); }
     .rv-back { border: none; background: transparent; cursor: pointer; color: var(--accent); font-family: var(--font-sans); font-size: 0.9rem; padding: 0.4rem 0; margin-bottom: 1.5rem; }
     .rv-title { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.75rem, 4vw, 2.4rem); line-height: 1.22; letter-spacing: -0.01em; }
@@ -383,7 +385,7 @@
     </div>
   </footer>
 
-  <script src="./reviews.js?v=20261230-5"></script>
+  <script src="./reviews.js?v=20261230-6"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.19.4/dist/katex.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.19.4/dist/contrib/auto-render.min.js"></script>
   <script>
@@ -427,6 +429,9 @@
       /* 짧은 수식 뒤의 조사가 다음 줄로 떨어지지 않게 묶는다 */
       const rvKeep = (t) => t.replace(/\$[^$]{1,28}\$[가-힣.,)\-]+/g, '<span class="nb">$&</span>');
 
+      /* 정리한 사람(writer)과 날짜(date, 선택) */
+      const rvBy = (r) => [r.writer ? '정리: ' + r.writer : '', r.date || ''].filter(Boolean).join(' · ');
+
       function rvBlock(b) {
         if (b.p) return `<p>${rvKeep(b.p)}</p>`;
         if (b.math) return `<div class="rv-math">$$${b.math}$$</div>`;
@@ -467,6 +472,7 @@
             <span>
               <span class="rv-row-title">${r.title}</span>
               <span class="rv-row-meta">${r.authors} · ${r.venue}</span>
+              ${rvBy(r) ? `<span class="rv-row-by">${rvBy(r)}</span>` : ''}
               <span class="rv-row-line">${r.line}</span>
             </span>
           </button></li>`).join('') + '</ul>';
@@ -482,6 +488,7 @@
           <article>
             <h3 class="rv-title" tabindex="-1">${r.title}</h3>
             <p class="rv-ko">${r.ko}</p>
+            ${rvBy(r) ? `<p class="rv-by">${rvBy(r)}</p>` : ''}
             <p class="rv-meta">
               <span>${r.authors} · ${r.venue}</span>
               ${r.url ? `<a class="rv-link-btn" href="${r.url}" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>` : ''}

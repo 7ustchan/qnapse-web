@@ -89,47 +89,19 @@
     .wrap { width: 100%; max-width: 1060px; margin: 0 auto; padding: 0 1.5rem; }
     .reading-wrap { width: 100%; max-width: 780px; margin: 0 auto; padding: 0 1.5rem; }
 
-    /* Home with Quantum Chandelier */
+    /* Home */
     .home-view { justify-content: center; padding: 3.5rem 0 4.5rem; position: relative; overflow: hidden; }
     .home-view > .wrap { position: relative; z-index: 1; }
     .home-circuit { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     .home-state { font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-dim); margin: -1.4rem 0 1.8rem; }
-    .home-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: 2.5rem;
-      align-items: center;
-    }
+    .home-grid { text-align: center; }
+    .home-subtitle, .home-lead { margin-left: auto; margin-right: auto; }
     .home-kicker { font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-dim); letter-spacing: 0.08em; margin-bottom: 1.1rem; }
     .home-title { font-family: var(--font-serif); font-size: clamp(2.85rem, 5.8vw, 4.3rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.06; margin-bottom: 1rem; }
     .home-subtitle { font-size: clamp(1rem, 1.8vw, 1.18rem); color: var(--ink-muted); max-width: 34rem; margin-bottom: 0.85rem; }
     .home-lead { font-size: 0.95rem; color: var(--ink-dim); max-width: 33rem; margin-bottom: 2.1rem; }
-    .home-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .home-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; align-items: center; margin-bottom: 170px; }
 
-    .quantum-figure {
-      position: relative;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      aspect-ratio: 4 / 5;
-    }
-    .quantum-figure::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 50% 45%, transparent 45%, rgba(11, 13, 17, 0.78) 100%),
-        linear-gradient(to top, rgba(11, 13, 17, 0.72) 0%, transparent 32%);
-      pointer-events: none;
-    }
-    .quantum-figure img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: contrast(1.04) saturate(0.72) brightness(0.92);
-    }
 
     .btn {
       display: inline-flex; align-items: center; gap: 0.45rem;
@@ -208,11 +180,6 @@
     }
     .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
 
-    @media (max-width: 860px) {
-      .home-grid { grid-template-columns: 1fr; gap: 2rem; }
-      .quantum-figure { max-width: 440px; aspect-ratio: 16 / 11; }
-      .home-actions { margin-bottom: 170px; }
-    }
     @media (max-width: 640px) {
       .roster-item { grid-template-columns: 2.6rem 1fr; }
       .roster-role { grid-column: 2; }
@@ -321,11 +288,6 @@
               <button type="button" class="btn btn-primary nav-tab" data-target="paper-review">Paper Review</button>
               <a href="https://qumla.github.io/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">QuMLa Lab ↗</a>
             </div>
-          </div>
-          <div>
-            <figure class="quantum-figure">
-              <img src="./quantum-chandelier.jpg" alt="극저온 희석 냉동기 샹들리에 구조" />
-            </figure>
           </div>
         </div>
       </div>

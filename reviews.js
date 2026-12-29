@@ -21,10 +21,77 @@ window.REVIEWS = [
             ]
           }
         ]
+      },
+      {
+        h: '왜 약 1,000게이트가 한계인가',
+        blocks: [
+          { p: '논문이 나온 2018년에는 가장 좋은 장치도 2큐비트 게이트의 오류율이 0.1%보다 높았습니다. 게이트마다 0.1%씩 틀린다면 1,000번 연산하는 동안 한 번도 틀리지 않을 확률은 약 37%입니다. 그보다 훨씬 긴 회로에서는 신호가 잡음에 묻힙니다.' },
+          {
+            fig: 'ceiling',
+            cap: '게이트 오류율별로 오류가 한 번도 없을 확률. (1- 오류율)을 게이트 수만큼 거듭 곱해 직접 계산한 그림이며 논문에는 없습니다.'
+          },
+          { p: '큐비트 수만으로 장치를 비교할 수 없는 이유도 여기에 있습니다. 저자는 게이트 오류율, 게이트 속도, 측정 오류, 큐비트 사이의 연결성을 함께 보아야 한다고 말합니다.' },
+          { p: '다만 모든 오류가 똑같이 치명적이지는 않습니다. 잡음에 강한 회로를 설계하면 한계를 넓힐 수 있습니다. 대신 그런 회로는 고전 컴퓨터로 흉내 내기도 쉬워질 수 있습니다.' }
+        ]
+      },
+      {
+        h: '어디에 쓸 수 있을까',
+        blocks: [
+          { p: '저자가 2018년에 내린 평가를 분야별로 정리했습니다.' },
+          {
+            table: {
+              head: ['분야', '기대와 걸림돌', 'NISQ 전망'],
+              rows: [
+                ['양자 동역학', '고전 컴퓨터가 특히 약한 문제입니다. 결과를 검증하기 어렵다는 과제가 있습니다.', '특히 유망'],
+                ['최적화 (QAOA, VQE)', '더 좋은 근사해를 기대합니다. 상대는 수십 년 다듬어진 고전 알고리즘입니다.', '해 봐야 안다'],
+                ['양자 어닐링', '2000큐비트 장치가 있지만, 최고의 고전 방법보다 빠르다는 설득력 있는 증거는 없었습니다.', '실험이 더 필요'],
+                ['양자 딥러닝', '고전 데이터는 넣고 꺼내는 과정이 병목입니다. 양자 데이터를 배우는 쪽이 자연스럽습니다.', '해 봐야 안다'],
+                ['행렬 역변환 (HHL)', '지수적으로 빠르지만 행렬 조건과 데이터 적재 비용이 따릅니다.', '어려울 듯'],
+                ['준정부호 계획법', '지수적 속도향상은 특정 열적 상태를 효율적으로 준비할 수 있을 때만 가능합니다.', '가능성 있음'],
+                ['분자와 신소재 계산', '신약과 촉매 설계에 큰 영향을 줄 수 있지만 정확한 계산은 비용이 큽니다.', '오류정정이 필요할 듯']
+              ]
+            }
+          }
+        ]
+      },
+      {
+        h: '추천 시스템이 남긴 교훈',
+        blocks: [
+          { p: '논문 본문은 양자 추천 시스템을 지수적 속도향상의 사례로 소개합니다. 그런데 투고 뒤에 Ewin Tang이 같은 급의 실행 시간을 가진 고전 알고리즘을 찾아냈고, 저자는 지수적 이점이 사라졌다는 각주를 추가했습니다.' },
+          { p: '알려진 고전 방법보다 빠르다는 것과 고전 컴퓨터로는 불가능하다는 것은 다릅니다. 양자 머신러닝 논문에서 속도향상 주장을 읽을 때 가장 먼저 확인할 부분입니다.' }
+        ]
+      },
+      {
+        h: '논문 이후에 달라진 것',
+        blocks: [
+          { p: '2025년까지 공개된 자료를 기준으로 정리했습니다.' },
+          {
+            list: [
+              '<strong>오류정정:</strong> 2024년 구글은 Willow 칩에서 표면 부호를 3×3, 5×5, 7×7로 키울 때마다 논리 오류율이 약 절반으로 줄었다고 발표했습니다. [2, 3]',
+              '<strong>게이트 오류율:</strong> 2025년 구글이 밝힌 Willow의 얽힘 게이트 충실도는 99.88%입니다. 오류율로는 약 0.12%입니다. [4]',
+              '<strong>상업적 응용:</strong> 2025년 저자는 상업적 가치와 양자 이점이 함께 입증된 NISQ 응용은 아직 없다고 평가했습니다. 다음 목표로는 약 100만 번의 연산을 실행하는 기계를 제시했습니다. [3]'
+            ]
+          }
+        ]
+      },
+      {
+        h: '세미나에서 이야기할 질문',
+        blocks: [
+          {
+            list: [
+              '잡음에 강하면서 고전 시뮬레이션은 어려운 회로를 어떻게 찾을 수 있을까?',
+              '양자 머신러닝에 어울리는 양자 데이터에는 무엇이 있을까?',
+              '양자 이점을 주장하려면 어떤 고전 알고리즘과 비교해야 할까?'
+            ]
+          }
+        ]
       }
     ],
     refs: [
-      '[1] J. Preskill, Quantum Computing in the NISQ era and beyond, Quantum 2, 79 (2018). <a href="https://doi.org/10.22331/q-2018-08-06-79" target="_blank" rel="noopener noreferrer">doi.org/10.22331/q-2018-08-06-79</a> (CC BY 4.0)'
+      '[1] J. Preskill, Quantum Computing in the NISQ era and beyond, Quantum 2, 79 (2018). <a href="https://doi.org/10.22331/q-2018-08-06-79" target="_blank" rel="noopener noreferrer">doi.org/10.22331/q-2018-08-06-79</a> (CC BY 4.0)',
+      '[2] Google, Meet Willow (2024). <a href="https://blog.google/technology/research/google-willow-quantum-chip/" target="_blank" rel="noopener noreferrer">blog.google</a>',
+      '[3] J. Preskill, Beyond NISQ: The Megaquop Machine (2025). <a href="https://arxiv.org/abs/2502.17368" target="_blank" rel="noopener noreferrer">arXiv:2502.17368</a>',
+      '[4] Google, Our quantum hardware: the engine for verifiable quantum advantage (2025). <a href="https://blog.google/technology/research/quantum-hardware-verifiable-advantage/" target="_blank" rel="noopener noreferrer">blog.google</a>'
     ]
   }
 ];

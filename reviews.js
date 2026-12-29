@@ -5,7 +5,7 @@ window.REVIEWS = [
     title: 'A quantum-inspired classical algorithm for recommendation systems',
     ko: '추천 시스템을 위한 양자 영감 고전 알고리즘',
     authors: 'Ewin Tang',
-    venue: 'STOC 2019 · arXiv:1807.04271v3',
+    venue: 'STOC 2019',
     url: 'https://arxiv.org/abs/1807.04271',
     pdf: 'https://arxiv.org/pdf/1807.04271',
     line: '양자 추천 알고리즘의 지수적 속도 우위가, 데이터를 같은 방식으로 저장한 고전 컴퓨터 앞에서 사라진다는 것을 보인 논문입니다.',

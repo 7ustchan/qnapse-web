@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Q-Napse | Quantum Network &amp; Algorithm Project</title>
-  <meta name="description" content="세종대 QuMLa에서 출발한 Quantum Network &amp; Algorithm Project, Q-Napse" />
+  <meta name="description" content="세종대학교 QuMLa 산하 연구그룹 Q-Napse. 논문 정리와 팀 노트, 매일의 양자 소식을 모아 둡니다." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://7ustchan.github.io/qnapse-web/" />
   <meta property="og:title" content="Q-Napse | Quantum Network &amp; Algorithm Project" />
-  <meta property="og:description" content="세종대 QuMLa에서 출발한 Q-Napse의 논문 정리 아카이브" />
+  <meta property="og:description" content="세종대학교 QuMLa 산하 연구그룹 Q-Napse의 논문 정리와 양자 소식 아카이브" />
   <meta property="og:image" content="https://7ustchan.github.io/qnapse-web/logo.jpg" />
   <meta name="google-site-verification" content="5Z9578psEa6ATxDX2Aim5Sy-SrHK5IUtzaNKIJUKrB8" />
   <link rel="icon" type="image/png" sizes="96x96" href="./favicon.png" />
@@ -35,7 +35,7 @@
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-    body { min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); line-height: 1.72; }
+    body { min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); line-height: 1.72; word-break: keep-all; overflow-wrap: break-word; }
 
     /* Top Bar */
     .top-nav {
@@ -46,7 +46,7 @@
       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
-    .menu-dropdown { position: relative; }
+    .menu-dropdown { position: relative; display: flex; }
     .menu-toggle-btn {
       width: 36px; height: 36px; border-radius: 6px;
       border: 1px solid var(--line); background: transparent;
@@ -105,14 +105,14 @@
     .home-kicker { font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-dim); letter-spacing: 0.08em; margin-bottom: 1.1rem; }
     .home-title { font-family: var(--font-serif); font-size: clamp(2.85rem, 5.8vw, 4.3rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.06; margin-bottom: 1rem; }
     .home-subtitle { font-size: clamp(1rem, 1.8vw, 1.18rem); color: var(--ink-muted); max-width: 34rem; margin-bottom: 0.85rem; }
-    .home-lead { font-size: 0.95rem; color: var(--ink-dim); max-width: 33rem; margin-bottom: 2.1rem; }
+    .home-lead { font-size: 0.95rem; color: var(--ink-dim); max-width: 33rem; margin-bottom: 2.1rem; text-wrap: balance; }
     .home-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; align-items: center; margin-bottom: 170px; }
 
 
     .btn {
       display: inline-flex; align-items: center; gap: 0.45rem;
       padding: 0.68rem 1.15rem; border-radius: 6px;
-      font-family: var(--font-sans); font-size: 0.88rem; font-weight: 500;
+      font-family: var(--font-sans); font-size: 0.88rem; font-weight: 500; line-height: 1.5;
       text-decoration: none; cursor: pointer; transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
     }
     .btn-primary { color: var(--bg); background: var(--accent); border: 1px solid var(--accent); }
@@ -155,9 +155,9 @@
       92%, 100% { transform: translateX(135%) skewX(-18deg); opacity: 0; }
     }
     @media (prefers-reduced-motion: reduce) { .identity-logo-wrap, .identity-logo-wrap::after { animation: none; } }
-    .identity-acronym { font-family: var(--font-serif); font-size: clamp(1.35rem, 2.8vw, 1.85rem); font-weight: 400; color: var(--ink); max-width: 34rem; }
+    .identity-acronym { font-family: var(--font-serif); font-size: clamp(1.35rem, 2.8vw, 1.85rem); font-weight: 400; color: var(--ink); max-width: 34rem; line-height: 1.5; text-wrap: balance; }
     .identity-acronym em { font-style: normal; color: var(--accent); }
-    .identity-note { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-dim); letter-spacing: 0.05em; }
+    .identity-note { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-dim); letter-spacing: 0.05em; text-wrap: balance; }
 
     .draft-note {
       padding: 2rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
@@ -169,7 +169,7 @@
     /* Team Roster */
     .roster-list { list-style: none; border-top: 1px solid var(--line); }
     .roster-item {
-      display: grid; grid-template-columns: 3.5rem 1fr auto 14rem; align-items: baseline; gap: 1rem;
+      display: grid; grid-template-columns: 3.2rem 1fr auto 14rem; align-items: baseline; gap: 0.75rem;
       padding: 1.15rem 0.25rem; border-bottom: 1px solid var(--line);
       transition: background 0.15s ease;
     }
@@ -190,7 +190,7 @@
     .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
 
     @media (max-width: 640px) {
-      .roster-item { grid-template-columns: 2.6rem 1fr; }
+      .roster-item { grid-template-columns: 2.2rem 1fr; gap: 0.15rem 0.4rem; }
       .roster-role, .roster-mail { grid-column: 2; justify-self: start; }
     }
 
@@ -276,7 +276,7 @@
     .news-why { margin-top: 2.5rem; }
     .news-why p { color: #C9D1DB; line-height: 1.8; }
     .news-note { margin-bottom: 2rem; font-size: 0.9rem; color: var(--ink-muted); }
-    .site-footer .wrap { padding: 0; max-width: 1012px; }
+    .site-footer .wrap { padding: 0; max-width: 732px; }
   </style>
 </head>
 <body>
@@ -285,12 +285,12 @@
       <button type="button" class="menu-toggle-btn" id="menu-toggle-btn" aria-expanded="false" aria-controls="menu-panel" aria-label="메뉴 열기">
         <span class="hamburger-bars" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
-      <nav class="menu-panel" id="menu-panel" aria-label="Primary Navigation" hidden>
+      <nav class="menu-panel" id="menu-panel" aria-label="주 메뉴" hidden>
         <button type="button" class="menu-item nav-tab" data-target="home" aria-current="page"><span>Home</span><span class="menu-num">00</span></button>
         <button type="button" class="menu-item nav-tab" data-target="identity"><span>Identity</span><span class="menu-num">01</span></button>
         <button type="button" class="menu-item nav-tab" data-target="research"><span>Core Research</span><span class="menu-num">02</span></button>
         <button type="button" class="menu-item nav-tab" data-target="paper-review"><span>Paper Review</span><span class="menu-num">03</span></button>
-        <button type="button" class="menu-item nav-tab" data-target="news"><span>Today's Quantum News</span><span class="menu-num">04</span></button>
+        <button type="button" class="menu-item nav-tab" data-target="news"><span>Today’s Quantum News</span><span class="menu-num">04</span></button>
         <!-- Team Members는 항상 메뉴의 마지막에 둔다 -->
         <button type="button" class="menu-item nav-tab" data-target="team"><span>Team Members</span><span class="menu-num">05</span></button>
       </nav>
@@ -310,11 +310,11 @@
             <p class="home-kicker">Sejong University · QuMLa Group</p>
             <h1 class="home-title" id="home-title">Q-Napse</h1>
             <p class="home-subtitle">Quantum Network &amp; Algorithm Project for Science &amp; Engineering</p>
-            <p class="home-lead">논문 정리와 팀 메모를 모아두는 아카이브입니다. 정체성과 연구 트랙은 논의가 끝나는 대로 채울 예정입니다.</p>
+            <p class="home-lead">QuMLa 산하 연구그룹 Q-Napse의 논문 정리와 팀 노트를 모아 두는 아카이브입니다.</p>
             <p class="home-state" aria-hidden="true">|ψ⟩ = α|0⟩ + β|1⟩</p>
             <div class="home-actions" id="home-actions">
               <button type="button" class="btn btn-primary nav-tab" data-target="paper-review">Paper Review</button>
-              <button type="button" class="btn btn-outline nav-tab" data-target="news">Today's Quantum News</button>
+              <button type="button" class="btn btn-outline nav-tab" data-target="news">Today’s Quantum News</button>
               <a href="https://qumla.github.io/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">QuMLa Lab ↗</a>
             </div>
           </div>
@@ -333,7 +333,7 @@
             <img src="./logo.jpg" alt="Q-Napse 로고" />
           </div>
           <p class="identity-acronym"><em>Q</em>uantum <em>N</em>etwork &amp; <em>A</em>lgorithm <em>P</em>roject for <em>S</em>cience &amp; <em>E</em>ngineering</p>
-          <p class="identity-note">Q-NAPSE · Sejong University · QuMLa Group</p>
+          <p class="identity-note">Q-Napse · <span class="nb">Sejong University</span> · <span class="nb">QuMLa Group</span></p>
         </div>
       </div>
     </section>
@@ -345,8 +345,8 @@
           <h2 class="doc-title">Core Research</h2>
         </div>
         <div class="draft-note">
-          <span class="draft-tag">Unsettled</span>
-          <p class="draft-text">아직 논의 중인 섹션이라 비워 두었습니다.</p>
+          <span class="draft-tag">In progress</span>
+          <p class="draft-text">연구 주제를 논의하고 있습니다. 정해지는 대로 이곳에 정리하겠습니다.</p>
         </div>
       </div>
     </section>
@@ -407,7 +407,7 @@
       <div class="reading-wrap">
         <div class="doc-head">
           <span class="doc-index">04 / DAILY</span>
-          <h2 class="doc-title">Today's Quantum News</h2>
+          <h2 class="doc-title">Today’s Quantum News</h2>
         </div>
         <p class="news-note">Q-Napse가 공개된 자료를 읽고 정리한 기사입니다. 정확한 내용은 각 기사의 출처에서 확인해 주세요.</p>
         <div id="news-root" aria-live="polite"></div>
@@ -422,7 +422,7 @@
     </div>
   </footer>
 
-  <script src="./reviews.js?v=20261230-6"></script>
+  <script src="./reviews.js?v=20270101-1"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.19.4/dist/katex.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.19.4/dist/contrib/auto-render.min.js"></script>
   <script>
@@ -621,6 +621,7 @@
       function setMenuOpen(open) {
         panel.hidden = !open;
         toggleBtn.setAttribute('aria-expanded', String(open));
+        toggleBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
       }
 
       toggleBtn.addEventListener('click', (e) => {

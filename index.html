@@ -258,6 +258,20 @@
     .rv-steps li::marker { color: var(--accent); font-weight: 700; }
     .rv-steps strong { display: block; }
     .nb { white-space: nowrap; }
+
+    /* Today's Quantum News */
+    #news-root .rv-body { margin-top: 1.75rem; }
+    #view-news { word-break: keep-all; overflow-wrap: break-word; }
+    .news-day { font-size: 0.95rem; font-weight: 500; color: var(--ink-muted); margin: 2.75rem 0 0.75rem; }
+    .news-day:first-child { margin-top: 0; }
+    .news-row { grid-template-columns: 3.2rem 1fr; }
+    .news-row .rv-row-title, #news-root .rv-title { font-family: var(--font-sans); font-weight: 600; line-height: 1.45; }
+    .news-row .rv-row-title { font-size: 1.15rem; }
+    #news-root .rv-title { font-size: clamp(1.5rem, 3.6vw, 2rem); }
+    .news-tag { font-size: 0.85rem; color: var(--accent); padding-top: 0.15rem; }
+    .news-why { margin-top: 2.5rem; }
+    .news-why p { color: #C9D1DB; line-height: 1.8; }
+    .news-note { margin-bottom: 2rem; font-size: 0.9rem; color: var(--ink-muted); }
     .site-footer .wrap { padding: 0; max-width: 1012px; }
   </style>
 </head>
@@ -273,6 +287,7 @@
         <button type="button" class="menu-item nav-tab" data-target="research"><span>Core Research</span><span class="menu-num">02</span></button>
         <button type="button" class="menu-item nav-tab" data-target="paper-review"><span>Paper Review</span><span class="menu-num">03</span></button>
         <button type="button" class="menu-item nav-tab" data-target="team"><span>Team Members</span><span class="menu-num">04</span></button>
+        <button type="button" class="menu-item nav-tab" data-target="news"><span>Today's Quantum News</span><span class="menu-num">05</span></button>
       </nav>
     </div>
     <button type="button" class="brand-btn nav-tab" data-target="home" aria-label="Q-Napse Home">
@@ -294,6 +309,7 @@
             <p class="home-state" aria-hidden="true">|ψ⟩ = α|0⟩ + β|1⟩</p>
             <div class="home-actions" id="home-actions">
               <button type="button" class="btn btn-primary nav-tab" data-target="paper-review">Paper Review</button>
+              <button type="button" class="btn btn-outline nav-tab" data-target="news">Today's Quantum News</button>
               <a href="https://qumla.github.io/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">QuMLa Lab ↗</a>
             </div>
           </div>
@@ -374,6 +390,17 @@
             <span class="roster-role">Member</span>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <section id="view-news" class="page-view section-pad">
+      <div class="reading-wrap">
+        <div class="doc-head">
+          <span class="doc-index">05 / DAILY</span>
+          <h2 class="doc-title">Today's Quantum News</h2>
+        </div>
+        <p class="news-note">Claude가 공개된 자료를 읽고 정리한 기사입니다. 정확한 내용은 각 기사의 출처에서 확인해 주세요.</p>
+        <div id="news-root" aria-live="polite"></div>
       </div>
     </section>
   </main>
@@ -505,6 +532,74 @@
         rvRoot.querySelector('.rv-title').focus({ preventScroll: true });
       }
 
+      /* Today's Quantum News: news/index.json(목록), news/<날짜>.json(본문) */
+      const newsRoot = document.getElementById('news-root');
+      const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+      const newsDate = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('ko-KR', {
+        timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long'
+      });
+      const newsGet = (file) => fetch('./news/' + file, { cache: 'no-cache' }).then((res) => {
+        if (!res.ok) throw new Error(file);
+        return res.json();
+      });
+
+      function newsList(items) {
+        let day = '';
+        let html = '';
+        items.forEach((a) => {
+          const d = a.id.slice(0, 10);
+          if (d !== day) {
+            html += `${day ? '</ul>' : ''}<h3 class="news-day">${newsDate(d)}</h3><ul class="rv-list">`;
+            day = d;
+          }
+          html += `
+            <li><button type="button" class="rv-row news-row" data-id="${esc(a.id)}">
+              <span class="news-tag">${esc(a.tag)}</span>
+              <span>
+                <span class="rv-row-title">${esc(a.title)}</span>
+                <span class="rv-row-line">${esc(a.line)}</span>
+              </span>
+            </button></li>`;
+        });
+        newsRoot.innerHTML = html + '</ul>';
+        newsRoot.querySelectorAll('.news-row').forEach((el) => {
+          el.addEventListener('click', () => go('news', el.dataset.id));
+        });
+      }
+
+      function newsArticle(a) {
+        newsRoot.innerHTML = `
+          <button type="button" class="rv-back">← 뉴스 목록</button>
+          <article>
+            <h3 class="rv-title" tabindex="-1">${esc(a.title)}</h3>
+            <p class="rv-meta"><span>${esc(a.tag)}</span><span>소식이 나온 날: ${newsDate(a.eventDate)}</span></p>
+            <p class="rv-lead">${esc(a.line)}</p>
+            <div class="rv-body">${a.body.map((b) => (b.h ? `<h4>${esc(b.h)}</h4>` : `<p>${esc(b.p)}</p>`)).join('')}</div>
+            <div class="rv-summary news-why"><h4>왜 중요한가</h4><p>${esc(a.why)}</p></div>
+            <div class="rv-refs">${a.sources.map((s) => `<p>출처: <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)} ↗</a></p>`).join('')}</div>
+          </article>`;
+        newsRoot.querySelector('.rv-back').addEventListener('click', () => go('news'));
+        window.scrollTo(0, 0);
+        newsRoot.querySelector('.rv-title').focus({ preventScroll: true });
+      }
+
+      async function showNews(id) {
+        const here = location.hash;
+        newsRoot.innerHTML = '<p class="draft-text">뉴스를 불러오는 중입니다.</p>';
+        try {
+          const day = id && /^\d{4}-\d{2}-\d{2}-/.test(id)
+            ? await newsGet(id.slice(0, 10) + '.json').catch(() => [])
+            : [];
+          const article = day.find((a) => a.id === id);
+          const items = article ? null : await newsGet('index.json');
+          if (location.hash !== here) return;
+          if (article) newsArticle(article);
+          else newsList(items);
+        } catch (e) {
+          if (location.hash === here) newsRoot.innerHTML = '<p class="draft-text">뉴스를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</p>';
+        }
+      }
+
       /* Top Menu & SPA Routing */
       const dropdown = document.getElementById('menu-dropdown');
       const toggleBtn = document.getElementById('menu-toggle-btn');
@@ -560,14 +655,15 @@
         });
       });
 
-      /* 주소: #/identity, #/research, #/team, #/paper-review, #/paper-review/<id> */
+      /* 주소: #/identity, #/research, #/team, #/paper-review, #/paper-review/<id>, #/news, #/news/<id> */
       function route() {
-        const m = location.hash.match(/^#\/(identity|research|team|paper-review)(?:\/([^/]+))?$/);
+        const m = location.hash.match(/^#\/(identity|research|team|paper-review|news)(?:\/([^/]+))?$/);
         if (!m) {
           showView('home');
           return;
         }
         showView(m[1]);
+        if (m[1] === 'news') showNews(m[2]);
         if (m[1] !== 'paper-review') return;
         const paper = REVIEWS.find((r) => r.id === m[2]);
         if (paper) rvShowPaper(paper);

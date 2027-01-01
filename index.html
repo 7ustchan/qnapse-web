@@ -169,7 +169,7 @@
     /* Team Roster */
     .roster-list { list-style: none; border-top: 1px solid var(--line); }
     .roster-item {
-      display: grid; grid-template-columns: 3.5rem 1fr auto; align-items: baseline; gap: 1rem;
+      display: grid; grid-template-columns: 3.5rem 1fr auto 14rem; align-items: baseline; gap: 1rem;
       padding: 1.15rem 0.25rem; border-bottom: 1px solid var(--line);
       transition: background 0.15s ease;
     }
@@ -177,6 +177,9 @@
     .roster-idx { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-dim); }
     .roster-name { font-size: 1.05rem; font-weight: 500; color: var(--ink); }
     .roster-role { font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-dim); }
+    .roster-mail { font-size: 0.88rem; color: var(--accent); text-decoration: none; justify-self: end; overflow-wrap: anywhere; }
+    .roster-mail:hover { text-decoration: underline; }
+    .roster-mail:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     .roster-item.is-lead .roster-idx { color: var(--accent); }
 
     /* Footer */
@@ -188,7 +191,7 @@
 
     @media (max-width: 640px) {
       .roster-item { grid-template-columns: 2.6rem 1fr; }
-      .roster-role { grid-column: 2; }
+      .roster-role, .roster-mail { grid-column: 2; justify-self: start; }
     }
 
     /* ===== Paper Review v2 ===== */
@@ -370,26 +373,31 @@
             <span class="roster-idx">01</span>
             <span class="roster-name">이찬형</span>
             <span class="roster-role">Member</span>
+            <a class="roster-mail" href="mailto:7ustchan@gmail.com" aria-label="이찬형에게 메일 보내기">7ustchan@gmail.com</a>
           </li>
           <li class="roster-item">
             <span class="roster-idx">02</span>
             <span class="roster-name">윤예준</span>
             <span class="roster-role">Member</span>
+            <a class="roster-mail" href="mailto:yunyj3237@gmail.com" aria-label="윤예준에게 메일 보내기">yunyj3237@gmail.com</a>
           </li>
           <li class="roster-item">
             <span class="roster-idx">03</span>
             <span class="roster-name">심규범</span>
             <span class="roster-role">Member</span>
+            <a class="roster-mail" href="mailto:awercvr@naver.com" aria-label="심규범에게 메일 보내기">awercvr@naver.com</a>
           </li>
           <li class="roster-item">
             <span class="roster-idx">04</span>
             <span class="roster-name">조연휘</span>
             <span class="roster-role">Member</span>
+            <a class="roster-mail" href="mailto:whdusgnl1030@gmail.com" aria-label="조연휘에게 메일 보내기">whdusgnl1030@gmail.com</a>
           </li>
           <li class="roster-item">
             <span class="roster-idx">05</span>
             <span class="roster-name">서유진</span>
             <span class="roster-role">Member</span>
+            <a class="roster-mail" href="mailto:syujin0903@gmail.com" aria-label="서유진에게 메일 보내기">syujin0903@gmail.com</a>
           </li>
         </ul>
       </div>

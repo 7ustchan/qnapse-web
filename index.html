@@ -11,7 +11,8 @@
   <meta property="og:description" content="세종대 QuMLa에서 출발한 Q-Napse의 논문 정리 아카이브" />
   <meta property="og:image" content="https://7ustchan.github.io/qnapse-web/logo.jpg" />
   <meta name="google-site-verification" content="5Z9578psEa6ATxDX2Aim5Sy-SrHK5IUtzaNKIJUKrB8" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='%2312151B'/%3E%3Cpath d='M43 20 A16 16 0 1 0 43 44' fill='none' stroke='%23E8ECF2' stroke-width='7.5' stroke-linecap='round'/%3E%3Ccircle cx='47' cy='47' r='4.6' fill='%238AB8C8'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" sizes="96x96" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
@@ -286,8 +287,9 @@
         <button type="button" class="menu-item nav-tab" data-target="identity"><span>Identity</span><span class="menu-num">01</span></button>
         <button type="button" class="menu-item nav-tab" data-target="research"><span>Core Research</span><span class="menu-num">02</span></button>
         <button type="button" class="menu-item nav-tab" data-target="paper-review"><span>Paper Review</span><span class="menu-num">03</span></button>
-        <button type="button" class="menu-item nav-tab" data-target="team"><span>Team Members</span><span class="menu-num">04</span></button>
-        <button type="button" class="menu-item nav-tab" data-target="news"><span>Today's Quantum News</span><span class="menu-num">05</span></button>
+        <button type="button" class="menu-item nav-tab" data-target="news"><span>Today's Quantum News</span><span class="menu-num">04</span></button>
+        <!-- Team Members는 항상 메뉴의 마지막에 둔다 -->
+        <button type="button" class="menu-item nav-tab" data-target="team"><span>Team Members</span><span class="menu-num">05</span></button>
       </nav>
     </div>
     <button type="button" class="brand-btn nav-tab" data-target="home" aria-label="Q-Napse Home">
@@ -360,7 +362,7 @@
     <section id="view-team" class="page-view section-pad">
       <div class="reading-wrap">
         <div class="doc-head">
-          <span class="doc-index">04 / ROSTER</span>
+          <span class="doc-index">05 / ROSTER</span>
           <h2 class="doc-title">Team Members</h2>
         </div>
         <ul class="roster-list">
@@ -396,10 +398,10 @@
     <section id="view-news" class="page-view section-pad">
       <div class="reading-wrap">
         <div class="doc-head">
-          <span class="doc-index">05 / DAILY</span>
+          <span class="doc-index">04 / DAILY</span>
           <h2 class="doc-title">Today's Quantum News</h2>
         </div>
-        <p class="news-note">Claude가 공개된 자료를 읽고 정리한 기사입니다. 정확한 내용은 각 기사의 출처에서 확인해 주세요.</p>
+        <p class="news-note">Q-Napse가 공개된 자료를 읽고 정리한 기사입니다. 정확한 내용은 각 기사의 출처에서 확인해 주세요.</p>
         <div id="news-root" aria-live="polite"></div>
       </div>
     </section>
@@ -408,7 +410,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <span>Q-Napse · Quantum Network &amp; Algorithm Project</span>
-      <span>2026</span>
+      <span>2026–2027</span>
     </div>
   </footer>
 

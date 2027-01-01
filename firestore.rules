@@ -1,0 +1,23 @@
+rules_version = '2';
+// 반응 버튼용 규칙. Firebase 콘솔 > Firestore Database > 규칙에 그대로 붙여 넣는다.
+// 누구나 반응 수를 읽고, 한 번에 반응 하나를 1만큼만 바꿀 수 있다. 그 밖의 모든 접근은 막힌다.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /reactions/{id} {
+      function after(k) { return request.resource.data.get(k, 0); }
+      function before(k) { return resource == null ? 0 : resource.data.get(k, 0); }
+      function step(k) {
+        return after(k) is int && after(k) >= 0
+          && after(k) - before(k) >= -1 && after(k) - before(k) <= 1;
+      }
+      function valid() {
+        return id.matches('^(news|paper)-[a-z0-9-]{1,100}$')
+          && request.resource.data.keys().hasOnly(['like', 'insight', 'hard'])
+          && step('like') && step('insight') && step('hard');
+      }
+      allow get: if true;
+      allow create: if valid() && request.resource.data.size() == 1;
+      allow update: if valid() && request.resource.data.diff(resource.data).affectedKeys().size() == 1;
+    }
+  }
+}

@@ -263,6 +263,22 @@
     .rv-steps strong { display: block; }
     .nb { white-space: nowrap; }
 
+    /* 반응 버튼 */
+    .react { margin-top: 3rem; }
+    .react h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.75rem; }
+    .react-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .react-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem; min-height: 40px; padding: 0.4rem 0.85rem;
+      border: 1px solid var(--line-strong); border-radius: 6px; background: transparent;
+      color: var(--ink-muted); font-family: var(--font-sans); font-size: 0.88rem; line-height: 1.5; cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .react-btn:hover { border-color: var(--ink-muted); color: var(--ink); }
+    .react-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .react-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+    .react-count { font-variant-numeric: tabular-nums; }
+    .react-msg { margin-top: 0.6rem; font-size: 0.85rem; color: var(--ink-muted); }
+
     /* Today's Quantum News */
     #news-root .rv-body { margin-top: 1.75rem; }
     #view-news { word-break: keep-all; overflow-wrap: break-word; }
@@ -463,6 +479,69 @@
         }
       };
 
+      /* 반응 버튼: Firestore의 reactions/<news|paper>-<id>에 수만 저장한다. 규칙은 firestore.rules */
+      const REACT_PROJECT = 'qnapse-76e80';
+      const REACT_DB = `projects/${REACT_PROJECT}/databases/(default)/documents`;
+      const REACT_API = 'https://firestore.googleapis.com/v1/';
+      const REACT_KINDS = [['like', '👍', '좋아요'], ['insight', '💡', '유익해요'], ['hard', '🤔', '어려워요']];
+
+      async function reactions(box, id) {
+        if (!REACT_PROJECT) return;
+        const store = 'react:' + id;
+        let mine = [];
+        try { mine = JSON.parse(localStorage.getItem(store)) || []; } catch (e) { /* 저장소를 못 쓰면 기억하지 않는다 */ }
+        const counts = {};
+        try {
+          const res = await fetch(`${REACT_API}${REACT_DB}/reactions/${id}`);
+          if (!res.ok && res.status !== 404) return;
+          const fields = res.ok ? (await res.json()).fields || {} : {};
+          REACT_KINDS.forEach(([k]) => { counts[k] = fields[k] ? Number(fields[k].integerValue) : 0; });
+        } catch (e) {
+          return;
+        }
+
+        box.innerHTML = '<h4>이 글은 어땠나요?</h4><div class="react-row">' + REACT_KINDS.map(([k, icon, label]) =>
+          `<button type="button" class="react-btn" data-kind="${k}"><span aria-hidden="true">${icon}</span>${label} <span class="react-count"></span></button>`
+        ).join('') + '</div><p class="react-msg" role="status"></p>';
+        const msg = box.querySelector('.react-msg');
+        const paint = () => box.querySelectorAll('.react-btn').forEach((b) => {
+          b.setAttribute('aria-pressed', String(mine.includes(b.dataset.kind)));
+          b.querySelector('.react-count').textContent = counts[b.dataset.kind];
+        });
+        const flip = (k) => {
+          const on = !mine.includes(k);
+          mine = on ? [...mine, k] : mine.filter((x) => x !== k);
+          counts[k] = Math.max(0, counts[k] + (on ? 1 : -1));
+          paint();
+          return on;
+        };
+
+        box.querySelectorAll('.react-btn').forEach((b) => b.addEventListener('click', async () => {
+          if (b.dataset.busy) return;
+          b.dataset.busy = '1';
+          msg.textContent = '';
+          const k = b.dataset.kind;
+          const on = flip(k);
+          try {
+            const res = await fetch(`${REACT_API}${REACT_DB}:commit`, {
+              method: 'POST',
+              body: JSON.stringify({ writes: [{ transform: {
+                document: `${REACT_DB}/reactions/${id}`,
+                fieldTransforms: [{ fieldPath: k, increment: { integerValue: on ? '1' : '-1' } }]
+              } }] })
+            });
+            if (!res.ok) throw new Error(res.status);
+            try { localStorage.setItem(store, JSON.stringify(mine)); } catch (e) { /* 위와 같음 */ }
+          } catch (e) {
+            flip(k);
+            msg.textContent = '반응을 저장하지 못했습니다. 잠시 후 다시 눌러 주세요.';
+          }
+          delete b.dataset.busy;
+        }));
+        paint();
+        box.hidden = false;
+      }
+
       /* 짧은 수식 뒤의 조사가 다음 줄로 떨어지지 않게 묶는다 */
       const rvKeep = (t) => t.replace(/\$[^$]{1,28}\$[가-힣.,)\-]+/g, '<span class="nb">$&</span>');
 
@@ -534,10 +613,12 @@
             ${r.lead ? `<p class="rv-lead">${r.lead}</p>` : ''}
             ${r.summary ? `<div class="rv-summary"><h4>세 줄 요약</h4><ol>${r.summary.map((x) => `<li>${rvKeep(x)}</li>`).join('')}</ol></div>` : ''}
             <div class="rv-body">${(r.sections || []).map((s) => `<h4>${s.h}</h4>${(s.blocks || []).map(rvBlock).join('')}`).join('')}</div>
+            <div class="react" hidden></div>
             <div class="rv-refs">${(r.refs || []).map((x) => `<p>${x}</p>`).join('')}</div>
           </article>`;
         rvRoot.querySelector('.rv-back').addEventListener('click', () => go('paper-review'));
         rvMath();
+        reactions(rvRoot.querySelector('.react'), 'paper-' + r.id);
         window.scrollTo(0, 0);
         rvRoot.querySelector('.rv-title').focus({ preventScroll: true });
       }
@@ -586,9 +667,11 @@
             <p class="rv-lead">${esc(a.line)}</p>
             <div class="rv-body">${a.body.map((b) => (b.h ? `<h4>${esc(b.h)}</h4>` : `<p>${esc(b.p)}</p>`)).join('')}</div>
             <div class="rv-summary news-why"><h4>왜 중요한가</h4><p>${esc(a.why)}</p></div>
+            <div class="react" hidden></div>
             <div class="rv-refs">${a.sources.map((s) => `<p>출처: <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)} ↗</a></p>`).join('')}</div>
           </article>`;
         newsRoot.querySelector('.rv-back').addEventListener('click', () => go('news'));
+        reactions(newsRoot.querySelector('.react'), 'news-' + a.id);
         window.scrollTo(0, 0);
         newsRoot.querySelector('.rv-title').focus({ preventScroll: true });
       }
